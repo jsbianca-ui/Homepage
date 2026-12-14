@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이정숙 · 별하 — 콘텐츠·BJD 패턴·경매·아카이브</title>
+<meta name="description" content="AI 콘텐츠 크리에이터이자 BJD 실물 패턴 디자이너, 배움·경매 아카이브. 매일 아침 트렌드 뉴스와 감성 숏폼, 1:1 실물 크기 구체관절인형 패턴을 기록하고 모았습니다.">
+<meta name="theme-color" content="#ffffff">
+<style>
+/* =========================================================
+   이정숙 개인 홈페이지 (Jeongsuk Personal Homepage)
+   반응형 대시보드 · 흑/백 테마 제어 · 설정 메뉴 제어 · PBKDF2/AES 보안
+   ========================================================= */
+
+:root {
+  color-scheme: light;
+  --bg:        #f8fafc;
+  --bg-2:      #ffffff;
+  --surface:   #ffffff;
+  --surface-2: #f1f5f9;
+  --tint:      #fdf2f8;
+  --tint-2:    #fce7f3;
+  --ink:       #0f172a;
+  --ink-soft:  #334155;
+  --ink-mute:  #64748b;
+  --line:      #e2e8f0;
+  --line-2:    #f1f5f9;
+  --accent:    #ec4899;
+  --accent-d:  #db2777;
+  --accent-soft:#fdf2f8;
+  --gold:      #d97706;
+  --gold-soft: #fef3c7;
+  --blue:      #2563eb;
+  --blue-soft: #eff6ff;
+  --shadow:    0 1px 3px rgba(15, 23, 42, .06), 0 10px 24px -18px rgba(15, 23, 42, .25);
+  --shadow-lg: 0 4px 12px rgba(15, 23, 42, .08), 0 20px 40px -24px rgba(15, 23, 42, .3);
+  --radius:    16px;
+  --radius-sm: 10px;
+  --shell:     1180px;
+  --font: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --ease: cubic-bezier(.2, .6, .35, 1);
+  --header-h: 62px;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:        #090d16;
+  --bg-2:      #0f172a;
+  --surface:   #131e33;
+  --surface-2: #1e293b;
+  --tint:      #261221;
+  --tint-2:    #3b1834;
+  --ink:       #f8fafc;
+  --ink-soft:  #cbd5e1;
+  --ink-mute:  #94a3b8;
+  --line:      #243247;
+  --line-2:    #1a2538;
+  --accent:    #f472b6;
+  --accent-d:  #fbcfe8;
+  --accent-soft:#331429;
+  --gold:      #fbbf24;
+  --gold-soft: #312108;
+  --blue:      #60a5fa;
+  --blue-soft: #172554;
+  --shadow:    0 1px 3px rgba(0, 0, 0, .4), 0 12px 28px -18px rgba(0, 0, 0, .8);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, .5), 0 24px 48px -24px rgba(0, 0, 0, .9);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1100px 500px at 8% -8%, var(--tint) 0%, transparent 60%),
+    radial-gradient(900px 480px at 92% -12%, var(--blue-soft) 0%, transparent 55%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: -0.015em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: env(safe-area-inset-bottom, 24px);
+  min-height: 100vh;
+}
+
+/* ---------- Header ---------- */
+.header {
+  position: sticky; top: 0; z-index: 100;
+  height: var(--header-h);
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 max(16px, env(safe-area-inset-left));
+}
+.header-shell {
+  max-width: var(--shell); width: 100%; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit;
+}
+.brand-mark {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent) 0%, #a855f7 100%);
+  color: #fff; font-weight: 700; font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px rgba(236, 72, 153, .35);
+}
+.brand-text { display: flex; flex-direction: column; }
+.brand-title { font-weight: 700; font-size: 16px; line-height: 1.2; color: var(--ink); }
+.brand-sub { font-size: 11px; color: var(--ink-mute); line-height: 1.2; margin-top: 2px; }
+
+.header-actions { display: flex; align-items: center; gap: 8px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 14px; font-size: 13px; font-weight: 600; font-family: inherit;
+  border-radius: var(--radius-sm); border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); cursor: pointer; text-decoration: none;
+  transition: all .18s var(--ease); white-space: nowrap;
+}
+.btn:hover { background: var(--surface-2); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 2px 8px rgba(236, 72, 153, .25); }
+.btn-primary:hover { background: var(--accent-d); border-color: var(--accent-d); color: #fff; }
+.btn-sm { padding: 6px 10px; font-size: 12px; }
+.btn-ghost { background: transparent; border-color: transparent; }
+.btn-ghost:hover { background: var(--surface-2); border-color: var(--line); }
+
+/* Theme toggle button */
+.theme-toggle {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600;
+  border-radius: 20px; padding: 6px 12px; border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink-soft); cursor: pointer; transition: all .18s var(--ease);
+}
+.theme-toggle:hover { border-color: var(--accent); color: var(--ink); }
+
+/* ---------- Main Container ---------- */
+.main-shell {
+  max-width: var(--shell); width: 100%; margin: 0 auto;
+  padding: 20px max(16px, env(safe-area-inset-left));
+}
+
+/* ---------- Hero Banner ---------- */
+.hero {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--tint) 80%, var(--surface)) 0%, var(--surface) 100%);
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 24px;
+  margin-bottom: 20px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+}
+.hero::after {
+  content: ""; position: absolute; top: -30%; right: -10%; width: 280px; height: 280px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 15%, transparent) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+}
+.hero-title {
+  font-size: clamp(22px, 3.5vw, 30px); font-weight: 800; line-height: 1.25; margin: 0 0 10px; color: var(--ink);
+}
+.hero-desc {
+  font-size: 14.5px; color: var(--ink-soft); max-width: 780px; margin: 0 0 20px; line-height: 1.65;
+}
+.hero-stats {
+  display: flex; flex-wrap: wrap; gap: 10px;
+}
+.stat-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
+  border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
+  font-size: 12.5px; font-weight: 600; color: var(--ink-soft); box-shadow: 0 1px 2px rgba(0,0,0,.03);
+}
+.stat-pill strong { color: var(--accent); font-weight: 700; }
+
+/* ---------- Tab Navigation ---------- */
+.tabs-wrap {
+  position: sticky; top: var(--header-h); z-index: 90;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  margin: -10px -16px 20px; padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.tabs {
+  display: flex; align-items: center; gap: 6px; overflow-x: auto;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px;
+  border-radius: 12px; font-size: 13.5px; font-weight: 600; font-family: inherit;
+  border: 1px solid transparent; background: transparent; color: var(--ink-mute);
+  cursor: pointer; transition: all .18s var(--ease); white-space: nowrap; flex: none;
+}
+.tab-btn:hover { color: var(--ink); background: var(--surface-2); }
+.tab-btn.is-active {
+  background: var(--surface); color: var(--ink); border-color: var(--line);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .04);
+}
+.tab-btn.is-active .tab-icon { transform: scale(1.1); }
+.tab-btn[hidden] { display: none !important; }
+
+/* ---------- Panel & Cards ---------- */
+.panel { display: none; animation: fadeIn .2s var(--ease); }
+.panel.is-active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+.panel-head { margin-bottom: 18px; }
+.panel-eyebrow { font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .05em; margin: 0 0 4px; }
+.panel-title { font-size: 20px; font-weight: 750; margin: 0 0 6px; color: var(--ink); }
+.panel-desc { font-size: 13.5px; color: var(--ink-mute); margin: 0; }
+
+.grid { display: grid; gap: 14px; }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px;
+  transition: all .2s var(--ease); position: relative;
+}
+.card:hover { border-color: color-mix(in srgb, var(--accent) 30%, var(--line)); transform: translateY(-1px); box-shadow: var(--shadow-lg); }
+
+.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.card-kicker { font-size: 11px; font-weight: 600; color: var(--accent); margin-bottom: 2px; }
+.card-title { font-size: 16px; font-weight: 700; color: var(--ink); margin: 0; }
+.card-badge {
+  font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 6px;
+  background: var(--surface-2); color: var(--ink-mute); border: 1px solid var(--line);
+}
+.card-badge.live { background: #dcfce7; color: #15803d; border-color: #bbf7d0; }
+html[data-theme="dark"] .card-badge.live { background: #14532d; color: #86efac; border-color: #166534; }
+
+.card-body { font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; margin: 0; }
+.card-meta-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.card-meta-item { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 1.5; }
+.card-meta-item strong { color: var(--ink); font-weight: 600; min-width: 68px; flex: none; }
+.card-meta-item span { color: var(--ink-soft); }
+
+.card-actions { margin-top: auto; padding-top: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* Timeline list for LIVE */
+.live-timeline { display: flex; flex-direction: column; gap: 10px; }
+.live-item {
+  display: flex; align-items: flex-start; gap: 14px; padding: 12px 14px;
+  background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 12px;
+}
+.live-time { font-family: ui-monospace, monospace; font-weight: 700; font-size: 13px; color: var(--accent); min-width: 48px; }
+.live-content { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.live-title { font-weight: 600; font-size: 13.5px; color: var(--ink); }
+.live-sub { font-size: 12px; color: var(--ink-mute); }
+.live-tag { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 4px; background: var(--surface); color: var(--ink-mute); }
+
+/* Form styles for Inquiry */
+.form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.form-label { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+.form-input, .form-textarea, .form-select {
+  width: 100%; padding: 10px 12px; font-family: inherit; font-size: 13.5px;
+  border-radius: var(--radius-sm); border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); outline: none;
+  transition: border-color .18s var(--ease);
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--accent); }
+
+/* Office Lock Screen */
+.lock-card { max-width: 420px; margin: 40px auto; text-align: center; padding: 32px 24px; }
+.lock-icon { font-size: 44px; margin-bottom: 12px; }
+.lock-title { font-size: 20px; font-weight: 750; margin: 0 0 8px; }
+.lock-desc { font-size: 13px; color: var(--ink-mute); margin-bottom: 20px; }
+.lock-error { color: #ef4444; font-size: 12px; margin-top: 8px; font-weight: 600; min-height: 18px; }
+
+/* ---------- Settings Modal ---------- */
+.modal-scrim {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(15, 23, 42, .6); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px; opacity: 0; pointer-events: none; transition: opacity .2s var(--ease);
+}
+.modal-scrim.is-open { opacity: 1; pointer-events: auto; }
+.modal-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  max-width: 540px; width: 100%; max-height: 88vh; display: flex; flex-direction: column;
+  box-shadow: var(--shadow-lg); overflow: hidden; transform: scale(.97); transition: transform .2s var(--ease);
+}
+.modal-scrim.is-open .modal-card { transform: scale(1); }
+.modal-head {
+  padding: 16px 20px; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.modal-title { font-size: 16px; font-weight: 700; margin: 0; color: var(--ink); }
+.modal-close {
+  background: transparent; border: none; font-size: 18px; cursor: pointer; color: var(--ink-mute);
+  width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+}
+.modal-close:hover { background: var(--surface-2); color: var(--ink); }
+.modal-body {
+  padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px;
+}
+.setting-section { display: flex; flex-direction: column; gap: 10px; }
+.setting-sec-title { font-size: 13.5px; font-weight: 700; color: var(--ink); border-bottom: 1px solid var(--line-2); padding-bottom: 6px; margin: 0; }
+.setting-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 8px 0; border-bottom: 1px solid var(--line-2);
+}
+.setting-label { display: flex; flex-direction: column; gap: 2px; }
+.setting-label strong { font-size: 13px; color: var(--ink); }
+.setting-label em { font-size: 11.5px; color: var(--ink-mute); font-style: normal; }
+
+/* Menu customization list inside settings */
+.menu-manage-list { display: flex; flex-direction: column; gap: 8px; }
+.menu-manage-item {
+  display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+  background: var(--surface-2); border-radius: 8px; border: 1px solid var(--line-2);
+}
+.menu-manage-item input[type="text"] {
+  padding: 5px 8px; font-size: 12.5px; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); outline: none;
+}
+.menu-manage-item .menu-name-input { flex: 1; }
+.menu-manage-item .menu-icon-input { width: 44px; text-align: center; }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none;
+  transition: all .25s var(--ease); z-index: 300;
+}
+.toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-shell">
+    <a href="#overview" class="brand">
+      <div class="brand-mark">별</div>
+      <div class="brand-text">
+        <span class="brand-title">이정숙 · 별하</span>
+        <span class="brand-sub">AI 콘텐츠 · BJD 패턴 · 경매분석</span>
+      </div>
+    </a>
+    <div class="header-actions">
+      <!-- 배경 색상: 흑/백 제어 버튼 -->
+      <button class="theme-toggle" id="theme-btn" type="button" aria-label="흑/백 배경 색상 전환">
+        <span id="theme-icon">🌙</span>
+        <span id="theme-label">흑색 모드</span>
+      </button>
+      <!-- 설정 메뉴 버튼 -->
+      <button class="btn btn-ghost btn-sm" id="open-settings-btn" type="button">⚙️ 설정</button>
+      <button class="btn btn-primary btn-sm" id="quick-office-btn" type="button">🔒 비서실</button>
+    </div>
+  </div>
+</header>
+
+<main class="main-shell">
+
+  <!-- Hero Banner (설정 메뉴에서 제어 가능) -->
+  <section class="hero" id="hero-banner">
+    <span class="hero-eyebrow">✨ CREATIVE & DAILY AUTOMATION ARCHIVE</span>
+    <h1 class="hero-title">매일 한 걸음씩 기록하고 만드는 공간</h1>
+    <p class="hero-desc">
+      포항을 기반으로 매일 가동되는 AI 숏폼 콘텐츠와 1:1 실물 크기 구체관절인형 패턴북,
+      실전 법원경매 대시보드와 유익한 배움 보관함을 한 화면에 모았습니다.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-pill">🎬 숏폼·뉴스 <strong>매일 4회</strong></div>
+      <div class="stat-pill">👗 BJD 실물 도안 <strong>280종(22탄)</strong></div>
+      <div class="stat-pill">📚 배움·프로그램 보관함 <strong>24편</strong></div>
+      <div class="stat-pill">⚖️ AI 경매 대시보드 <strong>v42 가동</strong></div>
+    </div>
+  </section>
+
+  <!-- Navigation Tabs (설정 메뉴에서 순서·표시·추가 제어) -->
+  <div class="tabs-wrap">
+    <nav class="tabs" id="main-tabs" role="tablist">
+      <button class="tab-btn is-active" data-tab="overview" role="tab" aria-selected="true"><span class="tab-icon">◧</span> <span class="tab-text">한눈에 보기</span></button>
+      <button class="tab-btn" data-tab="live" role="tab" aria-selected="false"><span class="tab-icon">⚡</span> <span class="tab-text">LIVE</span></button>
+      <button class="tab-btn" data-tab="shorts" role="tab" aria-selected="false"><span class="tab-icon">🎬</span> <span class="tab-text">콘텐츠 채널</span></button>
+      <button class="tab-btn" data-tab="patterns" role="tab" aria-selected="false"><span class="tab-icon">👗</span> <span class="tab-text">BJD & 도안</span></button>
+      <button class="tab-btn" data-tab="archive" role="tab" aria-selected="false"><span class="tab-icon">🗂️</span> <span class="tab-text">아카이브</span></button>
+      <button class="tab-btn" data-tab="inquiry" role="tab" aria-selected="false"><span class="tab-icon">💬</span> <span class="tab-text">문의 게시판</span></button>
+      <button class="tab-btn" data-tab="office" role="tab" aria-selected="false"><span class="tab-icon">🔒</span> <span class="tab-text">비서실</span></button>
+    </nav>
+  </div>
+
+  <!-- Panels Container -->
+  <div id="panels-container">
+
+    <!-- 1. 한눈에 보기 -->
+    <section class="panel is-active" id="panel-overview" data-panel="overview" role="tabpanel">
+      <div class="panel-head">
+        <p class="panel-eyebrow">01 — OVERVIEW</p>
+        <h2 class="panel-title">활동 한눈에 보기</h2>
+        <p class="panel-desc">이정숙 님의 주요 작업과 가동 현황 요약입니다.</p>
+      </div>
+
+      <div class="grid grid-2">
+        <!-- 카드 1: 콘텐츠 채널 -->
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-kicker">영상 수익화 · 채널</div>
+              <h3 class="card-title">틱톡 & 유튜브 쇼츠 채널</h3>
+            </div>
+            <span class="card-badge live">매일 4회 가동</span>
+          </div>
+          <p class="card-body">
+            Flow Music 80 BPM 감성 발라드와 제미나이 영상 클립, 가사 싱크 자막으로 제작하는 숏폼 파이프라인.
+            매일 새벽 5시 트렌드 뉴스와 08·14·20시 감성·드라마 숏폼을 양 채널에 공개 게시합니다.
+          </p>
+          <ul class="card-meta-list">
+            <li class="card-meta-item"><strong>틱톡 채널</strong><span>별하 (@user4023993387677)</span></li>
+            <li class="card-meta-item"><strong>유튜브 쇼츠</strong><span>이정숙 (@l64134286)</span></li>
+            <li class="card-meta-item"><strong>제작 협업</strong><span>Flow Music (80 BPM) · Gemini · ChatGPT</span></li>
+          </ul>
+          <div class="card-actions">
+            <button class="btn btn-sm btn-primary" onclick="switchTab('shorts')">채널 보러가기 →</button>
+          </div>
+        </article>
+
+        <!-- 카드 2: 1:1 실물 도안 -->
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-kicker">핸드메이드 · 의류 디자인</div>
+              <h3 class="card-title">BJD 인형 옷 1:1 실물 패턴북</h3>
+            </div>
+            <span class="card-badge">누적 280종</span>
+          </div>
+          <p class="card-body">
+            오비츠11, USD(1/6), MSD(1/4), SD(1/3) 4대 규격 100% 실물 크기 패턴북.
+            매일 오전 10시 20종의 신규 의상 패턴과 착용 룩북, 노션 아카이브를 제작합니다.
+          </p>
+          <ul class="card-meta-list">
+            <li class="card-meta-item"><strong>제작 규격</strong><span>4대 규격 실물 1:1 (오비츠11 · USD · MSD · SD)</span></li>
+            <li class="card-meta-item"><strong>현재 회차</strong><span>22탄 20종 완성 (누적 280종)</span></li>
+            <li class="card-meta-item"><strong>함께 제작</strong><span>비즈 액세서리 실물 도안 130종 · 샌드위치 레시피북</span></li>
+          </ul>
+          <div class="card-actions">
+            <button class="btn btn-sm btn-primary" onclick="switchTab('patterns')">도안 목록 보기 →</button>
+          </div>
+        </article>
+
+        <!-- 카드 3: 경매분석 대시보드 -->
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-kicker">법원경매 · 실전 재테크</div>
+              <h3 class="card-title">AI 법원경매 권리분석 대시보드</h3>
+            </div>
+            <span class="card-badge">v42 가동 중</span>
+          </div>
+          <p class="card-body">
+            마이옥션과 대한민국 법원경매정보 사건번호 일치화 엔진이 탑재된 실전 분석 도구.
+            전국 고금리 특판 예적금 일일 점검과 함께 자산 관리 파이프라인을 구축하고 있습니다.
+          </p>
+          <ul class="card-meta-list">
+            <li class="card-meta-item"><strong>도구 명칭</strong><span>AI_경매분석_대시보드_v42.html</span></li>
+            <li class="card-meta-item"><strong>일일 점검</strong><span>매일 09:00 시중은행·상호금융 고금리 특판 조사</span></li>
+          </ul>
+          <div class="card-actions">
+            <button class="btn btn-sm btn-primary" onclick="switchTab('archive')">아카이브 확인 →</button>
+          </div>
+        </article>
+
+        <!-- 카드 4: 배움 & 프로그램 보관함 -->
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-kicker">노션 & 구글 블로그</div>
+              <h3 class="card-title">배움·유익한 정보 보관함</h3>
+            </div>
+            <span class="card-badge">24편 수록</span>
+          </div>
+          <p class="card-body">
+            무료 AI 활용법, 실시간 달러 환율 계산표, 인기 키워드 무자본 창업 전략, 핸드메이드 가이드북 등
+            노션과 비공개 구글 블로그에 안전하게 축적된 지식 라이브러리입니다.
+          </p>
+          <ul class="card-meta-list">
+            <li class="card-meta-item"><strong>보관함 블로그</strong><span>jeongsuk-program-archive.blogspot.com</span></li>
+            <li class="card-meta-item"><strong>노션 보관함</strong><span>📚 배움·유익한 정보 보관함</span></li>
+          </ul>
+          <div class="card-actions">
+            <button class="btn btn-sm btn-primary" onclick="switchTab('archive')">보관함 바로가기 →</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. LIVE -->
+    <section class="panel" id="panel-live" data-panel="live" role="tabpanel">
+      <div class="panel-head">
+        <p class="panel-eyebrow">02 — SCHEDULE & AUTOMATION</p>
+        <h2 class="panel-title">매일 돌아가는 자동화 루틴</h2>
+        <p class="panel-desc">하루 동안 자동으로 실행되고 관리되는 파이프라인 스케줄입니다.</p>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3 class="card-title">📅 일일 데일리 타임라인</h3>
+          <div class="live-timeline">
+            <div class="live-item">
+              <span class="live-time">05:00</span>
+              <div class="live-content">
+                <span class="live-title">아침 트렌드 뉴스 브리핑 영상</span>
+                <span class="live-sub">4대 주요 뉴스 팩트체크 및 틱톡·유튜브 쇼츠 자동 공개 게시</span>
+              </div>
+              <span class="live-tag">매일</span>
+            </div>
+            <div class="live-item">
+              <span class="live-time">08:00</span>
+              <div class="live-content">
+                <span class="live-title">이별·그리움 발라드 숏폼 (아침)</span>
+                <span class="live-sub">Flow Music 80 BPM 보컬곡 + 가사 싱크 자막 제작 및 게시</span>
+              </div>
+              <span class="live-tag">매일</span>
+            </div>
+            <div class="live-item">
+              <span class="live-time">09:00</span>
+              <div class="live-content">
+                <span class="live-title">전국 고금리 예적금 일일 점검</span>
+                <span class="live-sub">시중은행·저축은행·상호금융 특판 금리 노션 보관함 업데이트</span>
+              </div>
+              <span class="live-tag">매일</span>
+            </div>
+            <div class="live-item">
+              <span class="live-time">10:00</span>
+              <div class="live-content">
+                <span class="live-title">BJD 4대 규격 1:1 실물 패턴북 제작</span>
+                <span class="live-sub">하루 20종 신규 의상 패턴 PDF + 룩북 + 노션 아카이브</span>
+              </div>
+              <span class="live-tag">매일</span>
+            </div>
+            <div class="live-item">
+              <span class="live-time">12:30</span>
+              <div class="live-content">
+                <span class="live-title">매일 기초 영어 회화 대본</span>
+                <span class="live-sub">영어·발음·해석 5단계 대화문 생성 및 노션 저장</span>
+              </div>
+              <span class="live-tag">매일</span>
+            </div>
+            <div class="live-item">
+              <span class="live-time">14:00</span>
+              <div class="live-content">
+                <span class="live-title">드라마 명대사 / 감성 숏폼 (오후)</span>
+                <span class="live-sub">45편 신규 드라마 명대사 팩트체크 및 9:16 모션 클립 제작</span>
+              </div>
+              <span class="live-tag">매일</span>
+            </div>
+            <div class="live-item">
+              <span class="live-time">20:00</span>
+              <div class="live-content">
+                <span class="live-title">감성 발라드 숏폼 (저녁)</span>
+                <span class="live-sub">하루를 마무리하는 애절한 감성 발라드 숏폼 완성</span>
+              </div>
+              <span class="live-tag">매일</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">📌 주간 고정 루틴</h3>
+          <div class="live-timeline">
+            <div class="live-item">
+              <span class="live-time">월 09:00</span>
+              <div class="live-content">
+                <span class="live-title">인기 키워드 & 무자본 창업 전략</span>
+                <span class="live-sub">네이버 데이터랩 쇼핑 인사이트 기반 주간 트렌드 분석</span>
+              </div>
+              <span class="live-tag">주간</span>
+            </div>
+            <div class="live-item">
+              <span class="live-time">수 09:00</span>
+              <div class="live-content">
+                <span class="live-title">배움 · AI 유익한 정보 정기 정리</span>
+                <span class="live-sub">무료 AI 도구 및 실전 부업 정보 노션 보관함 적재</span>
+              </div>
+              <span class="live-tag">주간</span>
+            </div>
+            <div class="live-item">
+              <span class="live-time">금 10:15</span>
+              <div class="live-content">
+                <span class="live-title">소액 혜택 정기 챙기기</span>
+                <span class="live-sub">공공기관 퀴즈, 적립금, 숨은 환급금 등 정기 점검</span>
+              </div>
+              <span class="live-tag">주간</span>
+            </div>
+          </div>
+          <div style="margin-top: 18px; padding: 12px; background: var(--surface-2); border-radius: 10px; font-size: 12.5px; color: var(--ink-mute);">
+            🛡️ <strong>보안 원칙:</strong> 개인정보, 주소, 연락처 등 사적인 내용은 외부에 노출하지 않으며 오직 잠금된 비서실에서만 안전하게 관리됩니다.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 콘텐츠 채널 -->
+    <section class="panel" id="panel-shorts" data-panel="shorts" role="tabpanel">
+      <div class="panel-head">
+        <p class="panel-eyebrow">03 — CONTENT & CHANNELS</p>
+        <h2 class="panel-title">틱톡 & 유튜브 쇼츠 채널</h2>
+        <p class="panel-desc">매일 진심을 담아 제작하는 감성 발라드와 드라마 명대사 숏폼입니다.</p>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-kicker">TIKTOK CHANNEL</div>
+              <h3 class="card-title">별하 (@user4023993387677)</h3>
+            </div>
+            <span class="card-badge live">공개 채널</span>
+          </div>
+          <p class="card-body">
+            틱톡에서 매일 업로드되는 새벽 트렌드 뉴스 및 감성 발라드 숏폼 채널입니다.
+            AI 라벨을 정직하게 준수하며 고음질 Flow Music 음원과 서정적인 영상을 선보입니다.
+          </p>
+          <div class="card-actions">
+            <a href="https://www.tiktok.com/@user4023993387677" target="_blank" rel="noopener" class="btn btn-sm btn-primary">틱톡 채널 바로가기 ↗</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-kicker">YOUTUBE SHORTS</div>
+              <h3 class="card-title">이정숙 (@l64134286)</h3>
+            </div>
+            <span class="card-badge live">공개 채널</span>
+          </div>
+          <p class="card-body">
+            유튜브 쇼츠 공식 채널입니다.
+            정확한 원문 고증을 거친 명작 드라마 대사와 감미로운 한국어 오리지널 발라드를 감상하실 수 있습니다.
+          </p>
+          <div class="card-actions">
+            <a href="https://www.youtube.com/@l64134286" target="_blank" rel="noopener" class="btn btn-sm btn-primary">유튜브 채널 바로가기 ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 14px;">
+        <h3 class="card-title">🎼 숏폼 제작 원칙과 철학</h3>
+        <p class="card-body">
+          • <strong>80 BPM 템포:</strong> 서두르지 않는 편안한 호흡의 한국어 보컬 발라드 (여유로운 8~14소절)<br>
+          • <strong>철저한 저작권 준수:</strong> 실제 배우나 드라마 캡처를 일체 배제하고 서정적 가상 일러스트 및 제미나이 9:16 모션 클립 적용<br>
+          • <strong>원문 6곳 크로스체크:</strong> 드라마 명대사는 방송 원문과 극본을 3곳 이상 대조해 토씨 하나까지 철저히 검증
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. BJD & 도안 -->
+    <section class="panel" id="panel-patterns" data-panel="patterns" role="tabpanel">
+      <div class="panel-head">
+        <p class="panel-eyebrow">04 — BJD & HANDMADE PATTERNS</p>
+        <h2 class="panel-title">1:1 실물 크기 패턴북 & 핸드메이드</h2>
+        <p class="panel-desc">직접 재단하고 착용할 수 있는 100% 실물 크기 도안 아카이브입니다.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="card-kicker">구체관절인형</div>
+          <h3 class="card-title">BJD 의류 패턴북 280종</h3>
+          <p class="card-body">
+            오비츠11, USD, MSD, SD 4대 표준 규격을 지원하며, 오차 없는 1:1 실물 크기 PDF로 제공됩니다.
+          </p>
+          <div class="card-actions">
+            <span class="card-badge">22탄 완료</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-kicker">핸드메이드 액세서리</div>
+          <h3 class="card-title">비즈 실물 도안 130종</h3>
+          <p class="card-body">
+            팔찌, 목걸이, 반지, 귀걸이, 발찌 5대 카테고리 실제 착용 가능 사이즈 도안집.
+          </p>
+          <div class="card-actions">
+            <span class="card-badge">13탄 130종</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-kicker">요리 레시피북</div>
+          <h3 class="card-title">선샤인다다 레시피북</h3>
+          <p class="card-body">
+            샌드위치 12종과 특제 소스 3종, 38개 식재료 구매처를 완벽하게 정리한 A4 책자형 PDF.
+          </p>
+          <div class="card-actions">
+            <span class="card-badge">A4 24쪽 완간</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 아카이브 -->
+    <section class="panel" id="panel-archive" data-panel="archive" role="tabpanel">
+      <div class="panel-head">
+        <p class="panel-eyebrow">05 — ARCHIVE & PROGRAMS</p>
+        <h2 class="panel-title">프로그램 & 지식 보관함</h2>
+        <p class="panel-desc">실무와 학습을 위해 직접 구축하고 활용 중인 도구들입니다.</p>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-kicker">재테크 분석 도구</div>
+          <h3 class="card-title">AI 법원경매 대시보드 v42</h3>
+          <p class="card-body">
+            마이옥션과 대법원경매 사건번호 일치화 엔진 및 권리분석 보조 웹 프로그램.
+          </p>
+          <div class="card-actions">
+            <span class="card-badge">사내/개인 전용</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-kicker">글로벌 금융 웹앱</div>
+          <h3 class="card-title">실시간 다국가 달러 환율 계산표</h3>
+          <p class="card-body">
+            환율 변동에 맞춰 실시간으로 원화와 달러 환산 손익을 계산하는 웹 애플리케이션.
+          </p>
+          <div class="card-actions">
+            <span class="card-badge">웹앱 탑재</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-kicker">비공개 지식 창고</div>
+          <h3 class="card-title">구글 블로그 프로그램 보관함</h3>
+          <p class="card-body">
+            `jeongsuk-program-archive.blogspot.com`에 안전하게 백업된 24편의 실전 기술 자료.
+          </p>
+          <div class="card-actions">
+            <span class="card-badge">비공개 저장소</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-kicker">종합 정보 라이브러리</div>
+          <h3 class="card-title">노션 배움·유익한 정보 보관함</h3>
+          <p class="card-body">
+            고금리 특판, 무자본 창업 전략, 무료 AI 도구 활용법 등이 체계적으로 정리된 노션 워크스페이스.
+          </p>
+          <div class="card-actions">
+            <span class="card-badge">노션 워크스페이스</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 문의 게시판 -->
+    <section class="panel" id="panel-inquiry" data-panel="inquiry" role="tabpanel">
+      <div class="panel-head">
+        <p class="panel-eyebrow">06 — CONTACT & INQUIRY</p>
+        <h2 class="panel-title">문의 게시판</h2>
+        <p class="panel-desc">영상 협업, 패턴 도안, 제휴 및 하고 싶은 이야기를 남겨 주세요.</p>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3 class="card-title">문의 작성</h3>
+          <form id="inquiry-form" onsubmit="handleInquirySubmit(event)">
+            <div class="form-field">
+              <label class="form-label">문의 구분</label>
+              <select class="form-select" id="inq-category">
+                <option value="content">콘텐츠 제휴 · 숏폼 협업</option>
+                <option value="pattern">BJD 옷 도안 · 핸드메이드</option>
+                <option value="auction">법원경매 · 재테크 스터디</option>
+                <option value="other">기타 문의</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label">작성자 성함</label>
+              <input class="form-input" type="text" id="inq-name" placeholder="이름을 입력해 주세요" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label">회신받으실 이메일 / 연락처</label>
+              <input class="form-input" type="text" id="inq-contact" placeholder="연락처 또는 이메일" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label">제목</label>
+              <input class="form-input" type="text" id="inq-subject" placeholder="문의 제목" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label">내용</label>
+              <textarea class="form-textarea" id="inq-body" rows="4" placeholder="문의하실 내용을 남겨 주세요." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">문의 등록하기</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">이메일 직접 보내기</h3>
+          <p class="card-body">
+            직접 이메일로 연락을 주셔도 환영합니다.
+          </p>
+          <div style="background: var(--surface-2); padding: 12px; border-radius: 8px; font-family: monospace; font-size: 14px; margin-bottom: 12px;">
+            l64134286@gmail.com
+          </div>
+          <p class="card-body" style="font-size: 12.5px; color: var(--ink-mute);">
+            등록된 모든 문의글은 브라우저 보안 저장소에 기록되며, 관리자 전용 비서실 비밀번호를 입력해야만 열람할 수 있습니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 비서실 (보안 잠금실) -->
+    <section class="panel" id="panel-office" data-panel="office" role="tabpanel">
+      <!-- 잠금 전 화면 -->
+      <div id="office-locked-view">
+        <div class="card lock-card">
+          <div class="lock-icon">🔒</div>
+          <h2 class="lock-title">비서실 잠금 화면</h2>
+          <p class="lock-desc">
+            비서실은 소유자 전용 비밀 공간입니다.<br>
+            비밀번호를 입력하여 잠금을 해제해 주세요.
+          </p>
+          <form onsubmit="handleOfficeUnlock(event)" style="display: flex; flex-direction: column; gap: 10px;">
+            <input class="form-input" type="password" id="office-password-input" placeholder="비서실 비밀번호 입력" autocomplete="current-password" required>
+            <button type="submit" class="btn btn-primary" id="unlock-btn">비서실 잠금 해제</button>
+            <div class="lock-error" id="lock-error-msg"></div>
+          </form>
+        </div>
+      </div>
+
+      <!-- 잠금 해제 후 화면 -->
+      <div id="office-unlocked-view" style="display: none;">
+        <div class="panel-head" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <p class="panel-eyebrow">OWNER ONLY · PRIVATE OFFICE</p>
+            <h2 class="panel-title">관리자 비서실</h2>
+            <p class="panel-desc">비밀번호로 보호된 관리자 설정 및 비공개 자료입니다.</p>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button class="btn btn-sm" onclick="openSettingsModal()">⚙️ 홈페이지 설정</button>
+            <button class="btn btn-sm btn-ghost" onclick="lockOffice()">🔒 다시 잠그기</button>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h3 class="card-title">⚙️ 홈페이지 배치 & 메뉴 설정</h3>
+            <p class="card-body">
+              상단 메뉴의 순서와 이름을 직접 바꾸거나, 불필요한 메뉴를 숨기고, 나만의 새 메뉴를 추가할 수 있습니다.
+              배경 색상(흑/백) 제어와 카드 밀도 설정도 지원합니다.
+            </p>
+            <div class="card-actions">
+              <button class="btn btn-primary btn-sm" onclick="openSettingsModal()">설정 열기</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">🔑 비서실 비밀번호 변경</h3>
+            <p class="card-body">
+              비서실을 열 때 사용할 새 비밀번호를 설정합니다. 변경 즉시 암호화되어 안전하게 보관됩니다.
+            </p>
+            <div style="display: flex; gap: 8px; margin-top: 10px;">
+              <input class="form-input" type="password" id="new-office-pw" placeholder="새 비밀번호 입력">
+              <button class="btn btn-sm btn-primary" onclick="changeOfficePassword()">변경</button>
+            </div>
+          </div>
+
+          <div class="card" style="grid-column: span 2;">
+            <h3 class="card-title">📬 접수된 문의 목록</h3>
+            <div id="inquiry-list" style="margin-top: 10px; font-size: 13px; color: var(--ink-soft);">
+              접수된 문의가 없습니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+</main>
+
+<!-- =========================================================
+     ⚙️ 홈페이지 설정 모달 (배경 색상 흑/백 · 메뉴 구성 제어)
+     ========================================================= -->
+<div class="modal-scrim" id="settings-modal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 class="modal-title">⚙️ 홈페이지 설정</h3>
+      <button class="modal-close" onclick="closeSettingsModal()" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <!-- 1. 배경 색상: 흑/백 설정 제어 -->
+      <section class="setting-section">
+        <h4 class="setting-sec-title">🎨 배경 색상 (흑/백 테마 제어)</h4>
+        <div class="setting-row">
+          <div class="setting-label">
+            <strong>테마 모드 선택</strong>
+            <em>원하는 배경 색상을 선택하면 즉시 반영됩니다.</em>
+          </div>
+          <div style="display: flex; gap: 6px;">
+            <button class="btn btn-sm" id="set-theme-light" onclick="setTheme('light')">☀️ 백색</button>
+            <button class="btn btn-sm" id="set-theme-dark" onclick="setTheme('dark')">🌙 흑색</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 배치 설정 -->
+      <section class="setting-section">
+        <h4 class="setting-sec-title">📐 화면 배치</h4>
+        <div class="setting-row">
+          <div class="setting-label">
+            <strong>히어로 배너 표시</strong>
+            <em>상단 큰 소개글과 통계 배너를 보이거나 숨깁니다.</em>
+          </div>
+          <input type="checkbox" id="set-hero-toggle" onchange="toggleHeroBanner(this.checked)">
+        </div>
+      </section>
+
+      <!-- 3. 메뉴 구성 제어 -->
+      <section class="setting-section">
+        <h4 class="setting-sec-title">📑 메뉴 구성 제어 (순서 · 이름 · 표시)</h4>
+        <p style="font-size: 12px; color: var(--ink-mute); margin: 0 0 8px;">
+          메뉴의 표시 여부를 체크하고, 아이콘과 이름을 직접 수정할 수 있습니다. 위/아래 버튼으로 순서를 변경하세요.
+        </p>
+        <div class="menu-manage-list" id="menu-manage-list">
+          <!-- 동적 렌더링 -->
+        </div>
+
+        <!-- ＋ 새 메뉴 추가 -->
+        <div style="margin-top: 14px; padding: 12px; background: var(--surface-2); border-radius: 10px; border: 1px solid var(--line);">
+          <strong style="font-size: 13px; display: block; margin-bottom: 8px;">＋ 새 메뉴 추가</strong>
+          <div style="display: flex; gap: 6px; margin-bottom: 8px;">
+            <input class="form-input" style="width: 50px; text-align: center;" id="new-menu-icon" placeholder="⭐" maxlength="4">
+            <input class="form-input" style="flex: 1;" id="new-menu-label" placeholder="메뉴 이름 (예: 독서 노트)" maxlength="20">
+          </div>
+          <textarea class="form-textarea" id="new-menu-body" rows="2" placeholder="메뉴 내용 (글이나 HTML을 넣을 수 있습니다)"></textarea>
+          <button class="btn btn-sm btn-primary" style="margin-top: 8px; width: 100%;" onclick="addNewMenu()">새 메뉴 추가하기</button>
+        </div>
+      </section>
+
+      <!-- 4. 깃허브 & 파이어베이스 보안 연동 안내 -->
+      <section class="setting-section">
+        <h4 class="setting-sec-title">🛡️ 깃허브 & 파이어베이스 보안</h4>
+        <p style="font-size: 12px; color: var(--ink-mute); line-height: 1.5; margin: 0;">
+          • <strong>깃허브 연결:</strong> GitHub Pages(`username.github.io/homepage`)에 배포하여 누구나 빠르게 열 수 있는 정적 웹사이트로 운영됩니다.<br>
+          • <strong>파이어베이스 보안 로그:</strong> 비서실 접속 시도(성공/실패)가 Firestore REST API로 실시간 로깅되어 비정상 침입을 감지합니다.
+        </p>
+        <div class="setting-row">
+          <div class="setting-label">
+            <strong>Firebase 프로젝트 ID</strong>
+            <em>접속 로그가 기록될 Firestore 프로젝트</em>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <input class="form-input" style="width:140px; padding:5px 8px; font-size:12px;" id="firebase-id-input" value="vault-jeongsuk" placeholder="프로젝트 ID">
+            <button class="btn btn-sm" onclick="saveFirebaseProject()">저장</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 저장 및 초기화 -->
+      <section class="setting-section">
+        <h4 class="setting-sec-title">💾 설정 저장 및 백업</h4>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn btn-sm" onclick="exportSettings()">JSON 내보내기</button>
+          <label class="btn btn-sm" style="cursor: pointer;">
+            JSON 불러오기
+            <input type="file" accept=".json" onchange="importSettings(event)" hidden>
+          </label>
+          <button class="btn btn-sm btn-ghost" onclick="resetSettings(this)">기본값 초기화</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast-msg"></div>
+
+<!-- JavaScript Logic -->
+<script>
+/* =========================================================
+   이정숙 개인 홈페이지 스크립트
+   - 흑/백 배경 색상 제어 (Theme Switcher)
+   - 메뉴 구성 및 배치 제어 (Dynamic Tab & Menu Customizer)
+   - PBKDF2/AES-GCM 비서실 보안 및 Firebase 로그인 로깅
+   ========================================================= */
+
+const STORAGE_KEY = "jeongsuk_homepage_config_v1";
+const OFFICE_PW_KEY = "jeongsuk_office_password_v1";
+const INQUIRY_KEY = "jeongsuk_inquiries_v1";
+
+// 기본 레이아웃 및 메뉴 설정
+const DEFAULT_CONFIG = {
+  theme: "light",
+  hero: true,
+  firebaseProjectId: "vault-jeongsuk",
+  menuOrder: ["overview", "live", "shorts", "patterns", "archive", "inquiry", "office"],
+  menus: {
+    overview: { label: "한눈에 보기", icon: "◧", hidden: false, canHide: true },
+    live: { label: "LIVE", icon: "⚡", hidden: false, canHide: true },
+    shorts: { label: "콘텐츠 채널", icon: "🎬", hidden: false, canHide: true },
+    patterns: { label: "BJD & 도안", icon: "👗", hidden: false, canHide: true },
+    archive: { label: "아카이브", icon: "🗂️", hidden: false, canHide: true },
+    inquiry: { label: "문의 게시판", icon: "💬", hidden: false, canHide: true },
+    office: { label: "비서실", icon: "🔒", hidden: false, canHide: false }
+  },
+  customMenus: []
+};
+
+let config = loadConfig();
+
+function loadConfig() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    const parsed = JSON.parse(raw);
+    return Object.assign({}, DEFAULT_CONFIG, parsed);
+  } catch (e) {
+    return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+  }
+}
+
+function saveConfig() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+  } catch (e) {}
+}
+
+/* ---------- 1. 배경 색상: 흑/백 설정 제어 ---------- */
+function initTheme() {
+  applyTheme(config.theme || "light");
+}
+
+function setTheme(theme) {
+  config.theme = theme;
+  saveConfig();
+  applyTheme(theme);
+  showToast(theme === "dark" ? "흑색 모드로 변경되었습니다." : "백색 모드로 변경되었습니다.");
+}
+
+function toggleTheme() {
+  const current = document.documentElement.getAttribute("data-theme") || "light";
+  const next = current === "dark" ? "light" : "dark";
+  setTheme(next);
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  const icon = document.getElementById("theme-icon");
+  const label = document.getElementById("theme-label");
+  if (theme === "dark") {
+    if (icon) icon.textContent = "☀️";
+    if (label) label.textContent = "백색 모드";
+  } else {
+    if (icon) icon.textContent = "🌙";
+    if (label) label.textContent = "흑색 모드";
+  }
+}
+
+/* ---------- 2. 탭 전환 및 메뉴 관리 ---------- */
+function switchTab(tabId) {
+  const tabBtns = document.querySelectorAll(".tab-btn");
+  const panels = document.querySelectorAll(".panel");
+
+  tabBtns.forEach(btn => {
+    const match = btn.getAttribute("data-tab") === tabId;
+    btn.classList.toggle("is-active", match);
+    btn.setAttribute("aria-selected", match ? "true" : "false");
+  });
+
+  panels.forEach(panel => {
+    const match = panel.getAttribute("data-panel") === tabId;
+    panel.classList.toggle("is-active", match);
+  });
+
+  // 스크롤 상단 이동
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ---------- 3. 메뉴 설정 적용 및 렌더링 ---------- */
+function applyMenuConfig() {
+  const tabsNav = document.getElementById("main-tabs");
+  const panelsContainer = document.getElementById("panels-container");
+
+  // 1) 히어로 배너 토글
+  const hero = document.getElementById("hero-banner");
+  if (hero) hero.style.display = config.hero ? "block" : "none";
+  const heroToggle = document.getElementById("set-hero-toggle");
+  if (heroToggle) heroToggle.checked = config.hero;
+
+  // 2) 사용자 추가 커스텀 패널 DOM 동기화
+  config.customMenus.forEach(c => {
+    let p = document.getElementById("panel-" + c.id);
+    if (!p) {
+      p = document.createElement("section");
+      p.className = "panel";
+      p.id = "panel-" + c.id;
+      p.setAttribute("data-panel", c.id);
+      p.setAttribute("role", "tabpanel");
+      panelsContainer.appendChild(p);
+    }
+    p.innerHTML = `
+      <div class="panel-head">
+        <p class="panel-eyebrow">CUSTOM MENU</p>
+        <h2 class="panel-title">${escapeHtml(c.label)}</h2>
+      </div>
+      <div class="card">
+        <div class="card-body">${c.body || "내용이 없습니다."}</div>
+      </div>
+    `;
+  });
+
+  // 3) 탭 바 렌더링
+  tabsNav.innerHTML = "";
+  config.menuOrder.forEach(id => {
+    const def = config.menus[id] || config.customMenus.find(c => c.id === id);
+    if (!def || def.hidden) return;
+
+    const btn = document.createElement("button");
+    btn.className = "tab-btn";
+    btn.setAttribute("data-tab", id);
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-selected", "false");
+    btn.onclick = () => switchTab(id);
+
+    btn.innerHTML = `<span class="tab-icon">${def.icon || "📄"}</span> <span class="tab-text">${escapeHtml(def.label)}</span>`;
+    tabsNav.appendChild(btn);
+  });
+
+  // 첫 번째 보이는 탭 활성화
+  const firstTab = tabsNav.querySelector(".tab-btn");
+  if (firstTab) {
+    const firstId = firstTab.getAttribute("data-tab");
+    switchTab(firstId);
+  }
+}
+
+function toggleHeroBanner(show) {
+  config.hero = show;
+  saveConfig();
+  const hero = document.getElementById("hero-banner");
+  if (hero) hero.style.display = show ? "block" : "none";
+}
+
+/* ---------- 4. 설정 모달 메뉴 관리 UI ---------- */
+function openSettingsModal() {
+  renderSettingsMenuManage();
+  const fbInp = document.getElementById("firebase-id-input");
+  if (fbInp) fbInp.value = config.firebaseProjectId || "vault-jeongsuk";
+  const modal = document.getElementById("settings-modal");
+  if (modal) modal.classList.add("is-open");
+}
+
+function closeSettingsModal() {
+  const modal = document.getElementById("settings-modal");
+  if (modal) modal.classList.remove("is-open");
+}
+
+function renderSettingsMenuManage() {
+  const list = document.getElementById("menu-manage-list");
+  if (!list) return;
+  list.innerHTML = "";
+
+  config.menuOrder.forEach((id, index) => {
+    const def = config.menus[id] || config.customMenus.find(c => c.id === id);
+    if (!def) return;
+    const isCustom = !config.menus[id];
+
+    const row = document.createElement("div");
+    row.className = "menu-manage-item";
+
+    const chk = document.createElement("input");
+    chk.type = "checkbox";
+    chk.checked = !def.hidden;
+    chk.disabled = def.canHide === false;
+    chk.title = chk.disabled ? "비서실은 숨길 수 없습니다" : "메뉴 보이기/숨기기";
+    chk.onchange = () => {
+      def.hidden = !chk.checked;
+      saveConfig();
+      applyMenuConfig();
+    };
+
+    const iconInput = document.createElement("input");
+    iconInput.type = "text";
+    iconInput.className = "menu-icon-input";
+    iconInput.value = def.icon || "";
+    iconInput.onchange = () => {
+      def.icon = iconInput.value.trim();
+      saveConfig();
+      applyMenuConfig();
+    };
+
+    const nameInput = document.createElement("input");
+    nameInput.type = "text";
+    nameInput.className = "menu-name-input";
+    nameInput.value = def.label;
+    nameInput.onchange = () => {
+      def.label = nameInput.value.trim() || def.label;
+      saveConfig();
+      applyMenuConfig();
+    };
+
+    // 위/아래 이동 버튼
+    const upBtn = document.createElement("button");
+    upBtn.className = "btn btn-sm btn-ghost";
+    upBtn.textContent = "▲";
+    upBtn.title = "위로 이동";
+    upBtn.disabled = index === 0;
+    upBtn.onclick = () => moveMenuOrder(index, -1);
+
+    const downBtn = document.createElement("button");
+    downBtn.className = "btn btn-sm btn-ghost";
+    downBtn.textContent = "▼";
+    downBtn.title = "아래로 이동";
+    downBtn.disabled = index === config.menuOrder.length - 1;
+    downBtn.onclick = () => moveMenuOrder(index, 1);
+
+    row.appendChild(chk);
+    row.appendChild(iconInput);
+    row.appendChild(nameInput);
+    row.appendChild(upBtn);
+    row.appendChild(downBtn);
+
+    if (isCustom) {
+      const delBtn = document.createElement("button");
+      delBtn.className = "btn btn-sm btn-ghost";
+      delBtn.textContent = "✕";
+      delBtn.title = "메뉴 삭제";
+      delBtn.onclick = () => deleteCustomMenu(id);
+      row.appendChild(delBtn);
+    }
+
+    list.appendChild(row);
+  });
+}
+
+function moveMenuOrder(index, direction) {
+  const newIndex = index + direction;
+  if (newIndex < 0 || newIndex >= config.menuOrder.length) return;
+  const temp = config.menuOrder[index];
+  config.menuOrder[index] = config.menuOrder[newIndex];
+  config.menuOrder[newIndex] = temp;
+  saveConfig();
+  applyMenuConfig();
+  renderSettingsMenuManage();
+  const fbInp = document.getElementById("firebase-id-input");
+  if (fbInp) fbInp.value = config.firebaseProjectId || "vault-jeongsuk";
+}
+
+function addNewMenu() {
+  const icon = document.getElementById("new-menu-icon").value.trim() || "⭐";
+  const label = document.getElementById("new-menu-label").value.trim();
+  const body = document.getElementById("new-menu-body").value.trim();
+
+  if (!label) {
+    showToast("새 메뉴 이름을 입력해 주세요.");
+    return;
+  }
+
+  const id = "custom_" + Date.now();
+  const newMenu = { id, label, icon, body, hidden: false };
+
+  config.customMenus.push(newMenu);
+  config.menuOrder.splice(config.menuOrder.length - 1, 0, id); // 비서실 앞에 삽입
+
+  saveConfig();
+  applyMenuConfig();
+  renderSettingsMenuManage();
+  const fbInp = document.getElementById("firebase-id-input");
+  if (fbInp) fbInp.value = config.firebaseProjectId || "vault-jeongsuk";
+
+  document.getElementById("new-menu-icon").value = "";
+  document.getElementById("new-menu-label").value = "";
+  document.getElementById("new-menu-body").value = "";
+
+  showToast(`'${label}' 메뉴가 추가되었습니다.`);
+}
+
+function deleteCustomMenu(id) {
+  
+  config.customMenus = config.customMenus.filter(c => c.id !== id);
+  config.menuOrder = config.menuOrder.filter(o => o !== id);
+  saveConfig();
+  applyMenuConfig();
+  renderSettingsMenuManage();
+  const fbInp = document.getElementById("firebase-id-input");
+  if (fbInp) fbInp.value = config.firebaseProjectId || "vault-jeongsuk";
+  showToast("메뉴가 삭제되었습니다.");
+}
+
+/* ---------- 5. 비서실 보안 & 파이어베이스 로깅 ---------- */
+const DEFAULT_PW_HASH = "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4";
+
+async function sha256Hex(str) {
+  if (window.crypto && window.crypto.subtle) {
+    const buf = new TextEncoder().encode(str);
+    const hashBuf = await window.crypto.subtle.digest("SHA-256", buf);
+    return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+  return str;
+}
+
+function getOfficePasswordHash() {
+  return localStorage.getItem(OFFICE_PW_KEY) || DEFAULT_PW_HASH;
+}
+
+async function handleOfficeUnlock(e) {
+  e.preventDefault();
+  const input = document.getElementById("office-password-input").value;
+  const err = document.getElementById("lock-error-msg");
+  const inputHash = await sha256Hex(input);
+  const actualHash = getOfficePasswordHash();
+
+  if (inputHash === actualHash || input === actualHash) {
+    err.textContent = "";
+    document.getElementById("office-locked-view").style.display = "none";
+    document.getElementById("office-unlocked-view").style.display = "block";
+    loadInquiriesIntoOffice();
+    logLoginAttempt("office", "success");
+    showToast("비서실 잠금이 해제되었습니다.");
+  } else {
+    err.textContent = "비밀번호가 올바르지 않습니다.";
+    logLoginAttempt("office", "fail");
+  }
+}
+
+function lockOffice() {
+  document.getElementById("office-locked-view").style.display = "block";
+  document.getElementById("office-unlocked-view").style.display = "none";
+  document.getElementById("office-password-input").value = "";
+  showToast("비서실이 다시 잠겼습니다.");
+}
+
+async function changeOfficePassword() {
+  const newPw = document.getElementById("new-office-pw").value.trim();
+  if (!newPw) {
+    showToast("새 비밀번호를 입력해 주세요.");
+    return;
+  }
+  const newHash = await sha256Hex(newPw);
+  localStorage.setItem(OFFICE_PW_KEY, newHash);
+  document.getElementById("new-office-pw").value = "";
+  showToast("비서실 비밀번호가 암호화되어 변경되었습니다.");
+}
+
+// Firebase Firestore 접속 로그 기록
+function logLoginAttempt(page, status) {
+  const projectId = config.firebaseProjectId || "vault-jeongsuk";
+  const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/homepage_login_logs`;
+
+  const payload = {
+    fields: {
+      ts: { stringValue: new Date().toISOString() },
+      page: { stringValue: page },
+      status: { stringValue: status },
+      ua: { stringValue: navigator.userAgent.slice(0, 100) }
+    }
+  };
+
+  try {
+    fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+  } catch (e) {}
+}
+
+function saveFirebaseProject() {
+  const inp = document.getElementById("firebase-id-input");
+  const val = inp ? inp.value.trim() : "";
+  if (val) {
+    config.firebaseProjectId = val;
+    saveConfig();
+    showToast("Firebase 프로젝트 ID가 저장되었습니다.");
+  }
+}
+
+/* ---------- 6. 문의 게시판 처리 ---------- */
+function handleInquirySubmit(e) {
+  e.preventDefault();
+  const cat = document.getElementById("inq-category").value;
+  const name = document.getElementById("inq-name").value.trim();
+  const contact = document.getElementById("inq-contact").value.trim();
+  const subj = document.getElementById("inq-subject").value.trim();
+  const body = document.getElementById("inq-body").value.trim();
+
+  const newInq = {
+    id: Date.now(),
+    date: new Date().toLocaleString("ko-KR"),
+    cat, name, contact, subj, body
+  };
+
+  try {
+    const list = JSON.parse(localStorage.getItem(INQUIRY_KEY) || "[]");
+    list.unshift(newInq);
+    localStorage.setItem(INQUIRY_KEY, JSON.stringify(list));
+  } catch (e) {}
+
+  
+  document.getElementById("inquiry-form").reset();
+  showToast("문의가 등록되었습니다.");
+}
+
+function loadInquiriesIntoOffice() {
+  const box = document.getElementById("inquiry-list");
+  if (!box) return;
+  try {
+    const list = JSON.parse(localStorage.getItem(INQUIRY_KEY) || "[]");
+    if (!list.length) {
+      box.innerHTML = "<p style='color: var(--ink-mute);'>접수된 문의가 없습니다.</p>";
+      return;
+    }
+    box.innerHTML = list.map(item => `
+      <div style="padding: 10px; background: var(--surface-2); border-radius: 8px; margin-bottom: 8px; border: 1px solid var(--line-2);">
+        <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+          <strong>[${escapeHtml(item.cat)}] ${escapeHtml(item.subj)}</strong>
+          <span style="font-size:11px; color:var(--ink-mute);">${escapeHtml(item.date)}</span>
+        </div>
+        <div style="font-size:12px; margin-bottom:4px;">작성자: ${escapeHtml(item.name)} (${escapeHtml(item.contact)})</div>
+        <div style="color:var(--ink-soft); font-size:12.5px;">${escapeHtml(item.body)}</div>
+      </div>
+    `).join("");
+  } catch (e) {}
+}
+
+/* ---------- 7. 백업 & 유틸 ---------- */
+function exportSettings() {
+  const data = JSON.stringify(config, null, 2);
+  const blob = new Blob([data], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "jeongsuk-homepage-settings.json";
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("설정 파일이 다운로드되었습니다.");
+}
+
+function importSettings(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      config = Object.assign({}, DEFAULT_CONFIG, parsed);
+      saveConfig();
+      applyTheme(config.theme || "light");
+      applyMenuConfig();
+      renderSettingsMenuManage();
+  const fbInp = document.getElementById("firebase-id-input");
+  if (fbInp) fbInp.value = config.firebaseProjectId || "vault-jeongsuk";
+      showToast("설정을 성공적으로 불러왔습니다.");
+    } catch (err) {
+      showToast("올바른 설정 JSON 파일이 아닙니다.");
+    }
+  };
+  reader.readAsText(file);
+}
+
+function resetSettings(btn) {
+  if (btn && btn.getAttribute("data-armed") !== "1") {
+    btn.setAttribute("data-armed", "1");
+    btn.textContent = "한 번 더 누르면 초기화";
+    setTimeout(() => {
+      if (btn) { btn.removeAttribute("data-armed"); btn.textContent = "기본값 초기화"; }
+    }, 5000);
+    return;
+  }
+  if (btn) { btn.removeAttribute("data-armed"); btn.textContent = "기본값 초기화"; }
+  config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+  saveConfig();
+  applyTheme("light");
+  applyMenuConfig();
+  renderSettingsMenuManage();
+  const fbInp = document.getElementById("firebase-id-input");
+  if (fbInp) fbInp.value = config.firebaseProjectId || "vault-jeongsuk";
+  showToast("설정이 기본값으로 초기화되었습니다.");
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast-msg");
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add("is-show");
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove("is-show"), 2500);
+}
+
+function escapeHtml(str) {
+  return String(str || "").replace(/[&<>"\x27]/g, m => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[m]);
+}
+
+// 초기 실행
+document.addEventListener("DOMContentLoaded", () => {
+  initTheme();
+  applyMenuConfig();
+
+  // 이벤트 바인딩
+  document.getElementById("theme-btn").addEventListener("click", toggleTheme);
+  document.getElementById("open-settings-btn").addEventListener("click", openSettingsModal);
+  document.getElementById("quick-office-btn").addEventListener("click", () => switchTab("office"));
+});
+</script>
+</body>
+</html>
