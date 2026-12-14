@@ -278,9 +278,9 @@ html[data-theme="dark"] .card-badge.live { background: #14532d; color: #86efac; 
   position: fixed; inset: 0; z-index: 200;
   background: rgba(15, 23, 42, .6); backdrop-filter: blur(4px);
   display: flex; align-items: center; justify-content: center;
-  padding: 16px; opacity: 0; pointer-events: none; transition: opacity .2s var(--ease);
+  padding: 16px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s var(--ease), visibility .2s var(--ease);
 }
-.modal-scrim.is-open { opacity: 1; pointer-events: auto; }
+.modal-scrim.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
 .modal-card {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
   max-width: 540px; width: 100%; max-height: 88vh; display: flex; flex-direction: column;
