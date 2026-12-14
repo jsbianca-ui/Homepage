@@ -413,6 +413,10 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
 .rec-table th, .rec-table td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--line); }
 .rec-table th { font-weight: 700; color: var(--ink); background: var(--surface); }
 .rec-table td { color: var(--ink-soft); }
+.pdf-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 4px 6px; margin-top: 8px; }
+.pdf-links a { display: block; padding: 4px 7px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line); font-size: 11.8px; font-weight: 600; color: var(--accent-d) !important; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pdf-links a:hover { border-color: var(--accent); background: var(--accent-soft); text-decoration: none !important; }
+.pdf-links a.is-latest { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
 </style>
 </head>
 <body>
@@ -993,7 +997,7 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
             오비츠11, USD, MSD, SD 4대 표준 규격을 지원하며, 오차 없는 1:1 실물 크기 PDF로 제공됩니다.
           </p>
           <details class="rec">
-            <summary>회차·규격 자세히 보기</summary>
+            <summary>회차별 PDF 바로보기 · 규격 자세히 보기</summary>
             <div class="rec-body">
               <span class="rec-tag">현재</span> 22탄 · 2026-12-14 · 20종 (패턴북 241쪽) · 누적 280종
               <table class="rec-table">
@@ -1009,11 +1013,38 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
                 <li>1/3 SD — 58~60cm · 가슴 250 · 허리 190 · 시접 6mm</li>
                 <li>A4보다 큰 조각은 축소하지 않고 A1·A2로 나누어 맞춤선으로 이어 붙입니다.</li>
               </ul>
+              <p style="margin:10px 0 0;"><strong>회차별 PDF</strong> — 누르면 드라이브에서 A4 PDF가 바로 열립니다 (본인 계정 전용)</p>
+              <div class="pdf-links">
+                <a class="is-latest" href="https://drive.google.com/file/d/1jpDcYZJuGP81AxfD8Ix9BzR9WxiLzrFw/view" target="_blank" rel="noopener">22탄 12/14 · 20종 ↗</a>
+                <a href="https://drive.google.com/file/d/1HftHmNi2DHWcRO-xlGiTqyiMRjJmg7Ye/view" target="_blank" rel="noopener">21탄 12/13 · 20종 ↗</a>
+                <a href="https://drive.google.com/file/d/1RxtBfDD7uuuwjPv2512TuXKv2BaUki_z/view" target="_blank" rel="noopener">20탄 12/12 · 20종 ↗</a>
+                <a href="https://drive.google.com/file/d/1pe4KmWbsEKoXZ-ALqvJKAVr4l1UplOcs/view" target="_blank" rel="noopener">19탄 12/11 · 20종 ↗</a>
+                <a href="https://drive.google.com/file/d/1-mT8JqEZiiCMc-yJOXbL29umXHDF5ZFA/view" target="_blank" rel="noopener">18탄 12/10 · 20종 ↗</a>
+                <a href="https://drive.google.com/file/d/16gdYo6Cpw4sIwqO9GmNNLydEmhI_W7UR/view" target="_blank" rel="noopener">17탄 12/09 · 20종 ↗</a>
+                <a href="https://drive.google.com/file/d/1k5n8xSoCcDJiOqwx4k4bCjjrXAqzsbcg/view" target="_blank" rel="noopener">16탄 12/08 · 10종 ↗</a>
+                <a href="https://drive.google.com/file/d/1vaiHOHg3MJojzI7Qcdg-LUlbZ_Lc37vt/view" target="_blank" rel="noopener">15탄 12/07 · 10종 ↗</a>
+                <a href="https://drive.google.com/file/d/1IPDcM5LPl0Yt1IO6lZqMqU2fhlJYVo1h/view" target="_blank" rel="noopener">14탄 12/06 · 10종 ↗</a>
+                <a href="https://drive.google.com/file/d/1CzjhZJDqaQ3EkXU3jjtTtqxAQw0kHWdf/view" target="_blank" rel="noopener">13탄 12/05 · 10종 ↗</a>
+                <a href="https://drive.google.com/file/d/1O-LMAIIp0RnO8h1w976JT-SVMOaiEcxK/view" target="_blank" rel="noopener">12탄 12/04 · 10종 ↗</a>
+                <a href="https://drive.google.com/file/d/1eIYwlYXaS4NoaHsaSp0Fd6ZIUcrfCAsD/view" target="_blank" rel="noopener">11탄 12/03 · 10종 ↗</a>
+                <a href="https://drive.google.com/file/d/1if9znNuthhWhm46ixsqM0tANOFxa8RvT/view" target="_blank" rel="noopener">10탄 12/02 · 10종 ↗</a>
+                <a href="https://drive.google.com/file/d/1iNXztk6OeK0H-nWRDR-axori0P4EHdKe/view" target="_blank" rel="noopener">9탄 12/01 · 10종 ↗</a>
+                <a href="https://drive.google.com/file/d/1efO0hvxjpLaCmqluzmvXpP5RU1QIo73f/view" target="_blank" rel="noopener">8탄 11/30 · 10종 ↗</a>
+                <a href="https://drive.google.com/file/d/16mOq3vAJ62MkVWdd_kSJ4alGNC0ucue-/view" target="_blank" rel="noopener">7탄 11/29 · 10종 ↗</a>
+                <a href="https://drive.google.com/file/d/1eFFUE0cxc69j2Q4-qQdHC8IQqqs4wgSv/view" target="_blank" rel="noopener">6탄 11/28 · 10종 ↗</a>
+                <a href="https://drive.google.com/file/d/1fF3DS-Tyg9jkqVuCrFHCX3lhnOx7CD8w/view" target="_blank" rel="noopener">5탄 11/27 · 10종 ↗</a>
+                <a href="https://drive.google.com/file/d/13DC-4s4AEBIPmX81YQov4tayz4AZwyml/view" target="_blank" rel="noopener">4탄 11/26 · 10종 ↗</a>
+                <a href="https://drive.google.com/file/d/1BeAk-z00pl4k1DoqyqxgbNnbRhbi2XMo/view" target="_blank" rel="noopener">3탄 11/25 · 10종 ↗</a>
+                <a href="https://drive.google.com/file/d/1_YMNUJJumH_iFG2qknpmBmFbP5cxuP9S/view" target="_blank" rel="noopener">2탄 11/24 · 10종 ↗</a>
+                <a href="https://drive.google.com/file/d/15gO_gz-secnqVz21CjXmi4O0t2f3x7VI/view" target="_blank" rel="noopener">1탄 11/23 · 기본 원피스 ↗</a>
+              </div>
             </div>
           </details>
           <div class="card-actions">
             <span class="card-badge">22탄 완료</span>
-            <a class="btn btn-sm btn-primary" href="https://app.notion.com/p/BJD-42234f37f69081c6b9d9f9fab649a2a1" target="_blank" rel="noopener">노션 아카이브 열기 ↗</a>
+            <a class="btn btn-sm btn-primary" href="https://drive.google.com/file/d/1jpDcYZJuGP81AxfD8Ix9BzR9WxiLzrFw/view" target="_blank" rel="noopener">최신 PDF 바로보기 ↗</a>
+            <a class="btn btn-sm" href="https://drive.google.com/drive/folders/1Z53Js10s9NEc-atPqY_Ubawd0uxYCaSA" target="_blank" rel="noopener">전체 PDF 폴더 열기 ↗</a>
+            <a class="btn btn-sm btn-ghost" href="https://app.notion.com/p/BJD-42234f37f69081c6b9d9f9fab649a2a1" target="_blank" rel="noopener">노션 아카이브 열기 ↗</a>
           </div>
         </div>
 
@@ -1024,7 +1055,7 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
             팔찌, 목걸이, 반지, 귀걸이, 발찌 5대 카테고리 실제 착용 가능 사이즈 도안집.
           </p>
           <details class="rec">
-            <summary>도안 원칙·최근 회차 보기</summary>
+            <summary>회차별 PDF 바로보기 · 도안 원칙 보기</summary>
             <div class="rec-body">
               <span class="rec-tag">최근</span> 13탄 · 2026-12-08 · 10종 (도안북 23쪽) · 누적 130종<br>
               매 회차 10종씩 완성 착용 이미지와 함께 올립니다.
@@ -1033,11 +1064,29 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
                 <li>완성 길이 = 비즈 지름의 합 + 부자재 — 도안마다 계산표를 넣어 실제 착용 길이와 오차가 나지 않습니다.</li>
                 <li>A4에 100%로 인쇄하면 도안 위에 비즈를 올려놓고 순서를 확인하며 꿸 수 있습니다.</li>
               </ul>
+              <p style="margin:10px 0 0;"><strong>회차별 PDF</strong> — 2026-12-09부터 당분간 쉽니다 (재개 시점은 정숙 님이 정함)</p>
+              <div class="pdf-links">
+                <a class="is-latest" href="https://drive.google.com/file/d/1AbvE8JgqSqB8zZKQoU0wlbBjzA-OXpkK/view" target="_blank" rel="noopener">13탄 12/08 · 10종 ↗</a>
+                <a href="https://drive.google.com/file/d/17HeMQrR_l8YLDAkdqre6b0ceWt7xsC0b/view" target="_blank" rel="noopener">12탄 12/07 · 10종 ↗</a>
+                <a href="https://drive.google.com/file/d/1gTEGfb-nwlXf7lVrUvzdsuRnsRZQir4m/view" target="_blank" rel="noopener">11탄 12/06 · 10종 ↗</a>
+                <a href="https://drive.google.com/file/d/1fy9iKS0A_MYaZXGTKWBAHkNLna_PSS9x/view" target="_blank" rel="noopener">10탄 12/05 · 10종 ↗</a>
+                <a href="https://drive.google.com/file/d/1Yzb1XDTZIOCq4CZTgv8H2s5mttsXgKK7/view" target="_blank" rel="noopener">9탄 12/04 · 10종 ↗</a>
+                <a href="https://drive.google.com/file/d/16F9m42tdCYFPTPThxKYOer9F_fE42ghe/view" target="_blank" rel="noopener">8탄 12/03 · 10종 ↗</a>
+                <a href="https://drive.google.com/file/d/1bvQ4FaXa5x7vxxrIh9dlWA-VnlPCfQsb/view" target="_blank" rel="noopener">7탄 12/02 · 10종 ↗</a>
+                <a href="https://drive.google.com/file/d/1rNfXs5HGG2pZzkonb63N4Qtsufo1qIXJ/view" target="_blank" rel="noopener">6탄 12/01 · 10종 ↗</a>
+                <a href="https://drive.google.com/file/d/1iqozGLs8K19ZrPhXuWlyF2gsVtzPX8q0/view" target="_blank" rel="noopener">5탄 11/30 · 10종 ↗</a>
+                <a href="https://drive.google.com/file/d/177--PJrnF1506tO-z8-B0eZ-eKBoZRN9/view" target="_blank" rel="noopener">4탄 11/29 · 10종 ↗</a>
+                <a href="https://drive.google.com/file/d/1blvhgGmAna0nGoP2Z7NZruSLiW3S5lUd/view" target="_blank" rel="noopener">3탄 11/28 · 10종 ↗</a>
+                <a href="https://drive.google.com/file/d/1dJaNgxr1i1reuhYJjy84HD-tQsMWhYkg/view" target="_blank" rel="noopener">2탄 11/27 · 10종 ↗</a>
+                <a href="https://drive.google.com/file/d/1pHTbQSzyoxQ810mypMhHpydFHPtRu8Vq/view" target="_blank" rel="noopener">1탄 11/26 · 10종 ↗</a>
+              </div>
             </div>
           </details>
           <div class="card-actions">
             <span class="card-badge">13탄 130종</span>
-            <a class="btn btn-sm btn-primary" href="https://app.notion.com/p/1-1-42434f37f69081f48759e9bbf4bad189" target="_blank" rel="noopener">노션 도안 열기 ↗</a>
+            <a class="btn btn-sm btn-primary" href="https://drive.google.com/file/d/1AbvE8JgqSqB8zZKQoU0wlbBjzA-OXpkK/view" target="_blank" rel="noopener">최신 PDF 바로보기 ↗</a>
+            <a class="btn btn-sm" href="https://drive.google.com/drive/folders/1BFszws2LkyyuCyGwEUbjuR1xcQV4PB9s" target="_blank" rel="noopener">전체 PDF 폴더 열기 ↗</a>
+            <a class="btn btn-sm btn-ghost" href="https://app.notion.com/p/1-1-42434f37f69081f48759e9bbf4bad189" target="_blank" rel="noopener">노션 도안 열기 ↗</a>
           </div>
         </div>
 
@@ -1048,7 +1097,7 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
             샌드위치 12종과 특제 소스 3종, 38개 식재료 구매처를 완벽하게 정리한 A4 책자형 PDF.
           </p>
           <details class="rec">
-            <summary>수록 내용 보기</summary>
+            <summary>수록 내용 · PDF 바로보기</summary>
             <div class="rec-body">
               <ul>
                 <li>샌드위치 12종 — 재료·분량·만드는 순서를 A4 한 장으로 정리</li>
@@ -1056,11 +1105,17 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
                 <li>식재료 구매처 38곳 — 어디서 사면 좋은지를 함께 정리</li>
                 <li>2026-12-13 「A4 책자형 PDF로」 요청으로 책자형으로 묶었고, 노션에도 함께 저장했습니다.</li>
               </ul>
+              <p style="margin:10px 0 0;"><strong>PDF</strong> — A4 책자형 24쪽, 인쇄해서 그대로 쓸 수 있습니다</p>
+              <div class="pdf-links">
+                <a class="is-latest" href="https://drive.google.com/file/d/1RbNZ1n3JPEPixsYU-V_NZ8CIUjqOhyEN/view" target="_blank" rel="noopener">A4 책자형 24쪽 ↗</a>
+              </div>
             </div>
           </details>
           <div class="card-actions">
             <span class="card-badge">A4 24쪽 완간</span>
-            <a class="btn btn-sm btn-primary" href="https://app.notion.com/p/43534f37f69081868426ca897639f0c2" target="_blank" rel="noopener">노션 레시피북 열기 ↗</a>
+            <a class="btn btn-sm btn-primary" href="https://drive.google.com/file/d/1RbNZ1n3JPEPixsYU-V_NZ8CIUjqOhyEN/view" target="_blank" rel="noopener">최신 PDF 바로보기 ↗</a>
+            <a class="btn btn-sm" href="https://drive.google.com/drive/folders/1SyYn30obYEjMS75xi_ChVGSTJ02Chsk4" target="_blank" rel="noopener">전체 PDF 폴더 열기 ↗</a>
+            <a class="btn btn-sm btn-ghost" href="https://app.notion.com/p/43534f37f69081868426ca897639f0c2" target="_blank" rel="noopener">노션 레시피북 열기 ↗</a>
           </div>
         </div>
       </div>
@@ -1161,17 +1216,19 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
         <div class="card">
           <div class="card-head">
             <div><div class="card-kicker">04</div><h3 class="card-title">일상·건강·생활</h3></div>
-            <span class="mini-count">6건</span>
+            <span class="mini-count">7건</span>
           </div>
-          <p class="card-body">생활 점검리스트, 일기 앱(POPdiary), 근무 데이터 앱, 혈압 기록 앱.</p>
+          <p class="card-body">도안북·레시피북 PDF 보관함, 생활 점검리스트, 일기 앱(POPdiary), 근무 데이터 앱, 혈압 기록 앱.</p>
           <details class="rec">
-            <summary>안의 항목 6건 보기</summary>
+            <summary>안의 항목 7건 보기</summary>
             <div class="rec-body">
               <ul>
+                <li><span class="rec-tag">폴더</span> 도안북·레시피북 PDF 보관함 — BJD 패턴북 22건 · 비즈 도안북 13건 · 레시피북 1건</li>
                 <li><span class="rec-tag">폴더</span> 일상 생활점검 · POPdiary · KinmuData-Android</li>
                 <li><span class="rec-tag">파일</span> 일상 점검리스트(시트)</li>
                 <li><span class="rec-tag">파일</span> 혈압 측정 기록 앱(사이트, 동명 2건)</li>
               </ul>
+              <a href="https://drive.google.com/drive/folders/1ioN70rtO6NhAT7cND1CBja3se1gqpEs_" target="_blank" rel="noopener">도안북·레시피북 PDF 보관함 바로 열기 ↗</a>
             </div>
           </details>
           <div class="card-actions">
