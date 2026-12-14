@@ -354,10 +354,11 @@ html[data-theme="dark"] .card-badge.live { background: #14532d; color: #86efac; 
 }
 .rec > summary::-webkit-details-marker { display: none; }
 .rec > summary::after {
-  content: "⌄"; margin-left: auto; color: var(--ink-mute); font-size: 13px; line-height: 1;
-  transition: transform .18s var(--ease);
+  content: ""; margin-left: auto; width: 7px; height: 7px; margin-top: -3px;
+  border-right: 2px solid var(--ink-mute); border-bottom: 2px solid var(--ink-mute);
+  transform: rotate(45deg); transition: transform .18s var(--ease);
 }
-.rec[open] > summary::after { transform: rotate(180deg); }
+.rec[open] > summary::after { transform: rotate(225deg); margin-top: 2px; }
 .rec > summary:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface-2)); }
 .rec-body { padding: 2px 12px 12px; font-size: 12.5px; color: var(--ink-soft); line-height: 1.7; }
 .rec-body ul { margin: 6px 0 4px; padding-left: 17px; }
