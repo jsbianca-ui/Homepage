@@ -471,8 +471,7 @@ html[data-theme="dark"] .pdf-links a,
 html[data-theme="dark"] .rec-body a,
 html[data-theme="dark"] .link-open { color: #fbcfe8 !important; }
 
-/* 탭 바: 옆으로 넘길 수 있다는 표시 */
-.tabs-wrap { position: relative; }
+/* 탭 바: 옆으로 넘길 수 있다는 표시 (탭 줄은 기존처럼 sticky 유지) */
 .tabs-fade {
   position: absolute; top: 0; bottom: 0; width: 42px; pointer-events: none;
   opacity: 0; transition: opacity .2s var(--ease); z-index: 2;
@@ -529,7 +528,8 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
   .tabs-wrap { margin: -4px -12px 14px; padding: 10px 12px; }
   .tabs-fade { width: 34px; }
   .hero { padding: 20px 16px; }
-  .hero-title { font-size: 21px; }
+  .hero-title { font-size: 20px; word-break: keep-all; }
+  .tabs-more-hint { font-size: 11px; }
   .modal-card { max-height: 92vh; }
   .grid-2, .grid-3 { grid-template-columns: 1fr; }
   .rec-table { font-size: 11.5px; }
