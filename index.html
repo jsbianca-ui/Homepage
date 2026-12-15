@@ -511,6 +511,10 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
 .lock-or::before, .lock-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .lock-note { font-size: 11.5px; color: var(--ink-mute); margin-top: 12px; line-height: 1.5; }
 .req-star { color: #db2777; font-weight: 700; }
+.setting-note {
+  font-size: 12.5px; color: var(--ink-soft); line-height: 1.55; margin: 0;
+  padding: 10px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line-2);
+}
 
 @media (max-width: 520px) {
   :root { --header-h: 56px; }
@@ -551,7 +555,7 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
     </a>
     <div class="header-actions">
       <!-- 배경 색상: 흑/백 제어 버튼 -->
-      <button class="theme-toggle" id="theme-btn" type="button" aria-label="흑/백 배경 색상 전환">
+      <button class="theme-toggle" id="theme-btn" type="button" aria-label="화면을 밝게 또는 어둡게 바꾸기">
         <span id="theme-icon">🌙</span>
         <span id="theme-label">흑색 모드</span>
       </button>
@@ -586,7 +590,7 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
       <div class="stat-pill">📚 배움·프로그램 보관함 <strong>24편</strong></div>
       <div class="stat-pill">⚖️ AI 경매 대시보드 <strong>v4.2 가동</strong></div>
       <div class="stat-pill">🗂️ 분리 정리 기록 <strong>드라이브 43건 · 노션 13종</strong></div>
-      <div class="stat-pill">☁️ Firebase 동기화 <strong>whakrxl 연결</strong></div>
+      <div class="stat-pill">📿 비즈 액세서리 도안 <strong>130종(13탄)</strong></div>
     </div>
   </section>
 
@@ -722,7 +726,7 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
         <article class="card">
           <div class="card-head">
             <div>
-              <div class="card-kicker">GOOGLE DRIVE · l64134286</div>
+              <div class="card-kicker">GOOGLE DRIVE · 5개 카테고리</div>
               <h3 class="card-title">📂 내 드라이브 5개 카테고리</h3>
             </div>
             <span class="mini-count">43건</span>
@@ -748,7 +752,7 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
                 <li><a href="https://drive.google.com/drive/folders/1OJ89UvPmsfTeSan3lhxQK8b2u6efx7ox" target="_blank" rel="noopener">04 일상·건강·생활</a> — 폴더 6 + 파일 3 (9건)</li>
                 <li><a href="https://drive.google.com/drive/folders/1OWW_TEIkzb4iyXTrLRdPbyR7AzFU0nyZ" target="_blank" rel="noopener">05 기타·백업·미완성</a> — 폴더 4 + 파일 1 (5건)</li>
               </ul>
-              <div class="sec-note">드라이브 폴더는 정숙 님 계정(l64134286@gmail.com)으로 로그인해야 열립니다.</div>
+              <div class="sec-note">드라이브 폴더는 정숙 님 본인 계정으로 로그인해야 열립니다.</div>
             </div>
           </details>
           <div class="card-actions">
@@ -1166,6 +1170,11 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
         <p class="panel-eyebrow">04 — BJD & HANDMADE PATTERNS</p>
         <h2 class="panel-title">1:1 실물 크기 패턴북 & 핸드메이드</h2>
         <p class="panel-desc">직접 재단하고 착용할 수 있는 100% 실물 크기 도안 아카이브입니다.</p>
+        <div class="card-actions" style="margin-top: 10px;">
+          <a class="btn btn-sm btn-primary" href="https://drive.google.com/drive/folders/1ioN70rtO6NhAT7cND1CBja3se1gqpEs_" target="_blank" rel="noopener">📂 도안 폴더 열기 (드라이브) ↗</a>
+          <a class="btn btn-sm" href="https://app.notion.com/p/BJD-42234f37f69081c6b9d9f9fab649a2a1" target="_blank" rel="noopener">노션 아카이브 열기 ↗</a>
+          <span class="sec-note" style="margin-left:4px;">회차별 PDF는 아래 카드에서 바로 열 수 있습니다.</span>
+        </div>
       </div>
 
       <div class="grid grid-3">
@@ -1449,7 +1458,7 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
           </div>
           <p class="card-body">
             지금 드라이브 최상위에는 이 5개 카테고리 폴더만 남아 있습니다.
-            드라이브 링크는 정숙 님 계정(l64134286@gmail.com)으로 로그인했을 때 열립니다.
+            드라이브 링크는 본인 계정으로 로그인했을 때 열립니다.
           </p>
           <div class="card-actions">
             <a class="btn btn-sm btn-primary" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener">내 드라이브 전체 열기 ↗</a>
@@ -1727,8 +1736,8 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
             l64134286@gmail.com
           </div>
           <p class="card-body" style="font-size: 12.5px; color: var(--ink-mute);">
-            등록된 문의는 Firebase(whakrxl)에 저장됩니다. 이제 문의 내용은 <strong>정숙 님 구글 계정으로 관리자 로그인한 비서실</strong>에서만 볼 수 있고,
-            다른 방문자는 문의를 읽거나 홈페이지 설정을 바꿀 수 없습니다.
+            보낸 문의는 안전한 저장소에 보관되고, <strong>정숙 님 본인의 관리자 로그인</strong>으로만 확인합니다.
+            다른 방문자는 문의를 읽을 수 없고 홈페이지 설정을 바꿀 수도 없습니다.
           </p>
         </div>
       </div>
@@ -1844,23 +1853,28 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
     </div>
     <div class="modal-body">
 
-      <!-- 1. 배경 색상: 흑/백 설정 제어 -->
+      <!-- 1. 배경 색상: 모두에게 보이는 유일한 설정 -->
       <section class="setting-section">
-        <h4 class="setting-sec-title">🎨 배경 색상 (흑/백 테마 제어)</h4>
+        <h4 class="setting-sec-title">🎨 화면 밝기</h4>
         <div class="setting-row">
           <div class="setting-label">
-            <strong>테마 모드 선택</strong>
-            <em>원하는 배경 색상을 선택하면 즉시 반영됩니다.</em>
+            <strong>밝게 / 어둡게</strong>
+            <em>원하는 화면 색을 고르면 바로 반영됩니다. (누구나 바꿀 수 있는 설정)</em>
           </div>
           <div style="display: flex; gap: 6px;">
-            <button class="btn btn-sm" id="set-theme-light" onclick="setTheme('light')">☀️ 백색</button>
-            <button class="btn btn-sm" id="set-theme-dark" onclick="setTheme('dark')">🌙 흑색</button>
+            <button class="btn btn-sm" id="set-theme-light" onclick="setTheme('light')">☀️ 밝게</button>
+            <button class="btn btn-sm" id="set-theme-dark" onclick="setTheme('dark')">🌙 어둡게</button>
           </div>
         </div>
       </section>
 
+      <p class="setting-note" id="settings-public-note">
+        여기서는 화면 밝기만 바꿀 수 있습니다. <strong>메뉴 편집·백업·초기화</strong> 같은 관리 기능은
+        비서실의 「Google 계정으로 관리자 로그인」을 마친 뒤에 열립니다.
+      </p>
+
       <!-- 2. 배치 설정 -->
-      <section class="setting-section">
+      <section class="setting-section admin-only">
         <h4 class="setting-sec-title">📐 화면 배치</h4>
         <div class="setting-row">
           <div class="setting-label">
@@ -1872,7 +1886,7 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
       </section>
 
       <!-- 3. 메뉴 구성 제어 -->
-      <section class="setting-section">
+      <section class="setting-section admin-only">
         <h4 class="setting-sec-title">📑 메뉴 구성 제어 (순서 · 이름 · 표시)</h4>
         <p style="font-size: 12px; color: var(--ink-mute); margin: 0 0 8px;">
           메뉴의 표시 여부를 체크하고, 아이콘과 이름을 직접 수정할 수 있습니다. 위/아래 버튼으로 순서를 변경하세요.
@@ -1894,7 +1908,7 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
       </section>
 
       <!-- 4. 깃허브 & 파이어베이스 동기화 안내 -->
-      <section class="setting-section">
+      <section class="setting-section admin-only">
         <h4 class="setting-sec-title">🛡️ 깃허브 & 파이어베이스 동기화</h4>
         <p style="font-size: 12px; color: var(--ink-mute); line-height: 1.5; margin: 0 0 10px;">
           • <strong>깃허브 연결:</strong> GitHub Pages(<code>jsbianca-ui.github.io/Homepage</code>)로 배포되는 정적 웹사이트입니다.<br>
@@ -1923,7 +1937,7 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
       </section>
 
       <!-- 5. 저장 및 초기화 -->
-      <section class="setting-section">
+      <section class="setting-section admin-only">
         <h4 class="setting-sec-title">💾 설정 저장 및 백업</h4>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
           <button class="btn btn-sm" onclick="exportSettings()">JSON 내보내기</button>
@@ -2208,6 +2222,7 @@ function openOfficeAsAdmin(msgText) {
 
 async function signOutAdmin() {
   if (typeof firebase === "undefined" || !firebase.auth) return;
+  closeSettingsModal();
   try {
     unsubscribeInquiries();
     await firebase.auth().signOut();
@@ -2226,12 +2241,17 @@ async function signOutAdmin() {
 function updateOfficeAdminState() {
   const el = document.getElementById("office-admin-state");
   const signOutBtn = document.getElementById("office-signout-btn");
+  const settingsBtn = document.getElementById("open-settings-btn");
   if (el) {
     el.textContent = FB.isAdmin
       ? "🔓 관리자 로그인됨 · " + ADMIN_EMAIL + " — 문의 조회·삭제와 모든 기기 설정 저장이 가능합니다."
-      : "🔐 관리자 로그인이 아닙니다. 지금은 이 기기의 화면 설정만 바뀌고, 문의 목록·접속 기록은 열리지 않습니다.";
+      : "🔐 관리자 로그인이 아닙니다. 지금은 이 기기의 화면 밝기만 바뀌고, 문의 목록·접속 기록은 열리지 않습니다.";
   }
   if (signOutBtn) signOutBtn.style.display = FB.isAdmin ? "inline-flex" : "none";
+  if (settingsBtn) {
+    settingsBtn.textContent = FB.isAdmin ? "⚙️ 설정" : "🎨 화면";
+    settingsBtn.setAttribute("aria-label", FB.isAdmin ? "홈페이지 설정 열기 (관리자)" : "화면 밝기 설정 열기");
+  }
 }
 
 function fbReconnect() {
@@ -2322,7 +2342,7 @@ function setTheme(theme) {
   config.theme = theme;
   saveConfig();
   applyTheme(theme);
-  showToast(theme === "dark" ? "흑색 모드로 변경되었습니다." : "백색 모드로 변경되었습니다.");
+  showToast(theme === "dark" ? "어두운 화면으로 바뀌었습니다." : "밝은 화면으로 바뀌었습니다.");
 }
 
 function toggleTheme() {
@@ -2340,10 +2360,10 @@ function applyTheme(theme) {
   const label = document.getElementById("theme-label");
   if (theme === "dark") {
     if (icon) icon.textContent = "☀️";
-    if (label) label.textContent = "백색 모드";
+    if (label) label.textContent = "밝게";
   } else {
     if (icon) icon.textContent = "🌙";
-    if (label) label.textContent = "흑색 모드";
+    if (label) label.textContent = "어둡게";
   }
 }
 
@@ -2483,7 +2503,15 @@ function toggleHeroBanner(show) {
 let settingsLastFocus = null;
 
 function openSettingsModal() {
-  renderSettingsMenuManage();
+  const isAdmin = !!FB.isAdmin;
+  // 관리 기능(배치·메뉴·백업)은 구글 관리자 로그인 뒤에서만 보인다
+  document.querySelectorAll("#settings-modal .admin-only").forEach(el => { el.style.display = isAdmin ? "" : "none"; });
+  const note = document.getElementById("settings-public-note");
+  if (note) note.style.display = isAdmin ? "none" : "";
+  const title = document.getElementById("settings-modal-title");
+  if (title) title.textContent = isAdmin ? "⚙️ 홈페이지 설정" : "🎨 화면 설정";
+
+  if (isAdmin) renderSettingsMenuManage();
   renderFbStatus();
   const modal = document.getElementById("settings-modal");
   if (!modal) return;
