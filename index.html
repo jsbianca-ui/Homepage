@@ -450,6 +450,90 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
 .pdf-links a { display: block; padding: 4px 7px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line); font-size: 11.8px; font-weight: 600; color: var(--accent-d) !important; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pdf-links a:hover { border-color: var(--accent); background: var(--accent-soft); text-decoration: none !important; }
 .pdf-links a.is-latest { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+
+/* =========================================================
+   2026-12-15 보완: 접근성(터치 영역·색 대비) · 탭 스크롤 힌트 · 모바일 머리글
+   ========================================================= */
+.btn { min-height: 40px; }
+.btn-sm { min-height: 38px; padding: 8px 12px; }
+.theme-toggle { min-height: 40px; }
+.tab-btn { min-height: 42px; }
+.modal-close { width: 40px; height: 40px; }
+
+/* 색 대비 4.5:1 이상으로 보정 */
+.btn-primary { background: #db2777; border-color: #db2777; }
+.btn-primary:hover { background: #be185d; border-color: #be185d; color: #fff; }
+.card-badge { color: var(--ink-soft); }
+.mini-count { color: #9d174d; }
+.pdf-links a, .rec-body a, .link-open { color: #9d174d !important; }
+html[data-theme="dark"] .mini-count,
+html[data-theme="dark"] .pdf-links a,
+html[data-theme="dark"] .rec-body a,
+html[data-theme="dark"] .link-open { color: #fbcfe8 !important; }
+
+/* 탭 바: 옆으로 넘길 수 있다는 표시 */
+.tabs-wrap { position: relative; }
+.tabs-fade {
+  position: absolute; top: 0; bottom: 0; width: 42px; pointer-events: none;
+  opacity: 0; transition: opacity .2s var(--ease); z-index: 2;
+}
+.tabs-fade.left { left: 0; background: linear-gradient(to right, var(--bg) 20%, transparent); }
+.tabs-fade.right { right: 0; background: linear-gradient(to left, var(--bg) 20%, transparent); }
+.tabs-wrap.can-scroll-left .tabs-fade.left,
+.tabs-wrap.can-scroll-right .tabs-fade.right { opacity: 1; }
+.tabs-more-hint { display: none; margin: 6px 0 0; font-size: 11.5px; color: var(--ink-mute); }
+.tabs-wrap.can-scroll-right .tabs-more-hint { display: block; }
+
+/* 비서실 문의 목록 삭제 버튼 */
+.inq-item { display: flex; gap: 10px; align-items: flex-start; }
+.inq-item-main { flex: 1; min-width: 0; }
+.inq-del {
+  flex: none; font-size: 11.5px; font-weight: 700; padding: 7px 10px; min-height: 38px;
+  border-radius: 8px; border: 1px solid var(--line); background: var(--surface);
+  color: #b91c1c; cursor: pointer; font-family: inherit;
+}
+.inq-del:hover { background: #fef2f2; border-color: #fca5a5; }
+.inq-del[data-armed="1"] { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+html[data-theme="dark"] .inq-del { color: #fca5a5; }
+html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
+
+/* 구글 관리자 로그인 버튼 */
+.google-signin {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; min-height: 44px; padding: 10px 14px; margin-top: 4px;
+  border-radius: var(--radius-sm); border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); font-family: inherit; font-size: 13.5px; font-weight: 700;
+  cursor: pointer; transition: all .18s var(--ease);
+}
+.google-signin:hover { background: var(--surface-2); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.google-signin svg { width: 18px; height: 18px; flex: none; }
+.lock-or { display: flex; align-items: center; gap: 10px; margin: 14px 0 6px; color: var(--ink-mute); font-size: 11.5px; }
+.lock-or::before, .lock-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.lock-note { font-size: 11.5px; color: var(--ink-mute); margin-top: 12px; line-height: 1.5; }
+.req-star { color: #db2777; font-weight: 700; }
+
+@media (max-width: 520px) {
+  :root { --header-h: 56px; }
+  .header { padding: 0 10px; }
+  .header-shell { flex-wrap: nowrap; gap: 8px; }
+  .brand { flex: 1 1 auto; min-width: 0; gap: 8px; }
+  .brand-mark { width: 32px; height: 32px; font-size: 15px; border-radius: 9px; flex: none; }
+  .brand-text { min-width: 0; }
+  .brand-title { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand-sub { display: none; }
+  .header-actions { flex: none; gap: 6px; }
+  .theme-toggle { padding: 8px 9px; min-width: 40px; justify-content: center; }
+  #theme-label { display: none; }
+  .header-actions .btn { min-height: 40px; padding: 8px 9px; font-size: 12px; }
+  .main-shell { padding: 14px max(12px, env(safe-area-inset-left)); }
+  .tabs-wrap { margin: -4px -12px 14px; padding: 10px 12px; }
+  .tabs-fade { width: 34px; }
+  .hero { padding: 20px 16px; }
+  .hero-title { font-size: 21px; }
+  .modal-card { max-height: 92vh; }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .rec-table { font-size: 11.5px; }
+}
 </style>
 </head>
 <body>
@@ -499,14 +583,16 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
       <div class="stat-pill">🎬 숏폼·뉴스 <strong>매일 4회</strong></div>
       <div class="stat-pill">👗 BJD 실물 도안 <strong>300종(23탄)</strong></div>
       <div class="stat-pill">📚 배움·프로그램 보관함 <strong>24편</strong></div>
-      <div class="stat-pill">⚖️ AI 경매 대시보드 <strong>v42 가동</strong></div>
-      <div class="stat-pill">🗂️ 분리 정리 기록 <strong>드라이브 38건 · 노션 13종</strong></div>
+      <div class="stat-pill">⚖️ AI 경매 대시보드 <strong>v4.2 가동</strong></div>
+      <div class="stat-pill">🗂️ 분리 정리 기록 <strong>드라이브 43건 · 노션 13종</strong></div>
       <div class="stat-pill">☁️ Firebase 동기화 <strong>whakrxl 연결</strong></div>
     </div>
   </section>
 
   <!-- Navigation Tabs (설정 메뉴에서 순서·표시·추가 제어) -->
-  <div class="tabs-wrap">
+  <div class="tabs-wrap" id="tabs-wrap">
+    <div class="tabs-fade left" aria-hidden="true"></div>
+    <div class="tabs-fade right" aria-hidden="true"></div>
     <nav class="tabs" id="main-tabs" role="tablist">
       <button class="tab-btn is-active" data-tab="overview" role="tab" aria-selected="true"><span class="tab-icon">◧</span> <span class="tab-text">한눈에 보기</span></button>
       <button class="tab-btn" data-tab="live" role="tab" aria-selected="false"><span class="tab-icon">⚡</span> <span class="tab-text">LIVE</span></button>
@@ -516,6 +602,7 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
       <button class="tab-btn" data-tab="inquiry" role="tab" aria-selected="false"><span class="tab-icon">💬</span> <span class="tab-text">문의 게시판</span></button>
       <button class="tab-btn" data-tab="office" role="tab" aria-selected="false"><span class="tab-icon">🔒</span> <span class="tab-text">비서실</span></button>
     </nav>
+    <p class="tabs-more-hint">↔ 손가락으로 옆으로 넘기면 메뉴가 더 있습니다</p>
   </div>
 
   <!-- Panels Container -->
@@ -583,14 +670,15 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
               <div class="card-kicker">법원경매 · 실전 재테크</div>
               <h3 class="card-title">AI 법원경매 권리분석 대시보드</h3>
             </div>
-            <span class="card-badge">v42 가동 중</span>
+            <span class="card-badge">v4.2 가동 중</span>
           </div>
           <p class="card-body">
             마이옥션과 대한민국 법원경매정보 사건번호 일치화 엔진이 탑재된 실전 분석 도구.
             전국 고금리 특판 예적금 일일 점검과 함께 자산 관리 파이프라인을 구축하고 있습니다.
           </p>
           <ul class="card-meta-list">
-            <li class="card-meta-item"><strong>도구 명칭</strong><span>AI_경매분석_대시보드_v42.html</span></li>
+            <li class="card-meta-item"><strong>도구 명칭</strong><span>AI_경매분석_대시보드_v4.2.html</span></li>
+            <li class="card-meta-item"><strong>보관 위치</strong><span>드라이브 03 AI·개발·웹앱 › 프로그램 보관함 (블로그 정리용 사본)</span></li>
             <li class="card-meta-item"><strong>일일 점검</strong><span>매일 09:00 시중은행·상호금융 고금리 특판 조사</span></li>
           </ul>
           <div class="card-actions">
@@ -636,18 +724,18 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
               <div class="card-kicker">GOOGLE DRIVE · l64134286</div>
               <h3 class="card-title">📂 내 드라이브 5개 카테고리</h3>
             </div>
-            <span class="mini-count">38건</span>
+            <span class="mini-count">43건</span>
           </div>
           <p class="card-body">
-            최상위에 흩어져 있던 38건을 2026-12-14에 성격별 5개 폴더로 옮겨 정리했습니다.
-            파일은 그대로 있고 위치만 바뀌었습니다.
+            최상위에 흩어져 있던 43건을 2026-12-14에 성격별 5개 폴더로 옮겨 정리했고,
+            2026-12-15 기준 전체 43건(14·8·7·9·5)입니다. 파일은 그대로 있고 위치만 바뀌었습니다.
           </p>
           <ul class="card-meta-list">
             <li class="card-meta-item"><strong>01 품질·측정·업무</strong><span>14건 — CMM·PPAP·측정데이터</span></li>
             <li class="card-meta-item"><strong>02 재무·세무·임대·경매</strong><span>8건 — 경매·회계·급여·달러환율</span></li>
             <li class="card-meta-item"><strong>03 AI·개발·웹앱</strong><span>7건 — 프로그램 보관함 사본·AI Studio</span></li>
-            <li class="card-meta-item"><strong>04 일상·건강·생활</strong><span>6건 — 생활점검·POPdiary·건강 앱</span></li>
-            <li class="card-meta-item"><strong>05 기타·백업·미완성</strong><span>3건 — 기타·미완성·복구자료</span></li>
+            <li class="card-meta-item"><strong>04 일상·건강·생활</strong><span>9건 — 영어·신년 달력·가계부·다이어리·생활점검·POPdiary</span></li>
+            <li class="card-meta-item"><strong>05 기타·백업·미완성</strong><span>5건 — 조막티 가이드·스케치·미완성·복구자료</span></li>
           </ul>
           <details class="rec">
             <summary>폴더별 자세히 보기 (드라이브 링크 5개)</summary>
@@ -656,8 +744,8 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
                 <li><a href="https://drive.google.com/drive/folders/1B3sspuS0VRtxc7e7J_woe6ZBMqH-SD4m" target="_blank" rel="noopener">01 품질·측정·업무</a> — 폴더 9 + 파일 5 (14건)</li>
                 <li><a href="https://drive.google.com/drive/folders/1h3-D-toiKnFBBdgpqr4WAyxq4CE8mae7" target="_blank" rel="noopener">02 재무·세무·임대·경매</a> — 폴더 7 + 파일 1 (8건) · 실시간 달러 환율 계산표 포함</li>
                 <li><a href="https://drive.google.com/drive/folders/1NMYvI83Pld07iN5etlXNMC9prvCdU2jl" target="_blank" rel="noopener">03 AI·개발·웹앱</a> — 폴더 7 (7건)</li>
-                <li><a href="https://drive.google.com/drive/folders/1OJ89UvPmsfTeSan3lhxQK8b2u6efx7ox" target="_blank" rel="noopener">04 일상·건강·생활</a> — 폴더 3 + 파일 3 (6건)</li>
-                <li><a href="https://drive.google.com/drive/folders/1OWW_TEIkzb4iyXTrLRdPbyR7AzFU0nyZ" target="_blank" rel="noopener">05 기타·백업·미완성</a> — 폴더 3 (3건)</li>
+                <li><a href="https://drive.google.com/drive/folders/1OJ89UvPmsfTeSan3lhxQK8b2u6efx7ox" target="_blank" rel="noopener">04 일상·건강·생활</a> — 폴더 6 + 파일 3 (9건)</li>
+                <li><a href="https://drive.google.com/drive/folders/1OWW_TEIkzb4iyXTrLRdPbyR7AzFU0nyZ" target="_blank" rel="noopener">05 기타·백업·미완성</a> — 폴더 4 + 파일 1 (5건)</li>
               </ul>
               <div class="sec-note">드라이브 폴더는 정숙 님 계정(l64134286@gmail.com)으로 로그인해야 열립니다.</div>
             </div>
@@ -685,7 +773,7 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
             <div class="link-row">
               <div class="link-row-main">
                 <span class="link-row-title">📚 배움·유익한 정보 보관함</span>
-                <span class="link-row-desc">하위 9개 주제의 상위 페이지</span>
+                <span class="link-row-desc">하위 10개 주제의 상위 페이지</span>
               </div>
               <a class="link-open" href="https://app.notion.com/p/41a34f37f690804f857dd80c4743cc31" target="_blank" rel="noopener">열기 ↗</a>
             </div>
@@ -926,7 +1014,7 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
 
       <div class="sec-head">
         <h3>🎬 최근 공개 게시 기록</h3>
-        <span class="mini-count">12/14 ~ 12/15 · 7회차 14편</span>
+        <span class="mini-count">12/13 ~ 12/15 · 9회차 18편</span>
       </div>
       <p class="panel-desc" style="margin:-4px 0 12px;">
         실제로 공개 게시된 영상만 모았습니다. 날짜·시간은 공개된 시각이며, 누르면 바로 재생됩니다.
@@ -1223,11 +1311,11 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
       <!-- ── A. 구글 드라이브 ── -->
       <div class="sec-head">
         <h3>📂 구글 드라이브 5개 카테고리</h3>
-        <span class="mini-count">38건 정리 · 2026-12-14</span>
+        <span class="mini-count">43건 정리 · 2026-12-15 기준</span>
       </div>
       <p class="panel-desc" style="margin: -4px 0 12px;">
-        내 드라이브 최상위에 흩어져 있던 38건을 성격별 5개 폴더로 옮겼습니다(삭제·이름변경 없이 위치만 변경).
-        폴더 안 목록은 요약이며, 파란 버튼을 누르면 드라이브에서 바로 열립니다.
+        내 드라이브 최상위에 흩어져 있던 43건을 성격별 5개 폴더로 옮겼습니다(삭제·이름변경 없이 위치만 변경).
+        폴더별 실제 건수는 14 · 8 · 7 · 9 · 5입니다. 폴더 안 목록은 요약이며, 파란 버튼을 누르면 드라이브에서 바로 열립니다.
       </p>
 
       <div class="grid grid-2">
@@ -1307,14 +1395,15 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
         <div class="card">
           <div class="card-head">
             <div><div class="card-kicker">04</div><h3 class="card-title">일상·건강·생활</h3></div>
-            <span class="mini-count">7건</span>
+            <span class="mini-count">9건</span>
           </div>
-          <p class="card-body">도안북·레시피북 PDF 보관함, 생활 점검리스트, 일기 앱(POPdiary), 근무 데이터 앱, 혈압 기록 앱.</p>
+          <p class="card-body">도안북·레시피북 PDF 보관함, 생활 점검리스트, 일기 앱(POPdiary), 근무 데이터 앱, 혈압 기록 앱, 영어 학습 폴더, 신년 달력·가계부·다이어리.</p>
           <details class="rec">
-            <summary>안의 항목 7건 보기</summary>
+            <summary>안의 항목 9건 보기</summary>
             <div class="rec-body">
               <ul>
                 <li><span class="rec-tag">폴더</span> 도안북·레시피북 PDF 보관함 — BJD 패턴북 23건 · 비즈 도안북 13건 · 레시피북 1건</li>
+                <li><span class="rec-tag">폴더</span> 영어 · 신년 달력, 가계부, 다이어리</li>
                 <li><span class="rec-tag">폴더</span> 일상 생활점검 · POPdiary · KinmuData-Android</li>
                 <li><span class="rec-tag">파일</span> 일상 점검리스트(시트)</li>
                 <li><span class="rec-tag">파일</span> 혈압 측정 기록 앱(사이트, 동명 2건)</li>
@@ -1331,13 +1420,15 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
         <div class="card">
           <div class="card-head">
             <div><div class="card-kicker">05</div><h3 class="card-title">기타·백업·미완성</h3></div>
-            <span class="mini-count">3건</span>
+            <span class="mini-count">5건</span>
           </div>
-          <p class="card-body">분류가 어려운 자료와 미완성 작업, 지난 복구 자료를 모아 둔 폴더.</p>
+          <p class="card-body">분류가 어려운 자료·스케치·미완성 작업·지난 복구 자료·조막티 활용 가이드.</p>
           <details class="rec">
-            <summary>안의 항목 3건 보기</summary>
+            <summary>안의 항목 5건 보기</summary>
             <div class="rec-body">
               <ul>
+                <li><span class="rec-tag">파일</span> 조막티_할수있는일_상세가이드.pdf</li>
+                <li><span class="rec-tag">폴더</span> 스케치</li>
                 <li><span class="rec-tag">폴더</span> 기타</li>
                 <li><span class="rec-tag">폴더</span> 기타 미완성자료</li>
                 <li><span class="rec-tag">폴더</span> Manus Data Recovery — 정숙 이 (2026-08-21)</li>
@@ -1353,7 +1444,7 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
         <div class="card">
           <div class="card-head">
             <div><div class="card-kicker">DRIVE</div><h3 class="card-title">📦 내 드라이브 전체</h3></div>
-            <span class="card-badge">38건 → 5폴더</span>
+            <span class="card-badge">43건 → 5폴더</span>
           </div>
           <p class="card-body">
             지금 드라이브 최상위에는 이 5개 카테고리 폴더만 남아 있습니다.
@@ -1375,7 +1466,7 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
         <div class="card">
           <div class="card-head">
             <div><div class="card-kicker">LEARNING ARCHIVE</div><h3 class="card-title">📚 배움·유익한 정보 보관함</h3></div>
-            <span class="card-badge">9개 주제</span>
+            <span class="card-badge">10개 주제</span>
           </div>
           <p class="card-body">매일·주간으로 갱신되는 재테크·AI·부업·핸드메이드 자료가 하위 페이지로 나뉘어 있습니다.</p>
           <div class="link-list">
@@ -1514,7 +1605,7 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
           </div>
           <p class="card-body">
             2026-12-09에 개설한 비공개 보관함입니다. 검색엔진 노출과 피드를 끄고 작성자 계정으로 로그인했을 때만 열립니다.
-            현재 24편이 올라가 있습니다.
+            Blogger 관리 화면 기준 글 24개(게시됨 24 · 임시보관 0)가 올라가 있습니다.
           </p>
           <details class="rec">
             <summary>수록 프로그램 목록 보기</summary>
@@ -1540,27 +1631,28 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
 
         <div class="card">
           <div class="card-head">
-            <div><div class="card-kicker">재테크 분석 도구</div><h3 class="card-title">AI 법원경매 대시보드 v42</h3></div>
+            <div><div class="card-kicker">재테크 분석 도구</div><h3 class="card-title">AI 법원경매 대시보드 v4.2</h3></div>
             <span class="card-badge">가동 중</span>
           </div>
           <p class="card-body">
-            마이옥션과 대법원경매 사건번호 일치화 엔진이 들어간 권리분석 보조 웹 프로그램입니다.
-            실행 파일은 드라이브 03 폴더와 블로그 보관함에 사본으로 있습니다.
+            마이옥션과 대법원경매 사건번호 일치화 엔진이 들어간 권리분석 보조 프로그램입니다.
+            파일명은 <code>AI_경매분석_대시보드_v4.2.html</code>이고, 사본은 드라이브 <strong>03 AI·개발·웹앱 › 프로그램 보관함 (블로그 정리용 사본)</strong> 폴더에 있습니다.
+            파일을 내려받아 브라우저로 열면 됩니다.
           </p>
           <div class="card-actions">
-            <a class="btn btn-sm" href="https://drive.google.com/drive/folders/1NMYvI83Pld07iN5etlXNMC9prvCdU2jl" target="_blank" rel="noopener">드라이브에서 찾기 ↗</a>
+            <a class="btn btn-sm" href="https://drive.google.com/drive/folders/1JkWzOfM15soWAfxnPNsijMxNUJxh40so" target="_blank" rel="noopener">사본 폴더 열기 ↗</a>
             <a class="btn btn-sm" href="https://jeongsuk-program-archive.blogspot.com/" target="_blank" rel="noopener">블로그에서 보기 ↗</a>
           </div>
         </div>
 
         <div class="card">
           <div class="card-head">
-            <div><div class="card-kicker">글로벌 금융 웹앱</div><h3 class="card-title">실시간 다국가 달러 환율 계산표</h3></div>
-            <span class="card-badge">웹앱 탑재</span>
+            <div><div class="card-kicker">글로벌 금융 도구</div><h3 class="card-title">실시간 다국가 달러 환율 계산표</h3></div>
+            <span class="card-badge">파일 내려받아 열기</span>
           </div>
           <p class="card-body">
-            환율 변동에 맞춰 원화와 달러 환산 손익을 계산하는 웹 애플리케이션입니다.
-            드라이브 02 폴더의 <code>실시간_다국가_달러_환율_계산표.html</code>이 원본입니다.
+            환율 변동에 맞춰 원화와 달러 환산 손익을 계산하는 HTML 프로그램입니다.
+            블로그에 실행 화면으로 올라간 것이 아니라, 드라이브 02 폴더의 <code>실시간_다국가_달러_환율_계산표.html</code> 파일을 내려받아 브라우저로 열어 쓰는 방식입니다.
           </p>
           <div class="card-actions">
             <a class="btn btn-sm" href="https://drive.google.com/drive/folders/1h3-D-toiKnFBBdgpqr4WAyxq4CE8mae7" target="_blank" rel="noopener">드라이브에서 열기 ↗</a>
@@ -1594,10 +1686,10 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
       <div class="grid grid-2">
         <div class="card">
           <h3 class="card-title">문의 작성</h3>
-          <form id="inquiry-form" onsubmit="handleInquirySubmit(event)">
+          <form id="inquiry-form" onsubmit="handleInquirySubmit(event)" novalidate>
             <div class="form-field">
-              <label class="form-label">문의 구분</label>
-              <select class="form-select" id="inq-category">
+              <label class="form-label" for="inq-category">문의 구분</label>
+              <select class="form-select" id="inq-category" aria-label="문의 구분">
                 <option value="content">콘텐츠 제휴 · 숏폼 협업</option>
                 <option value="pattern">BJD 옷 도안 · 핸드메이드</option>
                 <option value="auction">법원경매 · 재테크 스터디</option>
@@ -1605,21 +1697,22 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
               </select>
             </div>
             <div class="form-field">
-              <label class="form-label">작성자 성함</label>
-              <input class="form-input" type="text" id="inq-name" placeholder="이름을 입력해 주세요" maxlength="60" required>
+              <label class="form-label" for="inq-name">작성자 성함 <span class="req-star" aria-hidden="true">*</span></label>
+              <input class="form-input" type="text" id="inq-name" placeholder="이름을 입력해 주세요" maxlength="60" autocomplete="name" required aria-label="작성자 성함 (필수)" aria-required="true">
             </div>
             <div class="form-field">
-              <label class="form-label">회신받으실 이메일 / 연락처</label>
-              <input class="form-input" type="text" id="inq-contact" placeholder="연락처 또는 이메일" maxlength="120" required>
+              <label class="form-label" for="inq-contact">회신받으실 이메일 / 연락처 <span class="req-star" aria-hidden="true">*</span></label>
+              <input class="form-input" type="text" id="inq-contact" placeholder="연락처 또는 이메일" maxlength="120" autocomplete="email" required aria-label="회신받으실 이메일 또는 연락처 (필수)" aria-required="true">
             </div>
             <div class="form-field">
-              <label class="form-label">제목</label>
-              <input class="form-input" type="text" id="inq-subject" placeholder="문의 제목" maxlength="200" required>
+              <label class="form-label" for="inq-subject">제목 <span class="req-star" aria-hidden="true">*</span></label>
+              <input class="form-input" type="text" id="inq-subject" placeholder="문의 제목" maxlength="200" required aria-label="문의 제목 (필수)" aria-required="true">
             </div>
             <div class="form-field">
-              <label class="form-label">내용</label>
-              <textarea class="form-textarea" id="inq-body" rows="4" placeholder="문의하실 내용을 남겨 주세요." maxlength="3000" required></textarea>
+              <label class="form-label" for="inq-body">내용 <span class="req-star" aria-hidden="true">*</span></label>
+              <textarea class="form-textarea" id="inq-body" rows="4" placeholder="문의하실 내용을 남겨 주세요." maxlength="3000" required aria-label="문의 내용 (필수)" aria-required="true"></textarea>
             </div>
+            <p class="setting-label" style="margin:-2px 0 10px;"><em><span class="req-star">*</span> 표시는 필수 항목입니다. 공백만 입력하면 등록되지 않습니다.</em></p>
             <button type="submit" class="btn btn-primary" style="width: 100%;">문의 등록하기</button>
           </form>
         </div>
@@ -1633,7 +1726,8 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
             l64134286@gmail.com
           </div>
           <p class="card-body" style="font-size: 12.5px; color: var(--ink-mute);">
-            등록된 문의는 Firebase(whakrxl)에 저장되어 어떤 기기·브라우저에서든 비서실에서 확인합니다. 문의 목록은 비서실 비밀번호로 보호됩니다.
+            등록된 문의는 Firebase(whakrxl)에 저장됩니다. 이제 문의 내용은 <strong>정숙 님 구글 계정으로 관리자 로그인한 비서실</strong>에서만 볼 수 있고,
+            다른 방문자는 문의를 읽거나 홈페이지 설정을 바꿀 수 없습니다.
           </p>
         </div>
       </div>
@@ -1648,13 +1742,24 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
           <h2 class="lock-title">비서실 잠금 화면</h2>
           <p class="lock-desc">
             비서실은 소유자 전용 비밀 공간입니다.<br>
-            비밀번호를 입력하여 잠금을 해제해 주세요.
+            <strong>구글 관리자 로그인</strong>을 하면 문의·접속 기록을 보고 모든 기기 설정을 바꿀 수 있습니다.
           </p>
+          <button type="button" class="google-signin" id="office-google-btn" onclick="signInAdminWithGoogle()">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.2 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-2.8-.4-4.1H24v8,4h12.8c-.3 2.1-1.6 5.2-4.7 7.3l7.6 5.9c4.4-4.1 6.8-10.1 6.8-17.5z"/><path fill="#FBBC05" d="M10.4 28.7A14.5 14.5 0 0 1 9.6 24c0-1.6.3-3.2.8-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.8-5.7l-7.6-5.9c-2 1.4-4.7 2.4-8.2 2.4-6.4 0-11.7-3.7-13.6-9.1l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+            Google 계정으로 관리자 로그인
+          </button>
+          <div class="lock-error" id="office-google-msg" role="status"></div>
+
+          <div class="lock-or">또는 이 기기 전용 비밀번호</div>
           <form onsubmit="handleOfficeUnlock(event)" style="display: flex; flex-direction: column; gap: 10px;">
-            <input class="form-input" type="password" id="office-password-input" placeholder="비서실 비밀번호 입력" autocomplete="current-password" required>
+            <input class="form-input" type="password" id="office-password-input" placeholder="비서실 비밀번호 입력" autocomplete="current-password" aria-label="비서실 비밀번호" required>
             <button type="submit" class="btn btn-primary" id="unlock-btn">비서실 잠금 해제</button>
-            <div class="lock-error" id="lock-error-msg"></div>
+            <div class="lock-error" id="lock-error-msg" role="alert"></div>
           </form>
+          <p class="lock-note">
+            비밀번호 잠금은 <strong>이 브라우저 안에서만</strong> 동작하며, 문의 목록·접속 기록·기기 간 설정 동기화는 구글 관리자 로그인이 있어야 열립니다.<br>
+            비밀번호를 잊었다면 이 브라우저의 사이트 데이터(localStorage)를 지우면 기본값 <code>1234</code>로 돌아갑니다.
+          </p>
         </div>
       </div>
 
@@ -1666,11 +1771,13 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
             <h2 class="panel-title">관리자 비서실</h2>
             <p class="panel-desc">비밀번호로 보호된 관리자 설정 및 비공개 자료입니다.</p>
           </div>
-          <div style="display: flex; gap: 8px;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
             <button class="btn btn-sm" onclick="openSettingsModal()">⚙️ 홈페이지 설정</button>
+            <button class="btn btn-sm btn-ghost" id="office-signout-btn" style="display:none;" onclick="signOutAdmin()">관리자 로그아웃</button>
             <button class="btn btn-sm btn-ghost" onclick="lockOffice()">🔒 다시 잠그기</button>
           </div>
         </div>
+        <p class="panel-desc" id="office-admin-state" style="margin: -8px 0 14px; font-size: 12.5px;"></p>
 
         <div class="grid grid-2">
           <div class="card">
@@ -1706,7 +1813,13 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
           </div>
 
           <div class="card" style="grid-column: span 2;">
-            <h3 class="card-title">📬 접수된 문의 목록</h3>
+            <div class="card-head">
+              <h3 class="card-title" style="margin:0;">📬 접수된 문의 목록</h3>
+              <button class="btn btn-sm" onclick="loadInquiriesIntoOffice()">문의 새로고침</button>
+            </div>
+            <p class="card-body" style="font-size:12px; color:var(--ink-mute); margin:0;">
+              관리자 로그인 상태에서는 새 문의가 들어오면 바로 목록에 나타납니다. 각 항목의 「삭제」를 두 번 누르면 서버에서도 지워집니다.
+            </p>
             <div id="inquiry-list" style="margin-top: 10px; font-size: 13px; color: var(--ink-soft);">
               접수된 문의가 없습니다.
             </div>
@@ -1722,11 +1835,11 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
 <!-- =========================================================
      ⚙️ 홈페이지 설정 모달 (배경 색상 흑/백 · 메뉴 구성 제어)
      ========================================================= -->
-<div class="modal-scrim" id="settings-modal" role="dialog" aria-modal="true">
-  <div class="modal-card">
+<div class="modal-scrim" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+  <div class="modal-card" id="settings-modal-card">
     <div class="modal-head">
-      <h3 class="modal-title">⚙️ 홈페이지 설정</h3>
-      <button class="modal-close" onclick="closeSettingsModal()" aria-label="닫기">✕</button>
+      <h3 class="modal-title" id="settings-modal-title">⚙️ 홈페이지 설정</h3>
+      <button class="modal-close" onclick="closeSettingsModal()" aria-label="설정 닫기">✕</button>
     </div>
     <div class="modal-body">
 
@@ -1771,10 +1884,10 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
         <div style="margin-top: 14px; padding: 12px; background: var(--surface-2); border-radius: 10px; border: 1px solid var(--line);">
           <strong style="font-size: 13px; display: block; margin-bottom: 8px;">＋ 새 메뉴 추가</strong>
           <div style="display: flex; gap: 6px; margin-bottom: 8px;">
-            <input class="form-input" style="width: 50px; text-align: center;" id="new-menu-icon" placeholder="⭐" maxlength="4">
-            <input class="form-input" style="flex: 1;" id="new-menu-label" placeholder="메뉴 이름 (예: 독서 노트)" maxlength="20">
+            <input class="form-input" style="width: 50px; text-align: center;" id="new-menu-icon" placeholder="⭐" maxlength="4" aria-label="새 메뉴 아이콘">
+            <input class="form-input" style="flex: 1;" id="new-menu-label" placeholder="메뉴 이름 (예: 독서 노트)" maxlength="20" aria-label="새 메뉴 이름">
           </div>
-          <textarea class="form-textarea" id="new-menu-body" rows="2" placeholder="메뉴 내용 (글이나 HTML을 넣을 수 있습니다)"></textarea>
+          <textarea class="form-textarea" id="new-menu-body" rows="2" placeholder="메뉴 내용 (글만 들어갑니다. HTML은 글자 그대로 보입니다)" aria-label="새 메뉴 내용"></textarea>
           <button class="btn btn-sm btn-primary" style="margin-top: 8px; width: 100%;" onclick="addNewMenu()">새 메뉴 추가하기</button>
         </div>
       </section>
@@ -1784,7 +1897,8 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
         <h4 class="setting-sec-title">🛡️ 깃허브 & 파이어베이스 동기화</h4>
         <p style="font-size: 12px; color: var(--ink-mute); line-height: 1.5; margin: 0 0 10px;">
           • <strong>깃허브 연결:</strong> GitHub Pages(<code>jsbianca-ui.github.io/Homepage</code>)로 배포되는 정적 웹사이트입니다.<br>
-          • <strong>파이어베이스 동기화:</strong> 테마·메뉴 설정, 문의·방명록, 비서실 접속 로그가 Firebase Realtime Database(<code>whakrxl</code>)에 저장되어 어떤 기기·브라우저에서도 이어집니다. 익명 인증으로 연결되며 민감한 개인정보는 저장하지 않습니다.
+          • <strong>파이어베이스 동기화:</strong> 테마·메뉴 설정, 문의·비밀번호 없는 방문 기록이 Firebase Realtime Database(<code>whakrxl</code>)에 저장됩니다.
+          문의 읽기·설정 쓰기는 <strong>정숙 님 구글 계정(l64134286@gmail.com)으로 관리자 로그인한 경우에만</strong> 허용되고, 방문자는 익명 인증으로 문의를 남기기만 할 수 있습니다.
         </p>
         <div class="setting-row">
           <div class="setting-label">
@@ -1799,7 +1913,7 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
         <div class="setting-row">
           <div class="setting-label">
             <strong>설정 저장 범위</strong>
-            <em>이 기기(localStorage)에 항상 저장되고, 비서실 잠금을 해제한 상태에서 바꾸면 모든 기기에 함께 저장됩니다.</em>
+            <em>이 기기(localStorage)에 항상 저장되고, <strong>구글 관리자 로그인 + 비서실 잠금 해제</strong> 상태에서 바꾸면 모든 기기에 함께 저장됩니다.</em>
           </div>
           <div style="display:flex; gap:6px;">
             <button class="btn btn-sm btn-primary" onclick="fbPushConfig(true)">모든 기기에 저장</button>
@@ -1841,11 +1955,17 @@ const STORAGE_KEY = "jeongsuk_homepage_config_v1";
 const OFFICE_PW_KEY = "jeongsuk_office_password_v2";
 const INQUIRY_KEY = "jeongsuk_inquiries_v1";
 
+// 관리자(소유자) 계정 — Firebase 보안 규칙도 이 이메일만 읽기·쓰기를 허용합니다.
+const ADMIN_EMAIL = "l64134286@gmail.com";
+
 /* =========================================================
    Firebase (whakrxl) 연결 설정
    - 웹 앱: mymy · Realtime Database(싱가포르 asia-southeast1)
-   - 익명 인증으로 로그인 없이 읽기/쓰기 (보안 규칙: auth != null)
-   - 저장 위치: homepage_config / homepage_inquiries / homepage_login_logs
+   - 보안 규칙(2026-12-15 강화):
+     · homepage_config      읽기=누구나 / 쓰기=관리자(l64134286@gmail.com 구글 로그인)만
+     · homepage_inquiries   새 글=방문자 가능(빈 값 불가) / 읽기·삭제=관리자만
+     · homepage_login_logs  기록 추가=인증된 사용자 / 읽기·삭제=관리자만
+   - 방문자는 익명 인증, 정숙 님은 「Google 계정으로 관리자 로그인」
    ========================================================= */
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyA71TcTGEQ-MQaNxyncKysclpIyvCnmblE",
@@ -1856,7 +1976,7 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "586254484928",
   appId: "1:586254484928:web:e3792608191719a020b425"
 };
-const FB = { ready: false, db: null, uid: null, status: "연결 확인 중", detail: "" };
+const FB = { ready: false, db: null, uid: null, email: "", isAdmin: false, signingIn: false, status: "연결 확인 중", detail: "" };
 const FIREBASE_SDKS = [
   "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js",
   "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js",
@@ -1978,29 +2098,129 @@ function fbStart() {
     FB.db = firebase.database();
     const auth = firebase.auth();
     auth.onAuthStateChanged(user => {
-      if (user) {
-        FB.uid = user.uid;
-        FB.ready = true;
-        FB.status = "연결됨";
-        FB.detail = "프로젝트 whakrxl · Realtime Database(싱가포르) · 익명 인증";
+      if (!user) {
+        // 로그아웃 상태 — 방문자(익명) 세션을 다시 준비
+        FB.uid = null; FB.email = ""; FB.isAdmin = false; FB.ready = false;
+        FB.status = "방문자 연결 중";
+        FB.detail = "익명 인증을 다시 준비합니다";
         renderFbStatus();
-        fbPullConfig();
-        if (officeUnlocked) { loadInquiriesIntoOffice(); loadLogsIntoOffice(); }
+        updateOfficeAdminState();
+        ensureAnonymousSession();
+        return;
       }
+      FB.uid = user.uid;
+      FB.email = (user.email || "").toLowerCase();
+      FB.isAdmin = (FB.email === ADMIN_EMAIL && user.emailVerified !== false);
+      FB.ready = true;
+      FB.status = "연결됨";
+      FB.detail = FB.isAdmin
+        ? "프로젝트 whakrxl · 관리자(Google) 로그인 · " + ADMIN_EMAIL
+        : "프로젝트 whakrxl · Realtime Database(싱가포르) · 방문자(익명) 인증";
+      renderFbStatus();
+      updateOfficeAdminState();
+      fbPullConfig();
+      if (officeUnlocked) { loadInquiriesIntoOffice(); loadLogsIntoOffice(); }
     });
-    if (!auth.currentUser) {
-      auth.signInAnonymously().catch(err => {
-        FB.ready = false;
-        FB.status = "연결 실패";
-        FB.detail = "익명 인증 실패: " + (err && err.code ? err.code : "알 수 없는 오류") + " — 이 기기 저장소만 사용";
-        renderFbStatus();
-      });
-    }
+    if (!auth.currentUser) ensureAnonymousSession();
   } catch (e) {
     FB.status = "연결 실패";
     FB.detail = String(e && e.message ? e.message : e);
     renderFbStatus();
   }
+}
+
+// 방문자용 익명 세션 보장 (구글 로그아웃 뒤에도 페이지 기능이 유지되도록)
+function ensureAnonymousSession() {
+  if (typeof firebase === "undefined" || !firebase.auth) return;
+  const auth = firebase.auth();
+  if (auth.currentUser || FB.signingIn) return;
+  auth.signInAnonymously().catch(err => {
+    FB.ready = false;
+    FB.status = "연결 실패";
+    FB.detail = "익명 인증 실패: " + (err && err.code ? err.code : "알 수 없는 오류") + " — 이 기기 저장소만 사용";
+    renderFbStatus();
+  });
+}
+
+/* ---------- Google 관리자 로그인 (문의 열람·전체 기기 설정) ---------- */
+async function signInAdminWithGoogle() {
+  const msg = document.getElementById("office-google-msg");
+  const setMsg = t => { if (msg) msg.textContent = t || ""; };
+  if (typeof firebase === "undefined" || !firebase.auth) {
+    setMsg("Firebase 연결을 준비하는 중입니다. 잠시 뒤 다시 눌러 주세요.");
+    fbBoot();
+    return;
+  }
+  const auth = firebase.auth();
+  try {
+    FB.signingIn = true;
+    setMsg("구글 로그인 창을 여는 중…");
+    if (auth.currentUser && auth.currentUser.isAnonymous) await auth.signOut();
+    const provider = new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    const result = await auth.signInWithPopup(provider);
+    const user = result && result.user;
+    const email = ((user && user.email) || "").toLowerCase();
+    if (email !== ADMIN_EMAIL) {
+      logLoginAttempt("office", "fail");
+      await auth.signOut();
+      setMsg("이 홈페이지의 관리자 계정(" + ADMIN_EMAIL + ")이 아닙니다. 관리자 계정으로 다시 시도해 주세요.");
+      return;
+    }
+    officeUnlocked = true;
+    FB.isAdmin = true;
+    setMsg("");
+    document.getElementById("office-locked-view").style.display = "none";
+    document.getElementById("office-unlocked-view").style.display = "block";
+    renderFbStatus();
+    updateOfficeAdminState();
+    loadInquiriesIntoOffice();
+    loadLogsIntoOffice();
+    logLoginAttempt("office", "success");
+    showToast("구글 관리자 로그인으로 비서실이 열렸습니다.");
+  } catch (err) {
+    const code = err && err.code ? err.code : "알 수 없는 오류";
+    if (code === "auth/popup-blocked" || code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
+      setMsg("로그인 창이 닫혔습니다. 다시 눌러 주세요. (브라우저가 팝업을 막았다면 이 사이트의 팝업을 허용해 주세요)");
+    } else if (code === "auth/unauthorized-domain") {
+      setMsg("이 주소가 Firebase 승인 도메인에 없습니다. (jsbianca-ui.github.io)");
+    } else if (code === "auth/operation-not-allowed") {
+      setMsg("Firebase에서 Google 로그인이 켜져 있지 않습니다.");
+    } else {
+      setMsg("구글 로그인을 마치지 못했습니다: " + code);
+    }
+  } finally {
+    FB.signingIn = false;
+    if (!FB.ready) ensureAnonymousSession();
+  }
+}
+
+async function signOutAdmin() {
+  if (typeof firebase === "undefined" || !firebase.auth) return;
+  try {
+    unsubscribeInquiries();
+    await firebase.auth().signOut();
+    officeUnlocked = false;
+    document.getElementById("office-locked-view").style.display = "block";
+    document.getElementById("office-unlocked-view").style.display = "none";
+    const msg = document.getElementById("office-google-msg");
+    if (msg) msg.textContent = "";
+    updateOfficeAdminState();
+    showToast("관리자 로그아웃 — 방문자 모드로 돌아갔습니다.");
+  } catch (e) {
+    showToast("로그아웃하지 못했습니다.");
+  }
+}
+
+function updateOfficeAdminState() {
+  const el = document.getElementById("office-admin-state");
+  const signOutBtn = document.getElementById("office-signout-btn");
+  if (el) {
+    el.textContent = FB.isAdmin
+      ? "🔓 관리자 로그인됨 · " + ADMIN_EMAIL + " — 문의 조회·삭제와 모든 기기 설정 저장이 가능합니다."
+      : "🔐 관리자 로그인이 아닙니다. 지금은 이 기기의 화면 설정만 바뀌고, 문의 목록·접속 기록은 열리지 않습니다.";
+  }
+  if (signOutBtn) signOutBtn.style.display = FB.isAdmin ? "inline-flex" : "none";
 }
 
 function fbReconnect() {
@@ -2029,7 +2249,7 @@ function renderFbStatus() {
     const ts = config.updatedAt ? new Date(config.updatedAt).toLocaleString("ko-KR") : "아직 기록 없음";
     info.textContent = "상태: " + FB.status + (FB.detail ? " — " + FB.detail : "") +
       " / 설정 마지막 저장 시각: " + ts +
-      " / 문의·접속 로그도 같은 저장소에 쌓입니다.";
+      " / 관리자 권한: " + (FB.isAdmin ? "있음 (문의·접속 기록 열람, 전체 기기 저장 가능)" : "없음 (구글 관리자 로그인 필요)");
   }
 }
 
@@ -2057,14 +2277,14 @@ function fbPullConfig(notify) {
   }).catch(() => { if (notify) showToast("설정을 불러오지 못했습니다."); });
 }
 
-// 설정을 DB에 저장 — 비서실 잠금 해제 상태에서만(다른 방문자의 변경이 모든 기기에 퍼지지 않도록)
+// 설정을 DB에 저장 — 관리자(구글) 로그인 상태에서만(다른 방문자의 변경이 모든 기기에 퍼지지 않도록)
 async function fbPushConfig(manual) {
   if (!FB.ready) {
     if (manual) showToast("Firebase에 연결되지 않아 이 기기에만 저장됩니다.");
     return false;
   }
-  if (!officeUnlocked) {
-    if (manual) showToast("비서실 잠금을 해제하면 모든 기기에 저장됩니다.");
+  if (!FB.isAdmin) {
+    if (manual) showToast("모든 기기에 저장하려면 비서실에서 구글 관리자 로그인을 해 주세요.");
     return false;
   }
   try {
@@ -2117,7 +2337,7 @@ function applyTheme(theme) {
 }
 
 /* ---------- 2. 탭 전환 및 메뉴 관리 ---------- */
-function switchTab(tabId) {
+function switchTab(tabId, opts) {
   const tabBtns = document.querySelectorAll(".tab-btn");
   const panels = document.querySelectorAll(".panel");
 
@@ -2132,8 +2352,31 @@ function switchTab(tabId) {
     panel.classList.toggle("is-active", match);
   });
 
-  // 스크롤 상단 이동
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  // 선택한 탭이 화면 아래로 밀리지 않도록 탭 줄 위치로 스크롤 (초기 렌더링에서는 생략)
+  if (!opts || opts.scroll !== false) scrollToTabs();
+}
+
+function scrollToTabs() {
+  const wrap = document.getElementById("tabs-wrap");
+  if (!wrap) return;
+  const headerH = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--header-h"), 10) || 62;
+  const y = wrap.getBoundingClientRect().top + window.scrollY - headerH + 1;
+  window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+  const active = document.querySelector(".tab-btn.is-active");
+  if (active && active.scrollIntoView) {
+    active.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+  }
+  updateTabsHint();
+}
+
+// 탭이 옆으로 더 있다는 표시(좌우 그라데이션·안내 문구) 갱신
+function updateTabsHint() {
+  const wrap = document.getElementById("tabs-wrap");
+  const nav = document.getElementById("main-tabs");
+  if (!wrap || !nav) return;
+  const max = nav.scrollWidth - nav.clientWidth;
+  wrap.classList.toggle("can-scroll-left", nav.scrollLeft > 4);
+  wrap.classList.toggle("can-scroll-right", max - nav.scrollLeft > 4);
 }
 
 /* ---------- 3. 메뉴 설정 적용 및 렌더링 ---------- */
@@ -2147,7 +2390,13 @@ function applyMenuConfig() {
   const heroToggle = document.getElementById("set-hero-toggle");
   if (heroToggle) heroToggle.checked = config.hero;
 
-  // 2) 사용자 추가 커스텀 패널 DOM 동기화
+  // 2) 사용자 추가 커스텀 패널 DOM 동기화 (사용자 입력은 textContent로만 출력 — 저장형 XSS 방지)
+  const customIds = config.customMenus.map(c => c.id);
+  panelsContainer.querySelectorAll('.panel[data-panel^="custom_"]').forEach(el => {
+    const pid = el.getAttribute("data-panel");
+    if (customIds.indexOf(pid) === -1) el.remove();
+  });
+
   config.customMenus.forEach(c => {
     let p = document.getElementById("panel-" + c.id);
     if (!p) {
@@ -2158,18 +2407,29 @@ function applyMenuConfig() {
       p.setAttribute("role", "tabpanel");
       panelsContainer.appendChild(p);
     }
-    p.innerHTML = `
-      <div class="panel-head">
-        <p class="panel-eyebrow">CUSTOM MENU</p>
-        <h2 class="panel-title">${escapeHtml(c.label)}</h2>
-      </div>
-      <div class="card">
-        <div class="card-body">${c.body || "내용이 없습니다."}</div>
-      </div>
-    `;
+    p.innerHTML = "";
+    const head = document.createElement("div");
+    head.className = "panel-head";
+    const eyebrow = document.createElement("p");
+    eyebrow.className = "panel-eyebrow";
+    eyebrow.textContent = "CUSTOM MENU";
+    const title = document.createElement("h2");
+    title.className = "panel-title";
+    title.textContent = c.label;
+    head.append(eyebrow, title);
+
+    const card = document.createElement("div");
+    card.className = "card";
+    const body = document.createElement("div");
+    body.className = "card-body";
+    body.style.whiteSpace = "pre-wrap";
+    body.textContent = (c.body && c.body.trim()) ? c.body : "내용이 없습니다.";
+    card.appendChild(body);
+
+    p.append(head, card);
   });
 
-  // 3) 탭 바 렌더링
+  // 3) 탭 바 렌더링 (textContent만 사용)
   tabsNav.innerHTML = "";
   config.menuOrder.forEach(id => {
     const def = config.menus[id] || config.customMenus.find(c => c.id === id);
@@ -2182,15 +2442,22 @@ function applyMenuConfig() {
     btn.setAttribute("aria-selected", "false");
     btn.onclick = () => switchTab(id);
 
-    btn.innerHTML = `<span class="tab-icon">${def.icon || "📄"}</span> <span class="tab-text">${escapeHtml(def.label)}</span>`;
+    const iconSpan = document.createElement("span");
+    iconSpan.className = "tab-icon";
+    iconSpan.textContent = def.icon || "📄";
+    const textSpan = document.createElement("span");
+    textSpan.className = "tab-text";
+    textSpan.textContent = def.label;
+    btn.append(iconSpan, document.createTextNode(" "), textSpan);
     tabsNav.appendChild(btn);
   });
+  updateTabsHint();
 
-  // 첫 번째 보이는 탭 활성화
+  // 첫 번째 보이는 탭 활성화 (초기에는 스크롤 이동 없이)
   const firstTab = tabsNav.querySelector(".tab-btn");
   if (firstTab) {
     const firstId = firstTab.getAttribute("data-tab");
-    switchTab(firstId);
+    switchTab(firstId, { scroll: false });
   }
 }
 
@@ -2202,16 +2469,41 @@ function toggleHeroBanner(show) {
 }
 
 /* ---------- 4. 설정 모달 메뉴 관리 UI ---------- */
+let settingsLastFocus = null;
+
 function openSettingsModal() {
   renderSettingsMenuManage();
   renderFbStatus();
   const modal = document.getElementById("settings-modal");
-  if (modal) modal.classList.add("is-open");
+  if (!modal) return;
+  settingsLastFocus = document.activeElement;
+  modal.classList.add("is-open");
+  document.body.style.overflow = "hidden";
+  const closeBtn = modal.querySelector(".modal-close");
+  if (closeBtn && closeBtn.focus) closeBtn.focus();
 }
 
 function closeSettingsModal() {
   const modal = document.getElementById("settings-modal");
   if (modal) modal.classList.remove("is-open");
+  document.body.style.overflow = "";
+  if (settingsLastFocus && settingsLastFocus.focus) settingsLastFocus.focus();
+  settingsLastFocus = null;
+}
+
+// 모달 안에서 Tab이 밖으로 나가지 않게
+function trapModalFocus(e) {
+  const modal = document.getElementById("settings-modal");
+  if (!modal || !modal.classList.contains("is-open")) return;
+  if (e.key === "Escape") { e.preventDefault(); closeSettingsModal(); return; }
+  if (e.key !== "Tab") return;
+  const focusables = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+  const list = Array.prototype.filter.call(focusables, el => !el.disabled && el.offsetParent !== null);
+  if (!list.length) return;
+  const first = list[0];
+  const last = list[list.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 }
 
 function renderSettingsMenuManage() {
@@ -2231,6 +2523,7 @@ function renderSettingsMenuManage() {
     chk.type = "checkbox";
     chk.checked = !def.hidden;
     chk.disabled = def.canHide === false;
+    chk.setAttribute("aria-label", def.label + " 메뉴 보이기");
     chk.title = chk.disabled ? "비서실은 숨길 수 없습니다" : "메뉴 보이기/숨기기";
     chk.onchange = () => {
       def.hidden = !chk.checked;
@@ -2242,6 +2535,7 @@ function renderSettingsMenuManage() {
     iconInput.type = "text";
     iconInput.className = "menu-icon-input";
     iconInput.value = def.icon || "";
+    iconInput.setAttribute("aria-label", def.label + " 메뉴 아이콘");
     iconInput.onchange = () => {
       def.icon = iconInput.value.trim();
       saveConfig();
@@ -2252,6 +2546,7 @@ function renderSettingsMenuManage() {
     nameInput.type = "text";
     nameInput.className = "menu-name-input";
     nameInput.value = def.label;
+    nameInput.setAttribute("aria-label", "메뉴 이름");
     nameInput.onchange = () => {
       def.label = nameInput.value.trim() || def.label;
       saveConfig();
@@ -2359,35 +2654,55 @@ function getOfficePasswordHash() {
   return localStorage.getItem(OFFICE_PW_KEY) || DEFAULT_PW_HASH;
 }
 
+let officeFailCount = 0;
+let officeBlockedUntil = 0;
+
 async function handleOfficeUnlock(e) {
   e.preventDefault();
-  const input = document.getElementById("office-password-input").value;
   const err = document.getElementById("lock-error-msg");
+  const now = Date.now();
+  if (now < officeBlockedUntil) {
+    err.textContent = "시도가 너무 많습니다. " + Math.ceil((officeBlockedUntil - now) / 1000) + "초 후에 다시 시도해 주세요.";
+    return;
+  }
+  const input = document.getElementById("office-password-input").value;
   const inputHash = await sha256Hex(input);
   const actualHash = getOfficePasswordHash();
 
-  if (inputHash === actualHash || input === actualHash || (!localStorage.getItem(OFFICE_PW_KEY) && input === "1234")) {
+  // 해시 문자열을 그대로 입력해 통과하는 예전 우회를 없앴다 (해시 비교만)
+  if (inputHash === actualHash) {
+    officeFailCount = 0;
     err.textContent = "";
     officeUnlocked = true;
     document.getElementById("office-locked-view").style.display = "none";
     document.getElementById("office-unlocked-view").style.display = "block";
     renderFbStatus();
+    updateOfficeAdminState();
     loadInquiriesIntoOffice();
     loadLogsIntoOffice();
     logLoginAttempt("office", "success");
-    showToast("비서실 잠금이 해제되었습니다.");
+    showToast(FB.isAdmin ? "비서실 잠금이 해제되었습니다." : "비서실이 열었습니다. (이 기기 전용 — 문의 목록은 구글 관리자 로그인 필요)");
   } else {
-    err.textContent = "비밀번호가 올바르지 않습니다.";
+    officeFailCount++;
     logLoginAttempt("office", "fail");
+    if (officeFailCount >= 5) {
+      officeFailCount = 0;
+      officeBlockedUntil = Date.now() + 60000;
+      err.textContent = "5회 연속 틀렸습니다. 1분 뒤에 다시 시도해 주세요.";
+    } else {
+      err.textContent = "비밀번호가 올바르지 않습니다. (" + (5 - officeFailCount) + "회 더 틀리면 1분 간 잠깁니다)";
+    }
   }
 }
 
 function lockOffice() {
   officeUnlocked = false;
+  unsubscribeInquiries();
   document.getElementById("office-locked-view").style.display = "block";
   document.getElementById("office-unlocked-view").style.display = "none";
   document.getElementById("office-password-input").value = "";
-  showToast("비서실이 다시 잠겼습니다.");
+  updateOfficeAdminState();
+  showToast(FB.isAdmin ? "화면을 잠갔습니다. 관리자 로그인은 유지됩니다." : "비서실이 다시 잠겼습니다.");
 }
 
 async function changeOfficePassword() {
@@ -2396,10 +2711,14 @@ async function changeOfficePassword() {
     showToast("새 비밀번호를 입력해 주세요.");
     return;
   }
+  if (newPw.length < 6) {
+    showToast("비밀번호는 6자 이상으로 정해 주세요.");
+    return;
+  }
   const newHash = await sha256Hex(newPw);
   localStorage.setItem(OFFICE_PW_KEY, newHash);
   document.getElementById("new-office-pw").value = "";
-  showToast("비서실 비밀번호가 암호화되어 변경되었습니다.");
+  showToast("비서실 비밀번호가 이 기기에서 변경되었습니다.");
 }
 
 // Firebase Realtime Database 접속 로그 기록 (homepage_login_logs)
@@ -2415,7 +2734,7 @@ function logLoginAttempt(page, status) {
   } catch (e) {}
 }
 
-// 비서실: 최근 접속 로그 보이기
+// 비서실: 최근 접속 로그 보이기 (관리자만 — 서버 규칙으로도 차단)
 function loadLogsIntoOffice() {
   const box = document.getElementById("office-log-list");
   if (!box) return;
@@ -2423,31 +2742,65 @@ function loadLogsIntoOffice() {
     box.textContent = "Firebase에 연결되지 않아 접속 로그를 불러올 수 없습니다.";
     return;
   }
+  if (!FB.isAdmin) {
+    box.textContent = "접속 기록은 구글 관리자 로그인 후에 볼 수 있습니다.";
+    return;
+  }
   box.textContent = "불러오는 중…";
   FB.db.ref("homepage_login_logs").orderByChild("ts").limitToLast(10).once("value").then(snap => {
     const val = snap.val() || {};
     const rows = Object.keys(val).map(k => val[k]).filter(v => v && v.ts).sort((a, b) => b.ts - a.ts);
+    box.innerHTML = "";
     if (!rows.length) { box.textContent = "저장된 접속 로그가 없습니다."; return; }
-    box.innerHTML = rows.map(r => {
-      const t = new Date(Number(r.ts)).toLocaleString("ko-KR");
-      const ok = String(r.status) === "success";
-      return `<div style="display:flex; justify-content:space-between; gap:10px; padding:4px 0; border-bottom:1px dashed var(--line-2);">
-        <span>${ok ? "✅ 성공" : "⛔ 실패"}</span>
-        <span>${escapeHtml(t)}</span>
-        <span style="max-width:46%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(String(r.ua || ""))}</span>
-      </div>`;
-    }).join("");
-  }).catch(() => { box.textContent = "접속 로그를 불러오지 못했습니다."; });
+    rows.forEach(r => {
+      const line = document.createElement("div");
+      line.style.cssText = "display:flex; justify-content:space-between; gap:10px; padding:4px 0; border-bottom:1px dashed var(--line-2);";
+      const state = document.createElement("span");
+      state.textContent = String(r.status) === "success" ? "✅ 성공" : "⛔ 실패";
+      const time = document.createElement("span");
+      time.textContent = new Date(Number(r.ts)).toLocaleString("ko-KR");
+      const ua = document.createElement("span");
+      ua.style.cssText = "max-width:46%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;";
+      ua.textContent = String(r.ua || "");
+      line.append(state, time, ua);
+      box.appendChild(line);
+    });
+  }).catch(err => {
+    box.textContent = "접속 로그를 불러오지 못했습니다" + (err && err.code ? " (" + err.code + ")" : "") + ".";
+  });
 }
 
 /* ---------- 6. 문의 게시판 처리 ---------- */
 function handleInquirySubmit(e) {
   e.preventDefault();
+  const required = [
+    { id: "inq-name", label: "작성자 성함" },
+    { id: "inq-contact", label: "회신받으실 이메일 / 연락처" },
+    { id: "inq-subject", label: "제목" },
+    { id: "inq-body", label: "내용" }
+  ];
+  const values = {};
+  const missing = [];
+  required.forEach(f => {
+    const el = document.getElementById(f.id);
+    const v = el ? String(el.value || "").trim() : "";
+    values[f.id] = v;
+    if (!v) missing.push(f);
+  });
+
+  // 공백만 입력한 경우 등록하지 않음
+  if (missing.length) {
+    showToast(missing.map(m => m.label).join("·") + "을(를) 입력해 주세요. (공백만으로는 등록되지 않습니다)");
+    const first = document.getElementById(missing[0].id);
+    if (first && first.focus) first.focus();
+    return;
+  }
+
   const cat = document.getElementById("inq-category").value;
-  const name = document.getElementById("inq-name").value.trim();
-  const contact = document.getElementById("inq-contact").value.trim();
-  const subj = document.getElementById("inq-subject").value.trim();
-  const body = document.getElementById("inq-body").value.trim();
+  const name = values["inq-name"];
+  const contact = values["inq-contact"];
+  const subj = values["inq-subject"];
+  const body = values["inq-body"];
 
   const newInq = {
     ts: Date.now(),
@@ -2478,7 +2831,7 @@ function handleInquirySubmit(e) {
     body: newInq.body
   }).then(() => {
     markLocalInquirySynced(newInq.ts);
-    showToast("문의가 등록되었습니다. 어느 기기의 비서실에서든 확인됩니다.");
+    showToast("문의가 등록되었습니다. 비서실에서 확인합니다.");
     if (officeUnlocked) loadInquiriesIntoOffice();
   }).catch(err => {
     showToast("문의가 이 기기에만 저장되었습니다. (" + (err && err.code ? err.code : "동기화 실패") + ")");
@@ -2494,6 +2847,18 @@ function markLocalInquirySynced(ts) {
   } catch (e) {}
 }
 
+/* ---------- 비서실: 문의 목록 (관리자 전용 · 실시간) ---------- */
+let inquiryListenerAttached = false;
+let inquiryListenerRef = null;
+
+function unsubscribeInquiries() {
+  if (inquiryListenerRef) {
+    try { inquiryListenerRef.off("value"); } catch (e) {}
+  }
+  inquiryListenerRef = null;
+  inquiryListenerAttached = false;
+}
+
 function loadInquiriesIntoOffice() {
   const box = document.getElementById("inquiry-list");
   if (!box) return;
@@ -2501,38 +2866,126 @@ function loadInquiriesIntoOffice() {
   try { local = JSON.parse(localStorage.getItem(INQUIRY_KEY) || "[]"); } catch (e) { local = []; }
   local = local.filter(i => i && i.subj);
 
-  const render = items => {
-    if (!items.length) {
-      box.innerHTML = "<p style='color: var(--ink-mute);'>접수된 문의가 없습니다.</p>";
-      return;
-    }
-    box.innerHTML = items.map(item => `
-      <div style="padding: 10px; background: var(--surface-2); border-radius: 8px; margin-bottom: 8px; border: 1px solid var(--line-2);">
-        <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
-          <strong>[${escapeHtml(item.cat)}] ${escapeHtml(item.subj)}</strong>
-          <span style="font-size:11px; color:var(--ink-mute);">${escapeHtml(item.date || "")}</span>
-        </div>
-        <div style="font-size:12px; margin-bottom:4px;">작성자: ${escapeHtml(item.name)} (${escapeHtml(item.contact)})</div>
-        <div style="color:var(--ink-soft); font-size:12.5px;">${escapeHtml(item.body)}</div>
-      </div>
-    `).join("");
-  };
+  if (!FB.ready) { renderInquiryList(local, "offline"); return; }
+  if (!FB.isAdmin) {
+    box.innerHTML = "";
+    const p = document.createElement("p");
+    p.style.color = "var(--ink-mute)";
+    p.textContent = "문의 목록과 문의 내용은 정숙 님 구글 계정으로 관리자 로그인해야 볼 수 있습니다. (서버에서도 차단됨)";
+    box.appendChild(p);
+    return;
+  }
+  if (inquiryListenerAttached) return; // 이미 실시간 구독 중
 
-  if (!FB.ready) { render(local); return; }
-
-  FB.db.ref("homepage_inquiries").orderByChild("ts").limitToLast(50).once("value").then(snap => {
+  const ref = FB.db.ref("homepage_inquiries").orderByChild("ts").limitToLast(50);
+  inquiryListenerRef = ref;
+  inquiryListenerAttached = true;
+  ref.on("value", snap => {
     const val = snap.val() || {};
     const remote = Object.keys(val).map(k => Object.assign({ _key: k, _synced: true }, val[k]));
     const seen = {};
-    const merged = [];
-    remote.forEach(r => { seen[(r.ts || 0) + "|" + (r.subj || "")] = true; merged.push(r); });
-    // 서버에서 이미 지운 문의는 기기 사본에서도 정리하고, 서버로 못 올라간 것만 남긴다
+    remote.forEach(r => { seen[(r.ts || 0) + "|" + (r.subj || "")] = true; });
     const unsent = local.filter(l => l._synced !== true && !seen[(l.ts || 0) + "|" + (l.subj || "")]);
-    unsent.forEach(l => merged.push(l));
-    try { localStorage.setItem(INQUIRY_KEY, JSON.stringify(remote.concat(unsent).slice(0, 200))); } catch (e) {}
+    const merged = remote.concat(unsent);
+    try { localStorage.setItem(INQUIRY_KEY, JSON.stringify(merged.slice(0, 200))); } catch (e) {}
     merged.sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0));
-    render(merged);
-  }).catch(() => render(local));
+    renderInquiryList(merged, "live");
+  }, err => {
+    inquiryListenerAttached = false;
+    inquiryListenerRef = null;
+    renderInquiryList(local, "error", err);
+  });
+}
+
+function renderInquiryList(items, mode, err) {
+  const box = document.getElementById("inquiry-list");
+  if (!box) return;
+  box.innerHTML = "";
+
+  if (mode === "error") {
+    const note = document.createElement("p");
+    note.style.color = "var(--ink-mute)";
+    note.textContent = "문의를 불러오지 못했습니다" + (err && err.code ? " (" + err.code + ")" : "") + ". 이 기기 사본만 표시합니다.";
+    box.appendChild(note);
+  }
+
+  if (!items.length) {
+    const p = document.createElement("p");
+    p.style.color = "var(--ink-mute)";
+    p.textContent = "접수된 문의가 없습니다.";
+    box.appendChild(p);
+    return;
+  }
+
+  items.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "inq-item";
+    row.style.cssText = "padding:10px; background:var(--surface-2); border-radius:8px; margin-bottom:8px; border:1px solid var(--line-2);";
+
+    const main = document.createElement("div");
+    main.className = "inq-item-main";
+
+    const head = document.createElement("div");
+    head.style.cssText = "display:flex; justify-content:space-between; gap:8px; margin-bottom:4px; flex-wrap:wrap;";
+    const title = document.createElement("strong");
+    title.textContent = "[" + (item.cat || "문의") + "] " + (item.subj || "(제목 없음)");
+    const date = document.createElement("span");
+    date.style.cssText = "font-size:11px; color:var(--ink-mute);";
+    date.textContent = item.date || (item.ts ? new Date(Number(item.ts)).toLocaleString("ko-KR") : "");
+    head.append(title, date);
+
+    const who = document.createElement("div");
+    who.style.cssText = "font-size:12px; margin-bottom:4px;";
+    who.textContent = "작성자: " + (item.name || "-") + " (" + (item.contact || "-") + ")";
+
+    const body = document.createElement("div");
+    body.style.cssText = "color:var(--ink-soft); font-size:12.5px; white-space:pre-wrap;";
+    body.textContent = item.body || "";
+
+    main.append(head, who, body);
+    row.appendChild(main);
+
+    if (FB.isAdmin && item._key) {
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "inq-del";
+      del.textContent = "삭제";
+      del.setAttribute("aria-label", "이 문의를 삭제");
+      del.onclick = () => deleteInquiry(item._key, del);
+      row.appendChild(del);
+    }
+    box.appendChild(row);
+  });
+}
+
+// 문의 삭제 — 실수 방지를 위해 두 번 눌러야 지운다 (관리자만)
+function deleteInquiry(key, btn) {
+  if (!FB.isAdmin || !key) {
+    showToast("관리자 로그인 후 삭제할 수 있습니다.");
+    return;
+  }
+  if (btn.getAttribute("data-armed") !== "1") {
+    btn.setAttribute("data-armed", "1");
+    btn.textContent = "삭제?";
+    setTimeout(() => {
+      if (btn) { btn.removeAttribute("data-armed"); btn.textContent = "삭제"; }
+    }, 4000);
+    return;
+  }
+  btn.removeAttribute("data-armed");
+  btn.disabled = true;
+  btn.textContent = "지우는 중…";
+  FB.db.ref("homepage_inquiries/" + key).remove().then(() => {
+    showToast("문의가 삭제되었습니다.");
+    try {
+      const list = JSON.parse(localStorage.getItem(INQUIRY_KEY) || "[]").filter(i => String(i._key || "") !== String(key));
+      localStorage.setItem(INQUIRY_KEY, JSON.stringify(list));
+    } catch (e) {}
+  }).catch(err => {
+    btn.disabled = false;
+    btn.textContent = "삭제";
+    showToast("삭제에 실패했습니다: " + (err && err.code ? err.code : "네트워크 오류"));
+  });
 }
 
 /* ---------- 7. 백업 & 유틸 ---------- */
@@ -2679,16 +3132,32 @@ document.addEventListener("DOMContentLoaded", () => {
   initTheme();
   applyMenuConfig();
   renderFbStatus();
+  updateOfficeAdminState();
 
   // 이벤트 바인딩
   document.getElementById("theme-btn").addEventListener("click", toggleTheme);
   document.getElementById("open-settings-btn").addEventListener("click", openSettingsModal);
   document.getElementById("quick-office-btn").addEventListener("click", () => switchTab("office"));
 
+  // 설정 모달: ESC 키·바깥(배경) 누르기로 닫기, Tab 포커스 가두기
+  document.addEventListener("keydown", trapModalFocus);
+  const modalScrim = document.getElementById("settings-modal");
+  if (modalScrim) {
+    modalScrim.addEventListener("click", e => { if (e.target === modalScrim) closeSettingsModal(); });
+  }
+
+  // 탭 스크롤 표시 갱신
+  const tabsNav = document.getElementById("main-tabs");
+  if (tabsNav) {
+    tabsNav.addEventListener("scroll", updateTabsHint, { passive: true });
+    window.addEventListener("resize", updateTabsHint);
+    setTimeout(updateTabsHint, 300);
+  }
+
   // PWA(앱 설치) 준비
   initPWA();
 
-  // Firebase(whakrxl) — 익명 인증으로 연결해 설정·문의·로그를 기기 간 동기화
+  // Firebase(whakrxl) — 방문자는 익명 인증, 정숙 님은 구글 관리자 로그인
   fbBoot();
 });
 </script>
