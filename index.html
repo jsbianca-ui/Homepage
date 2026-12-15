@@ -2152,12 +2152,16 @@ async function signInAdminWithGoogle() {
     return;
   }
   const auth = firebase.auth();
+  // 이미 관리자 구글 세션이 남아 있으면 팝업 없이 바로 열기
+  if (auth.currentUser && !auth.currentUser.isAnonymous && (auth.currentUser.email || "").toLowerCase() === ADMIN_EMAIL) {
+    openOfficeAsAdmin("");
+    return;
+  }
   try {
     FB.signingIn = true;
     setMsg("구글 로그인 창을 여는 중…");
     if (auth.currentUser && auth.currentUser.isAnonymous) await auth.signOut();
     const provider = new firebase.auth.GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: "select_account" });
     const result = await auth.signInWithPopup(provider);
     const user = result && result.user;
     const email = ((user && user.email) || "").toLowerCase();
@@ -2167,17 +2171,7 @@ async function signInAdminWithGoogle() {
       setMsg("이 홈페이지의 관리자 계정(" + ADMIN_EMAIL + ")이 아닙니다. 관리자 계정으로 다시 시도해 주세요.");
       return;
     }
-    officeUnlocked = true;
-    FB.isAdmin = true;
-    setMsg("");
-    document.getElementById("office-locked-view").style.display = "none";
-    document.getElementById("office-unlocked-view").style.display = "block";
-    renderFbStatus();
-    updateOfficeAdminState();
-    loadInquiriesIntoOffice();
-    loadLogsIntoOffice();
-    logLoginAttempt("office", "success");
-    showToast("구글 관리자 로그인으로 비서실이 열렸습니다.");
+    openOfficeAsAdmin("");
   } catch (err) {
     const code = err && err.code ? err.code : "알 수 없는 오류";
     if (code === "auth/popup-blocked" || code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
@@ -2193,6 +2187,22 @@ async function signInAdminWithGoogle() {
     FB.signingIn = false;
     if (!FB.ready) ensureAnonymousSession();
   }
+}
+
+// 관리자 로그인으로 비서실 열기 (팝업 로그인·기존 세션 모두 이 함수를 거칩니다)
+function openOfficeAsAdmin(msgText) {
+  officeUnlocked = true;
+  FB.isAdmin = true;
+  const m = document.getElementById("office-google-msg");
+  if (m) m.textContent = msgText || "";
+  document.getElementById("office-locked-view").style.display = "none";
+  document.getElementById("office-unlocked-view").style.display = "block";
+  renderFbStatus();
+  updateOfficeAdminState();
+  loadInquiriesIntoOffice();
+  loadLogsIntoOffice();
+  logLoginAttempt("office", "success");
+  showToast("구글 관리자 로그인으로 비서실이 열렸습니다.");
 }
 
 async function signOutAdmin() {
