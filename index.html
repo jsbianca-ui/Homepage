@@ -6,6 +6,16 @@
 <title>이정숙 · 별하 — 콘텐츠·BJD 패턴·경매·아카이브</title>
 <meta name="description" content="AI 콘텐츠 크리에이터이자 BJD 실물 패턴 디자이너, 배움·경매 아카이브. 매일 아침 트렌드 뉴스와 감성 숏폼, 1:1 실물 크기 구체관절인형 패턴을 기록하고 모았습니다.">
 <meta name="theme-color" content="#ffffff">
+<!-- PWA: 크롬 「앱 설치」 · 홈 화면 아이콘 · 파비콘 -->
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="별하">
 <style>
 /* =========================================================
    이정숙 개인 홈페이지 (Jeongsuk Personal Homepage)
@@ -138,6 +148,29 @@ body {
   color: var(--ink-soft); cursor: pointer; transition: all .18s var(--ease);
 }
 .theme-toggle:hover { border-color: var(--accent); color: var(--ink); }
+
+/* ---------- PWA 설치 안내 띠 (설치 가능할 때만 보임) ---------- */
+.install-strip {
+  display: none;
+  align-items: center; gap: 10px; flex-wrap: wrap;
+  margin: 0 0 14px;
+  padding: 10px 14px; border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--accent-soft) 0%, var(--surface) 70%);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  box-shadow: var(--shadow);
+}
+.install-strip.is-on { display: flex; }
+.install-strip-txt { flex: 1 1 220px; font-size: 12.5px; color: var(--ink-soft); line-height: 1.45; }
+.install-strip-txt strong { color: var(--ink); }
+.install-strip-close {
+  border: 0; background: transparent; color: var(--ink-mute); font-size: 14px;
+  line-height: 1; padding: 6px 4px; cursor: pointer; border-radius: 8px;
+}
+.install-strip-close:hover { background: var(--surface-2); color: var(--ink); }
+@media (max-width: 460px) {
+  .install-strip { padding: 10px 12px; gap: 8px; }
+  .install-strip-txt { flex-basis: 100%; }
+}
 
 /* ---------- Main Container ---------- */
 .main-shell {
@@ -445,6 +478,14 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
 </header>
 
 <main class="main-shell">
+
+  <!-- PWA 설치 안내 띠: 크롬에서 설치 가능해지면 나타납니다 -->
+  <div class="install-strip" id="install-strip" role="region" aria-label="앱 설치 안내">
+    <span class="install-strip-txt">📲 <strong>별하</strong>를 휴대폰 앱처럼 쓰시겠어요? 홈 화면 아이콘으로 한 번에 열립니다.</span>
+    <button class="btn btn-primary btn-sm" id="install-btn" type="button">앱 설치</button>
+    <button class="install-strip-close" id="install-close" type="button" aria-label="설치 안내 닫기">✕</button>
+  </div>
+
 
   <!-- Hero Banner (설정 메뉴에서 제어 가능) -->
   <section class="hero" id="hero-banner">
@@ -2061,6 +2102,9 @@ function toggleTheme() {
 
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
+  // 앱으로 설치했을 때 상단 상태 표시줄 색도 배경에 맞춤
+  const metaColor = document.querySelector('meta[name="theme-color"]');
+  if (metaColor) metaColor.setAttribute("content", theme === "dark" ? "#090d16" : "#ffffff");
   const icon = document.getElementById("theme-icon");
   const label = document.getElementById("theme-label");
   if (theme === "dark") {
@@ -2559,6 +2603,77 @@ function escapeHtml(str) {
   })[m]);
 }
 
+/* ---------- 4. PWA: 크롬 「앱 설치」 / 홈 화면 아이콘 ---------- */
+const PWA_DISMISS_KEY = "jeongsuk_install_strip_dismissed_v1";
+let pwaPrompt = null;
+
+function isStandaloneApp() {
+  try {
+    return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+           window.navigator.standalone === true;
+  } catch (e) { return false; }
+}
+
+function showInstallStrip() {
+  const strip = document.getElementById("install-strip");
+  if (!strip || isStandaloneApp()) return;
+  try { if (localStorage.getItem(PWA_DISMISS_KEY) === "1") return; } catch (e) {}
+  strip.classList.add("is-on");
+}
+
+function hideInstallStrip() {
+  const strip = document.getElementById("install-strip");
+  if (strip) strip.classList.remove("is-on");
+}
+
+function initPWA() {
+  // 크롬이 "설치할 수 있다"고 알려줄 때 버튼을 준비해 둠
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    pwaPrompt = e;
+    showInstallStrip();
+  });
+
+  window.addEventListener("appinstalled", () => {
+    pwaPrompt = null;
+    hideInstallStrip();
+    showToast("홈 화면에 「별하」 앱이 설치되었습니다.");
+  });
+
+  const btn = document.getElementById("install-btn");
+  if (btn) btn.addEventListener("click", async () => {
+    if (!pwaPrompt) {
+      showToast("크롬 오른쪽 위 ⋮ → 「앱 설치」를 눌러 주세요.");
+      return;
+    }
+    const prompt = pwaPrompt;
+    pwaPrompt = null;
+    try {
+      prompt.prompt();
+      const choice = await prompt.userChoice;
+      if (choice && choice.outcome === "accepted") hideInstallStrip();
+    } catch (e) {
+      showToast("설치 창을 열지 못했습니다. 크롬 ⋮ 메뉴의 「앱 설치」를 이용해 주세요.");
+    }
+  });
+
+  const close = document.getElementById("install-close");
+  if (close) close.addEventListener("click", () => {
+    hideInstallStrip();
+    try { localStorage.setItem(PWA_DISMISS_KEY, "1"); } catch (e) {}
+  });
+
+  if (isStandaloneApp()) hideInstallStrip();
+
+  // Service Worker 등록: 화면은 항상 최신(네트워크 우선), Firebase 통신은 건드리지 않음
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" })
+        .catch(() => { /* 파일로 열었거나 앱 내 미니앱 화면이면 등록되지 않아도 그대로 동작 */ });
+    });
+  }
+}
+
 // 초기 실행
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
@@ -2569,6 +2684,9 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("theme-btn").addEventListener("click", toggleTheme);
   document.getElementById("open-settings-btn").addEventListener("click", openSettingsModal);
   document.getElementById("quick-office-btn").addEventListener("click", () => switchTab("office"));
+
+  // PWA(앱 설치) 준비
+  initPWA();
 
   // Firebase(whakrxl) — 익명 인증으로 연결해 설정·문의·로그를 기기 간 동기화
   fbBoot();

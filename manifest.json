@@ -1,0 +1,36 @@
+{
+  "id": "./",
+  "name": "이정숙 · 별하 홈페이지",
+  "short_name": "별하",
+  "description": "AI 콘텐츠 크리에이터이자 BJD 실물 패턴 디자이너, 배움·경매 아카이브. 매일 아침 트렌드 뉴스와 감성 숏폼, 1:1 실물 크기 구체관절인형 패턴을 기록하고 모았습니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "categories": ["personal", "productivity", "lifestyle"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
