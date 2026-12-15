@@ -1786,10 +1786,7 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
 <div class="toast" id="toast-msg"></div>
 
 <!-- JavaScript Logic -->
-<!-- Firebase SDK (CDN) — 로드되지 못하면 이 기기 저장소만으로 동작 -->
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<!-- Firebase SDK는 fbBoot()에서 필요할 때만 동적으로 불러옵니다(오프라인 환경에서는 건너뜁니다) -->
 
 <script>
 /* =========================================================
@@ -1819,6 +1816,11 @@ const FIREBASE_CONFIG = {
   appId: "1:586254484928:web:e3792608191719a020b425"
 };
 const FB = { ready: false, db: null, uid: null, status: "연결 확인 중", detail: "" };
+const FIREBASE_SDKS = [
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js",
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js",
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"
+];
 let officeUnlocked = false;
 
 // 기본 레이아웃 및 메뉴 설정
@@ -1897,12 +1899,39 @@ function saveConfig() {
 
 /* ---------- Firebase 부트 및 데이터 동기화 ---------- */
 function fbBoot() {
-  if (typeof firebase === "undefined" || !firebase.initializeApp) {
+  if (typeof firebase !== "undefined" && firebase.initializeApp) { fbStart(); return; }
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
     FB.status = "오프라인";
-    FB.detail = "Firebase SDK를 불러오지 못했습니다 (이 기기 저장소만 사용)";
+    FB.detail = "네트워크가 없어 이 기기 저장소만 사용합니다";
     renderFbStatus();
     return;
   }
+  // SDK를 동적으로 한 개씩 불러온 뒤 시작 (실패해도 페이지는 그대로 동작)
+  (async () => {
+    try {
+      for (const src of FIREBASE_SDKS) {
+        // 이미 불러온 SDK는 건너뜀
+        if (src.indexOf("firebase-app") > -1 && typeof firebase !== "undefined") continue;
+        if (src.indexOf("firebase-auth") > -1 && typeof firebase !== "undefined" && firebase.auth) continue;
+        if (src.indexOf("firebase-database") > -1 && typeof firebase !== "undefined" && firebase.database) continue;
+        await new Promise((resolve, reject) => {
+          const el = document.createElement("script");
+          el.src = src;
+          el.onload = resolve;
+          el.onerror = () => reject(new Error(src));
+          document.head.appendChild(el);
+        });
+      }
+      fbStart();
+    } catch (e) {
+      FB.status = "오프라인";
+      FB.detail = "Firebase SDK를 불러오지 못했습니다 (이 기기 저장소만 사용)";
+      renderFbStatus();
+    }
+  })();
+}
+
+function fbStart() {
   try {
     if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
     FB.db = firebase.database();
