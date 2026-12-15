@@ -2856,11 +2856,18 @@ function loadLogsIntoOffice() {
 const INQ_OFFLINE_GRACE_MS = 4000;
 let inqOfflineTimer = null;
 
-// 픽클 앱 안의 미니앱·파일로 연 화면은 http(s)가 아님 → 외부 통신을 못 한다고 봄
+// 홈페이지가 실제로 열리는 주소 (다른 주소로 열리면 앱 안 화면·공유 링크 등으로 봄)
+// ※ 주소(도메인)를 나중에 바꾸면 이 목록도 함께 고쳐 주세요.
+const SITE_HOSTS = ["jsbianca-ui.github.io", "localhost", "127.0.0.1"];
+
+// 픽클 앱 안의 미니앱·파일로 연 화면은 http(s)가 아니거나 우리 주소가 아님 → 외부 통신을 못 한다고 봄
 function isAppOrFileEnv() {
   try {
-    const p = String((window.location && window.location.protocol) || "").toLowerCase();
-    return p !== "http:" && p !== "https:";
+    const loc = window.location || {};
+    const p = String(loc.protocol || "").toLowerCase();
+    if (p !== "http:" && p !== "https:") return true;           // file:, pickle:, 앱 내부 주소
+    const host = String(loc.hostname || "").toLowerCase();
+    return SITE_HOSTS.indexOf(host) === -1;                       // 앱이 띄운 화면·공유용 주소
   } catch (e) { return false; }
 }
 
