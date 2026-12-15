@@ -2967,9 +2967,10 @@ function deleteInquiry(key, btn) {
   if (btn.getAttribute("data-armed") !== "1") {
     btn.setAttribute("data-armed", "1");
     btn.textContent = "삭제?";
+    showToast("한 번 더 누르면 이 문의가 서버에서도 삭제됩니다.");
     setTimeout(() => {
-      if (btn) { btn.removeAttribute("data-armed"); btn.textContent = "삭제"; }
-    }, 4000);
+      if (btn && btn.getAttribute("data-armed") === "1") { btn.removeAttribute("data-armed"); btn.textContent = "삭제"; }
+    }, 10000);
     return;
   }
   btn.removeAttribute("data-armed");
