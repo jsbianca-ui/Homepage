@@ -300,6 +300,32 @@ html[data-theme="dark"] .card-badge.live { background: #14532d; color: #86efac; 
 }
 .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--accent); }
 
+/* 문의: 앱 안(미니앱)·오프라인에서만 보이는 “웹에서 접수” 안내 */
+.inq-offline { display: none; }
+.inq-offline.is-on {
+  display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+  margin: 0 0 16px; padding: 14px 16px; border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, color-mix(in srgb, #f59e0b 14%, var(--surface)) 0%, var(--surface) 72%);
+  border: 1px solid color-mix(in srgb, #f59e0b 48%, var(--line));
+}
+.inq-offline-icon { font-size: 20px; line-height: 1.2; flex: none; }
+.inq-offline-body { flex: 1 1 240px; min-width: 0; }
+.inq-offline-title { margin: 0 0 5px; font-size: 13.5px; font-weight: 750; color: var(--ink); }
+.inq-offline-desc { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-soft); }
+.inq-offline-desc strong { color: var(--ink); }
+.inq-offline-link {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
+  min-height: 40px; padding: 8px 16px; border-radius: 999px;
+  background: var(--surface); border: 1px solid color-mix(in srgb, var(--accent) 60%, var(--line));
+  color: var(--ink); font-size: 13px; font-weight: 750; text-decoration: none; box-shadow: var(--shadow);
+}
+.inq-offline-link:hover { border-color: var(--accent); background: var(--accent-soft); }
+.inq-offline-url { margin: 8px 0 0; font-size: 11.5px; color: var(--ink-mute); word-break: break-all; font-family: ui-monospace, monospace; }
+@media (max-width: 460px) {
+  .inq-offline.is-on { padding: 12px 14px; gap: 10px; }
+  .inq-offline-link { width: 100%; justify-content: center; }
+}
+
 /* Office Lock Screen */
 .lock-card { max-width: 420px; margin: 40px auto; text-align: center; padding: 32px 24px; }
 .lock-icon { font-size: 44px; margin-bottom: 12px; }
@@ -1693,6 +1719,21 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
         <p class="panel-desc">영상 협업, 패턴 도안, 제휴 및 하고 싶은 이야기를 남겨 주세요.</p>
       </div>
 
+      <!-- 앱 안(미니앱)·오프라인에서 열렸을 때만 보이는 접수 안내 (updateInquiryOfflineNote) -->
+      <div class="inq-offline" id="inq-offline-note" role="status" aria-live="polite">
+        <span class="inq-offline-icon" aria-hidden="true">📵</span>
+        <div class="inq-offline-body">
+          <p class="inq-offline-title">앱 안에서는 문의가 서버로 전송되지 않습니다</p>
+          <p class="inq-offline-desc">
+            앱 안의 미니앱에서는 외부 통신이 제한되어 문의가 서버로 전송되지 않습니다.
+            여기서 쓰신 문의는 <strong>이 기기에만 임시로 보관</strong>되고 비서실에는 접수되지 않습니다.
+            실제 접수는 웹 홈페이지에서 작성해 주세요.
+          </p>
+          <a class="inq-offline-link" href="https://jsbianca-ui.github.io/Homepage/" target="_blank" rel="noopener">웹 홈페이지에서 문의하기 ↗</a>
+          <p class="inq-offline-url">https://jsbianca-ui.github.io/Homepage/</p>
+        </div>
+      </div>
+
       <div class="grid grid-2">
         <div class="card">
           <h3 class="card-title">문의 작성</h3>
@@ -2282,6 +2323,8 @@ function renderFbStatus() {
       " / 설정 마지막 저장 시각: " + ts +
       " / 관리자 권한: " + (FB.isAdmin ? "있음 (문의·접속 기록 열람, 전체 기기 저장 가능)" : "없음 (구글 관리자 로그인 필요)");
   }
+  // 연결 상태가 바뀌면 문의 게시판의 “웹에서 접수” 안내도 다시 판단
+  if (typeof scheduleInquiryOfflineCheck === "function") scheduleInquiryOfflineCheck();
 }
 
 // 설정을 DB에서 읽어 최신이면 적용 (다른 기기에서 바꾼 테마·메뉴 포함)
@@ -2809,6 +2852,43 @@ function loadLogsIntoOffice() {
   });
 }
 
+/* ---------- 6-1. 앱 안(미니앱)·오프라인 접수 안내 ---------- */
+const INQ_OFFLINE_GRACE_MS = 4000;
+let inqOfflineTimer = null;
+
+// 픽클 앱 안의 미니앱·파일로 연 화면은 http(s)가 아님 → 외부 통신을 못 한다고 봄
+function isAppOrFileEnv() {
+  try {
+    const p = String((window.location && window.location.protocol) || "").toLowerCase();
+    return p !== "http:" && p !== "https:";
+  } catch (e) { return false; }
+}
+
+function isNetworkEnv() {
+  if (isAppOrFileEnv()) return true;
+  try { return navigator.onLine === false; } catch (e) { return false; }
+}
+
+// 안내 띠 표시·숨김. force=true 는 전송 실패처럼 실제로 확인된 경우
+function updateInquiryOfflineNote(force) {
+  const note = document.getElementById("inq-offline-note");
+  if (!note) return false;
+  let on;
+  if (force) on = true;
+  else if (isNetworkEnv()) on = true;
+  else if (FB.ready) on = false;
+  else on = (FB.status === "오프라인" || FB.status === "연결 실패");
+  note.classList.toggle("is-on", on);
+  return on;
+}
+
+// 웹에서 연결되는 동안 안내가 깜빡이지 않도록 잠시 기다렸다가 최종 판단
+function scheduleInquiryOfflineCheck() {
+  clearTimeout(inqOfflineTimer);
+  if (FB.ready || isNetworkEnv()) { updateInquiryOfflineNote(false); return; }
+  inqOfflineTimer = setTimeout(() => updateInquiryOfflineNote(false), INQ_OFFLINE_GRACE_MS);
+}
+
 /* ---------- 6. 문의 게시판 처리 ---------- */
 function handleInquirySubmit(e) {
   e.preventDefault();
@@ -2857,7 +2937,10 @@ function handleInquirySubmit(e) {
   document.getElementById("inquiry-form").reset();
 
   if (!FB.ready) {
-    showToast("문의가 이 기기에 저장되었습니다. (동기화 연결 ⅹ)");
+    const appEnv = updateInquiryOfflineNote(true);
+    showToast(appEnv
+      ? "이 기기에만 임시 저장했습니다. 서버 접수는 웹 홈페이지에서 해 주세요."
+      : "문의가 이 기기에 저장되었습니다. (동기화 연결 ⅹ)");
     return;
   }
   FB.db.ref("homepage_inquiries").push({
@@ -2870,10 +2953,12 @@ function handleInquirySubmit(e) {
     body: newInq.body
   }).then(() => {
     markLocalInquirySynced(newInq.ts);
+    updateInquiryOfflineNote(false);
     showToast("문의가 등록되었습니다. 비서실에서 확인합니다.");
     if (officeUnlocked) loadInquiriesIntoOffice();
   }).catch(err => {
-    showToast("문의가 이 기기에만 저장되었습니다. (" + (err && err.code ? err.code : "동기화 실패") + ")");
+    updateInquiryOfflineNote(true);
+    showToast("이 기기에만 저장되었습니다. 서버 접수는 웹 홈페이지에서 해 주세요. (" + (err && err.code ? err.code : "동기화 실패") + ")");
   });
 }
 
@@ -3199,6 +3284,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Firebase(whakrxl) — 방문자는 익명 인증, 정숙 님은 구글 관리자 로그인
   fbBoot();
+
+  // 문의 게시판: 앱 안·오프라인으로 열렸으면 “웹 홈페이지에서 접수” 안내를 띄운다
+  updateInquiryOfflineNote(false);   // 프로토콜(file:·pickle:)·연결 상태로 즉시 판단
+  scheduleInquiryOfflineCheck();     // Firebase 연결 결과까지 기다려 최종 판단
+  window.addEventListener("online", () => scheduleInquiryOfflineCheck());
+  window.addEventListener("offline", () => updateInquiryOfflineNote(false));
 });
 </script>
 </body>
