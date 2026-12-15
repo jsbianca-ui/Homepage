@@ -2433,6 +2433,7 @@ function handleInquirySubmit(e) {
     subj: newInq.subj,
     body: newInq.body
   }).then(() => {
+    markLocalInquirySynced(newInq.ts);
     showToast("문의가 등록되었습니다. 어느 기기의 비서실에서든 확인됩니다.");
     if (officeUnlocked) loadInquiriesIntoOffice();
   }).catch(err => {
@@ -2440,11 +2441,21 @@ function handleInquirySubmit(e) {
   });
 }
 
+// 서버에 올라간 문의는 기기 사본에도 동기화됨을 표시
+function markLocalInquirySynced(ts) {
+  try {
+    const list = JSON.parse(localStorage.getItem(INQUIRY_KEY) || "[]");
+    const next = list.map(i => (Number(i.ts) === Number(ts) ? Object.assign({}, i, { _synced: true }) : i));
+    localStorage.setItem(INQUIRY_KEY, JSON.stringify(next));
+  } catch (e) {}
+}
+
 function loadInquiriesIntoOffice() {
   const box = document.getElementById("inquiry-list");
   if (!box) return;
   let local = [];
   try { local = JSON.parse(localStorage.getItem(INQUIRY_KEY) || "[]"); } catch (e) { local = []; }
+  local = local.filter(i => i && i.subj);
 
   const render = items => {
     if (!items.length) {
@@ -2467,11 +2478,14 @@ function loadInquiriesIntoOffice() {
 
   FB.db.ref("homepage_inquiries").orderByChild("ts").limitToLast(50).once("value").then(snap => {
     const val = snap.val() || {};
-    const remote = Object.keys(val).map(k => Object.assign({ _key: k }, val[k]));
+    const remote = Object.keys(val).map(k => Object.assign({ _key: k, _synced: true }, val[k]));
     const seen = {};
     const merged = [];
     remote.forEach(r => { seen[(r.ts || 0) + "|" + (r.subj || "")] = true; merged.push(r); });
-    local.forEach(l => { if (!seen[(l.ts || 0) + "|" + (l.subj || "")]) merged.push(l); });
+    // 서버에서 이미 지운 문의는 기기 사본에서도 정리하고, 서버로 못 올라간 것만 남긴다
+    const unsent = local.filter(l => l._synced !== true && !seen[(l.ts || 0) + "|" + (l.subj || "")]);
+    unsent.forEach(l => merged.push(l));
+    try { localStorage.setItem(INQUIRY_KEY, JSON.stringify(remote.concat(unsent).slice(0, 200))); } catch (e) {}
     merged.sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0));
     render(merged);
   }).catch(() => render(local));
