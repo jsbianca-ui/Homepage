@@ -565,6 +565,39 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
   .grid-2, .grid-3, .grid-2-wide { grid-template-columns: 1fr; }
   .rec-table { font-size: 11.5px; }
 }
+/* =========================================================
+   2026-12-16 보완: 구매자 동선(히어로 버튼·최신 썸네일·BJD 샘플/가격 안내)
+   · 모바일 탭 줄바꿈 · 본인 전용 기록 분리
+   ========================================================= */
+.hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) 196px; gap: 22px; align-items: center; }
+.hero-copy { min-width: 0; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.hero-cta { min-height: 46px; padding: 11px 18px; font-size: 14px; }
+.hero-thumb { display: block; position: relative; width: 100%; max-width: 196px; justify-self: end; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow-lg); text-decoration: none; color: #fff; background: #111827; }
+.hero-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
+.hero-thumb-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 10px 9px; font-size: 11px; font-weight: 600; line-height: 1.4; background: linear-gradient(to top, rgba(0, 0, 0, .78), rgba(0, 0, 0, 0)); color: #fff; }
+.bjd-feature-grid { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.bjd-sample a { display: block; }
+.bjd-sample img { display: block; width: 100%; max-height: 460px; object-fit: cover; object-position: top; border-radius: 12px; border: 1px solid var(--line); }
+.bjd-sample-cap { margin: 7px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--ink-mute); text-align: center; }
+.bjd-info { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.price-box { margin: 2px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); font-size: 12.5px; line-height: 1.6; color: var(--ink-soft); }
+.price-box strong { display: block; margin-bottom: 4px; font-size: 13px; color: var(--ink); }
+.price-box p { margin: 0 0 4px; }
+.price-box .price-lead { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.price-box p:last-child { margin-bottom: 0; }
+@media (max-width: 720px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 14px; }
+  .hero-thumb { max-width: 132px; justify-self: start; }
+  .bjd-feature-grid { grid-template-columns: 1fr; }
+  .bjd-sample img { max-height: 340px; }
+}
+@media (max-width: 560px) {
+  .tabs { flex-wrap: wrap; overflow-x: visible; row-gap: 6px; }
+  .tabs-fade { display: none; }
+  .tabs-more-hint { display: none !important; }
+  .tab-btn { flex: 1 1 auto; justify-content: center; padding: 8px 10px; font-size: 13px; gap: 5px; }
+}
 </style>
 </head>
 <body>
@@ -604,19 +637,30 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
 
   <!-- Hero Banner (설정 메뉴에서 제어 가능) -->
   <section class="hero" id="hero-banner">
-    <span class="hero-eyebrow">✨ CREATIVE & DAILY AUTOMATION ARCHIVE</span>
-    <h1 class="hero-title">매일 한 걸음씩 기록하고 만드는 공간</h1>
-    <p class="hero-desc">
-      포항을 기반으로 매일 가동되는 AI 숏폼 콘텐츠와 1:1 실물 크기 구체관절인형 패턴북,
-      실전 법원경매 대시보드와 유익한 배움 보관함을 한 화면에 모았습니다.
-    </p>
-    <div class="hero-stats">
-      <div class="stat-pill">🎬 숏폼·뉴스 <strong>매일 4회</strong></div>
-      <div class="stat-pill">👗 BJD 실물 도안 <strong>300종(23탄)</strong></div>
-      <div class="stat-pill">📚 배움·프로그램 보관함 <strong>24편</strong></div>
-      <div class="stat-pill">⚖️ AI 경매 대시보드 <strong>v4.2 가동</strong></div>
-      <div class="stat-pill">🗂️ 분리 정리 기록 <strong>드라이브 43건 · 노션 13종</strong></div>
-      <div class="stat-pill">📿 비즈 액세서리 도안 <strong>130종(13탄)</strong></div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="hero-eyebrow">✨ CREATIVE & DAILY AUTOMATION ARCHIVE</span>
+        <h1 class="hero-title">매일 한 걸음씩 기록하고 만드는 공간</h1>
+        <p class="hero-desc">
+          매일 가동되는 AI 숏폼 콘텐츠와 1:1 실물 크기 구체관절인형 패턴북을 만듭니다.
+          최신 영상을 보고, 도안 샘플을 확인하고, 문의를 남겨 보세요.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary hero-cta" id="hero-cta-video" href="https://youtube.com/shorts/VuFEKn14NnU" target="_blank" rel="noopener">최신 영상 보기</a>
+          <button type="button" class="btn hero-cta" id="hero-cta-pattern" onclick="switchTab('patterns')">도안 받기</button>
+          <button type="button" class="btn hero-cta" id="hero-cta-inquiry" onclick="switchTab('inquiry')">문의하기</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-pill">🎬 숏폼·뉴스 <strong>매일 4회</strong></div>
+          <div class="stat-pill">👗 BJD 실물 도안 <strong>320종(24탄)</strong></div>
+          <div class="stat-pill">📿 비즈 액세서리 도안 <strong>130종(13탄)</strong></div>
+          <div class="stat-pill">🗓️ 최신 갱신 <strong>2026-12-16</strong></div>
+        </div>
+      </div>
+      <a class="hero-thumb" id="hero-latest-thumb" href="https://youtube.com/shorts/VuFEKn14NnU" target="_blank" rel="noopener" aria-label="최신 영상 보기 — 12월 16일 14시 드라마 명대사 숏폼">
+        <img src="./assets/latest-video-2026-12-16.jpg" alt="최신 영상 썸네일 — tvN 연애 말고 결혼 1회 명대사 숏폼" width="480" height="853">
+        <span class="hero-thumb-cap"><strong>오늘의 최신 영상</strong><br>12/16 14:00 · 드라마 명대사</span>
+      </a>
     </div>
   </section>
 
@@ -629,7 +673,6 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
       <button class="tab-btn" data-tab="live" role="tab" aria-selected="false"><span class="tab-icon">⚡</span> <span class="tab-text">LIVE</span></button>
       <button class="tab-btn" data-tab="shorts" role="tab" aria-selected="false"><span class="tab-icon">🎬</span> <span class="tab-text">콘텐츠 채널</span></button>
       <button class="tab-btn" data-tab="patterns" role="tab" aria-selected="false"><span class="tab-icon">👗</span> <span class="tab-text">BJD & 도안</span></button>
-      <button class="tab-btn" data-tab="archive" role="tab" aria-selected="false"><span class="tab-icon">🗂️</span> <span class="tab-text">아카이브</span></button>
       <button class="tab-btn" data-tab="inquiry" role="tab" aria-selected="false"><span class="tab-icon">💬</span> <span class="tab-text">문의 게시판</span></button>
       <button class="tab-btn" data-tab="office" role="tab" aria-selected="false"><span class="tab-icon">🔒</span> <span class="tab-text">비서실</span></button>
     </nav>
@@ -643,8 +686,8 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
     <section class="panel is-active" id="panel-overview" data-panel="overview" role="tabpanel">
       <div class="panel-head">
         <p class="panel-eyebrow">01 — OVERVIEW</p>
-        <h2 class="panel-title">활동 한눈에 보기</h2>
-        <p class="panel-desc">이정숙 님의 주요 작업과 가동 현황 요약입니다.</p>
+        <h2 class="panel-title">콘텐츠와 도안 한눈에 보기</h2>
+        <p class="panel-desc">매일 만드는 숏폼 콘텐츠와 1:1 실물 도안, 구매·문의 안내입니다.</p>
       </div>
 
       <div class="grid grid-2-wide">
@@ -652,13 +695,13 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
         <article class="card">
           <div class="card-head">
             <div>
-              <div class="card-kicker">영상 수익화 · 채널</div>
+              <div class="card-kicker">숏폼 콘텐츠 · 채널</div>
               <h3 class="card-title">틱톡 & 유튜브 쇼츠 채널</h3>
             </div>
-            <span class="card-badge live">매일 4회 가동</span>
+            <span class="card-badge live">매일 4회 공개</span>
           </div>
           <p class="card-body">
-            Flow Music 80 BPM 감성 발라드와 제미나이 영상 클립, 가사 싱크 자막으로 제작하는 숏폼 파이프라인.
+            Flow Music 80 BPM 감성 발라드와 서정적인 영상, 가사 싱크 자막으로 만드는 숏폼 콘텐츠입니다.
             매일 새벽 5시 트렌드 뉴스와 08·14·20시 감성·드라마 숏폼을 양 채널에 공개 게시합니다.
           </p>
           <ul class="card-meta-list">
@@ -678,160 +721,60 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
               <div class="card-kicker">핸드메이드 · 의류 디자인</div>
               <h3 class="card-title">BJD 인형 옷 1:1 실물 패턴북</h3>
             </div>
-            <span class="card-badge">누적 300종</span>
+            <span class="card-badge">누적 320종</span>
           </div>
           <p class="card-body">
             오비츠11, USD(1/6), MSD(1/4), SD(1/3) 4대 규격 100% 실물 크기 패턴북.
-            매일 오전 10시 20종의 신규 의상 패턴과 착용 룩북, 노션 아카이브를 제작합니다.
+            매일 오전 10시 20종의 신규 의상 패턴과 착용 룩북을 제작합니다.
           </p>
           <ul class="card-meta-list">
             <li class="card-meta-item"><strong>제작 규격</strong><span>4대 규격 실물 1:1 (오비츠11 · USD · MSD · SD)</span></li>
-            <li class="card-meta-item"><strong>현재 회차</strong><span>23탄 20종 완성 (누적 300종) · 2026-12-15</span></li>
-            <li class="card-meta-item"><strong>함께 제작</strong><span>비즈 액세서리 실물 도안 130종 · 샌드위치 레시피북</span></li>
+            <li class="card-meta-item"><strong>현재 회차</strong><span>24탄 20종 완성 (누적 320종) · 2026-12-16</span></li>
+            <li class="card-meta-item"><strong>이용 안내</strong><span>맞춤 상담 후 제공 · 문의하기에서 규격·디자인을 남겨 주세요</span></li>
           </ul>
           <div class="card-actions">
-            <button class="btn btn-sm btn-primary" onclick="switchTab('patterns')">도안 목록 보기 →</button>
+            <button class="btn btn-sm btn-primary" onclick="switchTab('patterns')">도안 샘플 보기 →</button>
+            <button class="btn btn-sm" onclick="openPatternInquiry()">도안 문의하기</button>
           </div>
         </article>
 
-        <!-- 카드 3: 경매분석 대시보드 -->
+        <!-- 카드 3: 비즈 액세서리 실물 도안 -->
         <article class="card">
           <div class="card-head">
             <div>
-              <div class="card-kicker">법원경매 · 실전 재테크</div>
-              <h3 class="card-title">AI 법원경매 권리분석 대시보드</h3>
+              <div class="card-kicker">핸드메이드 · 액세서리</div>
+              <h3 class="card-title">비즈 액세서리 1:1 실물 도안</h3>
             </div>
-            <span class="card-badge">v4.2 가동 중</span>
+            <span class="card-badge">누적 130종</span>
           </div>
           <p class="card-body">
-            마이옥션과 대한민국 법원경매정보 사건번호 일치화 엔진이 탑재된 실전 분석 도구.
-            전국 고금리 특판 예적금 일일 점검과 함께 자산 관리 파이프라인을 구축하고 있습니다.
+            팔찌, 목걸이, 반지, 귀걸이, 발찌 5대 카테고리의 실제 착용 가능 사이즈 도안집.
+            비즈 원을 실제 지름 그대로 그린 100% 실물 크기 도안입니다.
           </p>
           <ul class="card-meta-list">
-            <li class="card-meta-item"><strong>도구 명칭</strong><span>AI_경매분석_대시보드_v4.2.html</span></li>
-            <li class="card-meta-item"><strong>보관 위치</strong><span>드라이브 03 AI·개발·웹앱 › 프로그램 보관함 (블로그 정리용 사본)</span></li>
-            <li class="card-meta-item"><strong>일일 점검</strong><span>매일 09:00 시중은행·상호금융 고금리 특판 조사</span></li>
+            <li class="card-meta-item"><strong>최근 회차</strong><span>13탄 10종 · 2026-12-08 · 누적 130종</span></li>
+            <li class="card-meta-item"><strong>이용 안내</strong><span>맞춤 상담 후 제공 · 문의하기에서 원하시는 디자인을 남겨 주세요</span></li>
           </ul>
           <div class="card-actions">
-            <button class="btn btn-sm btn-primary" onclick="switchTab('archive')">아카이브 확인 →</button>
+            <button class="btn btn-sm btn-primary" onclick="openInquiryPreset('pattern', '비즈 액세서리 도안 제작 문의')">비즈 도안 문의하기</button>
           </div>
         </article>
 
-        <!-- 카드 4: 배움 & 프로그램 보관함 -->
+        <!-- 카드 4: 문의 안내 -->
         <article class="card">
           <div class="card-head">
             <div>
-              <div class="card-kicker">노션 & 구글 블로그</div>
-              <h3 class="card-title">배움·유익한 정보 보관함</h3>
+              <div class="card-kicker">CONTACT · 구매·제작 문의</div>
+              <h3 class="card-title">도안·영상 협업 문의 안내</h3>
             </div>
-            <span class="card-badge">24편 수록</span>
+            <span class="card-badge">문의 게시판</span>
           </div>
           <p class="card-body">
-            무료 AI 활용법, 실시간 달러 환율 계산표, 인기 키워드 무자본 창업 전략, 핸드메이드 가이드북 등
-            노션과 비공개 구글 블로그에 안전하게 축적된 지식 라이브러리입니다.
+            BJD 도안 구매·제작, 비즈 도안, 영상 협업·제휴 문의는 문의 게시판에 남겨 주세요.
+            확인 후 남겨 주신 이메일 또는 연락처로 회신드립니다.
           </p>
-          <ul class="card-meta-list">
-            <li class="card-meta-item"><strong>보관함 블로그</strong><span>jeongsuk-program-archive.blogspot.com</span></li>
-            <li class="card-meta-item"><strong>노션 보관함</strong><span>📚 배움·유익한 정보 보관함</span></li>
-          </ul>
           <div class="card-actions">
-            <button class="btn btn-sm btn-primary" onclick="switchTab('archive')">보관함 바로가기 →</button>
-            <a class="btn btn-sm" href="https://jeongsuk-program-archive.blogspot.com/" target="_blank" rel="noopener">블로그 열기 ↗</a>
-          </div>
-        </article>
-      </div>
-
-      <!-- 분리 정리된 기록 바로가기 -->
-      <div class="sec-head">
-        <h3>🗂️ 분리 정리된 기록 바로가기</h3>
-        <span class="sec-note">카드를 펼치면 안의 항목과 링크를 확인할 수 있습니다.</span>
-      </div>
-      <div class="grid grid-2">
-
-        <!-- 드라이브 5개 카테고리 -->
-        <article class="card">
-          <div class="card-head">
-            <div>
-              <div class="card-kicker">GOOGLE DRIVE · 5개 카테고리</div>
-              <h3 class="card-title">📂 내 드라이브 5개 카테고리</h3>
-            </div>
-            <span class="mini-count">43건</span>
-          </div>
-          <p class="card-body">
-            최상위에 흩어져 있던 43건을 2026-12-14에 성격별 5개 폴더로 옮겨 정리했고,
-            2026-12-15 기준 전체 43건(14·8·7·9·5)입니다. 파일은 그대로 있고 위치만 바뀌었습니다.
-          </p>
-          <ul class="card-meta-list">
-            <li class="card-meta-item"><strong>01 품질·측정·업무</strong><span>14건 — CMM·PPAP·측정데이터</span></li>
-            <li class="card-meta-item"><strong>02 재무·세무·임대·경매</strong><span>8건 — 경매·회계·급여·달러환율</span></li>
-            <li class="card-meta-item"><strong>03 AI·개발·웹앱</strong><span>7건 — 프로그램 보관함 사본·AI Studio</span></li>
-            <li class="card-meta-item"><strong>04 일상·건강·생활</strong><span>9건 — 영어·신년 달력·가계부·다이어리·생활점검·POPdiary</span></li>
-            <li class="card-meta-item"><strong>05 기타·백업·미완성</strong><span>5건 — 조막티 가이드·스케치·미완성·복구자료</span></li>
-          </ul>
-          <details class="rec">
-            <summary>폴더별 자세히 보기 (드라이브 링크 5개)</summary>
-            <div class="rec-body">
-              <ul>
-                <li><a href="https://drive.google.com/drive/folders/1B3sspuS0VRtxc7e7J_woe6ZBMqH-SD4m" target="_blank" rel="noopener">01 품질·측정·업무</a> — 폴더 9 + 파일 5 (14건)</li>
-                <li><a href="https://drive.google.com/drive/folders/1h3-D-toiKnFBBdgpqr4WAyxq4CE8mae7" target="_blank" rel="noopener">02 재무·세무·임대·경매</a> — 폴더 7 + 파일 1 (8건) · 실시간 달러 환율 계산표 포함</li>
-                <li><a href="https://drive.google.com/drive/folders/1NMYvI83Pld07iN5etlXNMC9prvCdU2jl" target="_blank" rel="noopener">03 AI·개발·웹앱</a> — 폴더 7 (7건)</li>
-                <li><a href="https://drive.google.com/drive/folders/1OJ89UvPmsfTeSan3lhxQK8b2u6efx7ox" target="_blank" rel="noopener">04 일상·건강·생활</a> — 폴더 6 + 파일 3 (9건)</li>
-                <li><a href="https://drive.google.com/drive/folders/1OWW_TEIkzb4iyXTrLRdPbyR7AzFU0nyZ" target="_blank" rel="noopener">05 기타·백업·미완성</a> — 폴더 4 + 파일 1 (5건)</li>
-              </ul>
-              <div class="sec-note">드라이브 폴더는 정숙 님 본인 계정으로 로그인해야 열립니다.</div>
-            </div>
-          </details>
-          <div class="card-actions">
-            <a class="btn btn-sm btn-primary" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener">내 드라이브 열기 ↗</a>
-            <button class="btn btn-sm" onclick="switchTab('archive')">항목 목록 보기 →</button>
-          </div>
-        </article>
-
-        <!-- 노션 기록 보관함 -->
-        <article class="card">
-          <div class="card-head">
-            <div>
-              <div class="card-kicker">NOTION · 이정숙님의 워크스페이스</div>
-              <h3 class="card-title">📚 노션 기록 보관함</h3>
-            </div>
-            <span class="mini-count">13개 페이지</span>
-          </div>
-          <p class="card-body">
-            배움·재테크·부업 자료와 매일 쌓이는 BJD 패턴·비즈 도안·영어 대본이
-            페이지별로 정리되어 있습니다. 아래에서 바로 열 수 있습니다.
-          </p>
-          <div class="link-list">
-            <div class="link-row">
-              <div class="link-row-main">
-                <span class="link-row-title">📚 배움·유익한 정보 보관함</span>
-                <span class="link-row-desc">하위 10개 주제의 상위 페이지</span>
-              </div>
-              <a class="link-open" href="https://app.notion.com/p/41a34f37f690804f857dd80c4743cc31" target="_blank" rel="noopener">열기 ↗</a>
-            </div>
-            <div class="link-row">
-              <div class="link-row-main">
-                <span class="link-row-title">👗 BJD 옷 패턴·디자인 아카이브</span>
-                <span class="link-row-desc">23탄 · 누적 300종</span>
-              </div>
-              <a class="link-open" href="https://app.notion.com/p/BJD-42234f37f69081c6b9d9f9fab649a2a1" target="_blank" rel="noopener">열기 ↗</a>
-            </div>
-            <div class="link-row">
-              <div class="link-row-main">
-                <span class="link-row-title">🗣️ 매일 기초 영어 회화 대본</span>
-                <span class="link-row-desc">2026-12-15 환전소 편까지</span>
-              </div>
-              <a class="link-open" href="https://app.notion.com/p/42734f37f6908197b4d8fbc4476b52d3" target="_blank" rel="noopener">열기 ↗</a>
-            </div>
-            <div class="link-row">
-              <div class="link-row-main">
-                <span class="link-row-title">📿 비즈 액세서리 실물 도안</span>
-                <span class="link-row-desc">13탄 · 누적 130종</span>
-              </div>
-              <a class="link-open" href="https://app.notion.com/p/1-1-42434f37f69081f48759e9bbf4bad189" target="_blank" rel="noopener">열기 ↗</a>
-            </div>
-          </div>
-          <div class="card-actions">
-            <button class="btn btn-sm btn-primary" onclick="switchTab('archive')">주제별 링크 모두 보기 →</button>
+            <button class="btn btn-sm btn-primary" onclick="switchTab('inquiry')">문의하러 가기 →</button>
           </div>
         </article>
       </div>
@@ -943,7 +886,7 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
       </div>
 
       <div class="sec-head">
-        <h3>📤 오늘(12/15) 공개 게시된 영상</h3>
+        <h3>📤 오늘(12/16) 공개 게시된 영상</h3>
         <span class="mini-count">3회차 · 6편</span>
       </div>
       <div class="card">
@@ -952,36 +895,36 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
         </p>
         <div class="pub-list">
           <div class="pub-item">
-            <div class="pub-head"><span class="pub-date">05:00 회차 · 04:45 게시</span><span class="pub-title">12/15 아침 뉴스 총정리 — 이상민 9년 확정 · 코스피 반등 · 모두의 AI</span></div>
+            <div class="pub-head"><span class="pub-date">05:00 회차 · 04:49 게시</span><span class="pub-title">12/16 아침 뉴스 총정리 — 주담대 금리↑ · 코스피 5,010 · 모두의 AI</span></div>
             <div class="pub-links">
-              <a class="chip tt" href="https://www.tiktok.com/@user4023993387677/video/7719248220999716148" target="_blank" rel="noopener">틱톡에서 보기 ↗</a>
-              <a class="chip yt" href="https://youtube.com/shorts/pCo358sBgbw" target="_blank" rel="noopener">유튜브 쇼츠 ↗</a>
+              <a class="chip tt" href="https://www.tiktok.com/@user4023993387677/video/7719620282079530261" target="_blank" rel="noopener">틱톡에서 보기 ↗</a>
+              <a class="chip yt" href="https://youtube.com/shorts/P44XjleQRoM" target="_blank" rel="noopener">유튜브 쇼츠 ↗</a>
             </div>
           </div>
           <div class="pub-item">
-            <div class="pub-head"><span class="pub-date">08:00 회차 · 12:53 게시</span><span class="pub-title">「차라리, 다시 만나지 않았으면」 — 『연모』 10회 (드라마 명대사 46번째)</span></div>
+            <div class="pub-head"><span class="pub-date">08:00 회차 · 10:32 게시</span><span class="pub-title">자체 감성 글귀 「안개 속을 걷다 보면」 — 안개 낀 강변 갈대밭 나무 데크길</span></div>
             <div class="pub-links">
-              <a class="chip tt" href="https://www.tiktok.com/@user4023993387677/video/7719373822448700724" target="_blank" rel="noopener">틱톡에서 보기 ↗</a>
-              <a class="chip yt" href="https://youtube.com/shorts/IZLogwElSH4" target="_blank" rel="noopener">유튜브 쇼츠 ↗</a>
+              <a class="chip tt" href="https://www.tiktok.com/@user4023993387677/video/7719708752827436308" target="_blank" rel="noopener">틱톡에서 보기 ↗</a>
+              <a class="chip yt" href="https://youtube.com/shorts/XBbfzm_f4u4" target="_blank" rel="noopener">유튜브 쇼츠 ↗</a>
             </div>
           </div>
           <div class="pub-item">
-            <div class="pub-head"><span class="pub-date">14:00 회차 · 15:28 게시</span><span class="pub-title">「더는 뒤돌아보지 않을게」 — 눈 그친 겨울 저녁 목욕탕 골목</span></div>
+            <div class="pub-head"><span class="pub-date">14:00 회차 · 15:17 게시</span><span class="pub-title">「그래, 얼굴 보니까 이제 알겠다」 — tvN 『연애 말고 결혼』 1회 (드라마 명대사 48번째)</span></div>
             <div class="pub-links">
-              <a class="chip tt" href="https://www.tiktok.com/@user4023993387677/video/7719413883160546581" target="_blank" rel="noopener">틱톡에서 보기 ↗</a>
-              <a class="chip yt" href="https://youtube.com/shorts/BaNtVfkbeFQ" target="_blank" rel="noopener">유튜브 쇼츠 ↗</a>
+              <a class="chip tt" href="https://www.tiktok.com/@user4023993387677/video/7719782039817325844" target="_blank" rel="noopener">틱톡에서 보기 ↗</a>
+              <a class="chip yt" href="https://youtube.com/shorts/VuFEKn14NnU" target="_blank" rel="noopener">유튜브 쇼츠 ↗</a>
             </div>
           </div>
         </div>
         <details class="rec">
-          <summary>어제(12/14) 게시한 3회차도 보기</summary>
+          <summary>어제(12/15) 게시한 3회차도 보기</summary>
           <div class="rec-body">
             <ul>
-              <li>04:48 · <a href="https://www.tiktok.com/@user4023993387677/video/7718877827545828628" target="_blank" rel="noopener">틱톡</a> / <a href="https://youtube.com/shorts/dr9CmtA_iLc" target="_blank" rel="noopener">유튜브</a> — 12/14 아침 뉴스 총정리(이상민 선고·슈퍼엔저·G20·폭설)</li>
-              <li>09:26 · <a href="https://www.tiktok.com/@user4023993387677/video/7718949514249358612" target="_blank" rel="noopener">틱톡</a> / <a href="https://youtube.com/shorts/ENZaYq8bCME" target="_blank" rel="noopener">유튜브</a> — 「서리 내린 난간 끝에」 해 뜨는 겨울 아침 정자</li>
-              <li>14:56 · <a href="https://www.tiktok.com/@user4023993387677/video/7719034409759886593" target="_blank" rel="noopener">틱톡</a> / <a href="https://youtube.com/shorts/54yI2o5zvXU" target="_blank" rel="noopener">유튜브</a> — 「난 여전히 이 길을 갈 거야」 『크리스마스에 눈이 올까요』 16회</li>
+              <li>04:45 · <a href="https://www.tiktok.com/@user4023993387677/video/7719248220999716148" target="_blank" rel="noopener">틱톡</a> / <a href="https://youtube.com/shorts/pCo358sBgbw" target="_blank" rel="noopener">유튜브</a> — 12/15 아침 뉴스 총정리(이상민 9년 확정·코스피 반등·모두의 AI)</li>
+              <li>12:53 · <a href="https://www.tiktok.com/@user4023993387677/video/7719373822448700724" target="_blank" rel="noopener">틱톡</a> / <a href="https://youtube.com/shorts/IZLogwElSH4" target="_blank" rel="noopener">유튜브</a> — 「차라리, 다시 만나지 않았으면」 KBS2 『연모』 10회 (드라마 명대사 46번째)</li>
+              <li>15:28 · <a href="https://www.tiktok.com/@user4023993387677/video/7719413883160546581" target="_blank" rel="noopener">틱톡</a> / <a href="https://youtube.com/shorts/BaNtVfkbeFQ" target="_blank" rel="noopener">유튜브</a> — 「더는 뒤돌아보지 않을게」 눈 그친 겨울 저녁 목욕탕 골목</li>
             </ul>
-            <div class="sec-note">12/14 게시분 전체 기록은 콘텐츠 채널 탭에서 볼 수 있습니다.</div>
+            <div class="sec-note">12/15 게시분 전체 기록은 콘텐츠 채널 탭에서 볼 수 있습니다.</div>
           </div>
         </details>
         <div class="card-actions">
@@ -1045,12 +988,60 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
 
       <div class="sec-head">
         <h3>🎬 최근 공개 게시 기록</h3>
-        <span class="mini-count">12/13 ~ 12/15 · 9회차 18편</span>
+        <span class="mini-count">12/13 ~ 12/16 · 12회차 24편</span>
       </div>
       <p class="panel-desc" style="margin:-4px 0 12px;">
         실제로 공개 게시된 영상만 모았습니다. 날짜·시간은 공개된 시각이며, 누르면 바로 재생됩니다.
       </p>
       <div class="pub-list">
+        <div class="pub-item">
+          <div class="pub-head"><span class="pub-date">12/16 15:17</span><span class="pub-title">「그래, 얼굴 보니까 이제 알겠다」 — tvN 『연애 말고 결혼』 1회 (드라마 명대사 48번째) ❄️ 눈 내리는 저녁 오래된 국숫집 창가</span></div>
+          <div class="pub-links">
+            <a class="chip tt" href="https://www.tiktok.com/@user4023993387677/video/7719782039817325844" target="_blank" rel="noopener">틱톡 3:17 PM ↗</a>
+            <a class="chip yt" href="https://youtube.com/shorts/VuFEKn14NnU" target="_blank" rel="noopener">유튜브 쇼츠 ↗</a>
+          </div>
+          <details class="rec">
+            <summary>상세 — 명대사·곡 정보</summary>
+            <div class="rec-body">
+              화면 문구: “그래, 얼굴 보니까 이제 알겠다 / 사랑도 나 혼자 했구나” (주장미, 1회)<br>
+              배경: 눈 내리는 저녁 오래된 국숫집 창가 · 동영상 클립 + 6샷 카메라워크<br>
+              곡: 「빈 의자 위로 내리는 12월」(Flow Music · 80 BPM · 한국어 남성 솔로) · 65초 · AI 생성 라벨 표시
+            </div>
+          </details>
+        </div>
+        <div class="pub-item">
+          <div class="pub-head"><span class="pub-date">12/16 10:32</span><span class="pub-title">자체 감성 글귀 「안개 속을 걷다 보면」 — 안개 낀 12월 이른 아침 강변 갈대밭 나무 데크길 🌾</span></div>
+          <div class="pub-links">
+            <a class="chip tt" href="https://www.tiktok.com/@user4023993387677/video/7719708752827436308" target="_blank" rel="noopener">틱톡 10:32 AM ↗</a>
+            <a class="chip yt" href="https://youtube.com/shorts/XBbfzm_f4u4" target="_blank" rel="noopener">유튜브 쇼츠 ↗</a>
+          </div>
+          <details class="rec">
+            <summary>상세 — 글귀·곡 정보</summary>
+            <div class="rec-body">
+              글귀: “안개 속을 걷다 보면 / 멈춰 선 네가 떠올라” · 정지 그림 1장 + 6샷 카메라워크<br>
+              곡: 「안개 낀 강변의 갈대길」(Flow Music · 80 BPM · 한국어 여성 솔로) · 65초 · AI 생성 라벨 표시
+            </div>
+          </details>
+        </div>
+        <div class="pub-item">
+          <div class="pub-head"><span class="pub-date">12/16 04:49</span><span class="pub-title">12/16 아침 뉴스 총정리 — 주담대 금리↑ · 코스피 5,010 · 모두의 AI</span></div>
+          <div class="pub-links">
+            <a class="chip tt" href="https://www.tiktok.com/@user4023993387677/video/7719620282079530261" target="_blank" rel="noopener">틱톡 4:49 AM ↗</a>
+            <a class="chip yt" href="https://youtube.com/shorts/P44XjleQRoM" target="_blank" rel="noopener">유튜브 쇼츠 ↗</a>
+          </div>
+          <details class="rec">
+            <summary>상세 — 12/16 4대 뉴스</summary>
+            <div class="rec-body">
+              <ul>
+                <li>금융·대출 — 주담대 금리 또↑, 코픽스 2년 11개월 최고</li>
+                <li>증시·환율 — 코스피 5,010 턱걸이, 환율 1,344원 급등</li>
+                <li>IT·생활 — ‘모두의 AI’ 첫날 접속 폭주, 사칭 스미싱 주의</li>
+                <li>날씨·생활 — 오늘 전국 비, 강원 산지 15cm 폭설</li>
+              </ul>
+              인트로·아웃트로 포함 66.5초 · 오리지널 92 BPM BGM · AI 생성 라벨 표시
+            </div>
+          </details>
+        </div>
         <div class="pub-item">
           <div class="pub-head"><span class="pub-date">12/15 15:28</span><span class="pub-title">자체 감성 글귀 「더는 뒤돌아보지 않을게」 — 눈 그친 겨울 저녁 목욕탕 골목 🌫</span></div>
           <div class="pub-links">
@@ -1086,7 +1077,7 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
             <a class="chip yt" href="https://youtube.com/shorts/pCo358sBgbw" target="_blank" rel="noopener">유튜브 쇼츠 ↗</a>
           </div>
           <details class="rec">
-            <summary>상세 — 오늘의 4대 뉴스</summary>
+            <summary>상세 — 12/15 4대 뉴스</summary>
             <div class="rec-body">
               <ul>
                 <li>정치·사법 — 이상민 전 행안부 장관 징역 9년 확정(12·3 계엄 관련 첫 대법원 확정), 조희대 대법원장 탄핵심판 변론준비기일 12월 29일</li>
@@ -1134,7 +1125,7 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
             <a class="chip yt" href="https://youtube.com/shorts/dr9CmtA_iLc" target="_blank" rel="noopener">유튜브 쇼츠 ↗</a>
           </div>
           <details class="rec">
-            <summary>상세 — 오늘의 4대 뉴스</summary>
+            <summary>상세 — 12/14 4대 뉴스</summary>
             <div class="rec-body">
               <ul>
                 <li>정치·사법 — 이상민 전 행안부 장관 대법원 최종 선고(오전 11시 생중계), 조희대 대법원장 탄핵심판 첫 재판관 회의</li>
@@ -1195,30 +1186,302 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
       <div class="panel-head">
         <p class="panel-eyebrow">04 — BJD & HANDMADE PATTERNS</p>
         <h2 class="panel-title">1:1 실물 크기 패턴북 & 핸드메이드</h2>
-        <p class="panel-desc">직접 재단하고 착용할 수 있는 100% 실물 크기 도안 아카이브입니다.</p>
-        <div class="card-actions" style="margin-top: 10px;">
-          <a class="btn btn-sm btn-primary" href="https://drive.google.com/drive/folders/1ioN70rtO6NhAT7cND1CBja3se1gqpEs_" target="_blank" rel="noopener">📂 도안 폴더 열기 (드라이브) ↗</a>
-          <a class="btn btn-sm" href="https://app.notion.com/p/BJD-42234f37f69081c6b9d9f9fab649a2a1" target="_blank" rel="noopener">노션 아카이브 열기 ↗</a>
-          <span class="sec-note" style="margin-left:4px;">회차별 PDF는 아래 카드에서 바로 열 수 있습니다.</span>
+        <p class="panel-desc">직접 재단하고 착용할 수 있는 100% 실물 크기 도안입니다. 샘플을 확인하고 원하시는 규격·디자인을 문의해 주세요.</p>
+      </div>
+
+      <!-- 최신 회차 · 샘플 미리보기 · 가격·이용 안내 · 도안 문의하기 -->
+      <div class="card bjd-feature" id="bjd-sample">
+        <div class="bjd-feature-grid">
+          <figure class="bjd-sample" style="margin:0;">
+            <a href="./assets/bjd-sample-2026-12-16.jpg" target="_blank" rel="noopener" aria-label="BJD 24탄 룩북 샘플 크게 보기">
+              <img src="./assets/bjd-sample-2026-12-16.jpg" alt="BJD 옷 패턴 24탄 룩북 샘플 미리보기 — 1~5번 의상" loading="lazy" width="620" height="1426">
+            </a>
+            <figcaption class="bjd-sample-cap">샘플 미리보기 · 24탄 룩북 1/4 (1~5번 의상)<br>누르면 전체 룩북을 볼 수 있습니다</figcaption>
+          </figure>
+          <div class="bjd-info">
+            <div class="card-head">
+              <div>
+                <div class="card-kicker">현재 회차 · 2026-12-16</div>
+                <h3 class="card-title">BJD 인형 옷 1:1 실물 패턴북 — 24탄</h3>
+              </div>
+              <span class="card-badge live">누적 320종</span>
+            </div>
+            <ul class="card-meta-list">
+              <li class="card-meta-item"><strong>현재 회차</strong><span>24탄 · 2026-12-16 · 20종 (패턴북 242쪽) · 누적 320종</span></li>
+              <li class="card-meta-item"><strong>제작 규격</strong><span>1/12 오비츠11 · 1/6 USD(유딩) · 1/4 MSD · 1/3 SD — 전 조각 1:1 실물 크기</span></li>
+              <li class="card-meta-item"><strong>구성</strong><span>디자인 소개·착용 룩북 + 규격별 1:1 패턴 + A4 인쇄·치수 안내</span></li>
+            </ul>
+            <div class="price-box" id="bjd-price-guide">
+              <strong>💬 가격·이용 안내</strong>
+              <p class="price-lead">맞춤 상담 후 제공 · 문의하기를 통해 원하시는 규격·디자인을 남겨 주세요.</p>
+              <p>회차·규격·용도(개인 제작·상업 이용)에 따라 안내가 달라집니다. 문의 게시판에서 원하시는 회차와 규격(오비츠11·USD·MSD·SD), 디자인을 알려 주시면 확인 후 회신드립니다.</p>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-primary" id="bjd-inquiry-btn" onclick="openPatternInquiry()">도안 문의하기</button>
+              <button type="button" class="btn" onclick="switchTab('inquiry')">문의 게시판 가기</button>
+            </div>
+          </div>
+        </div>
+        <details class="rec">
+          <summary>회차 안내 · 규격 자세히 보기</summary>
+          <div class="rec-body">
+            <span class="rec-tag">현재</span> 24탄 · 2026-12-16 · 20종 (패턴북 242쪽) · 누적 320종
+            <table class="rec-table">
+              <tr><th>기간</th><th>회차</th><th>수량</th></tr>
+              <tr><td>11/23</td><td>1탄 기본 원피스</td><td>7쪽 기본형</td></tr>
+              <tr><td>11/24 ~ 12/08</td><td>2탄 ~ 16탄</td><td>회차당 10종</td></tr>
+              <tr><td>12/09 ~ 12/16</td><td>17탄 ~ 24탄</td><td>회차당 20종</td></tr>
+            </table>
+            <ul>
+              <li>1/12 오비츠11 — 키 약 11cm · 가슴 60 · 허리 60 · 시접 4mm</li>
+              <li>1/6 USD·유딩 — 26~27cm · 가슴 115 · 허리 95 · 시접 5mm</li>
+              <li>1/4 MSD — 42~44cm · 가슴 180 · 허리 145 · 시접 5mm</li>
+              <li>1/3 SD — 58~60cm · 가슴 250 · 허리 190 · 시접 6mm</li>
+              <li>A4보다 큰 조각은 축소하지 않고 A1·A2로 나누어 맞춤선으로 이어 붙입니다.</li>
+            </ul>
+            <p style="margin:10px 0 0;">회차별 PDF는 <strong>도안 문의하기</strong>로 요청하시면 안내드립니다. (본인 전용 PDF 보관함은 비서실의 Google 관리자 로그인 후에 열립니다.)</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="grid grid-3" style="margin-top:14px;">
+        <div class="card">
+          <div class="card-kicker">핸드메이드 액세서리</div>
+          <h3 class="card-title">비즈 실물 도안 누적 130종</h3>
+          <p class="card-body">
+            팔찌, 목걸이, 반지, 귀걸이, 발찌 5대 카테고리 실제 착용 가능 사이즈 도안집.
+            비즈 원을 실제 지름(2·3·4·6·8·10mm) 그대로 그린 100% 실물 크기 도안입니다.
+          </p>
+          <div class="card-actions">
+            <span class="card-badge">13탄 130종</span>
+            <button class="btn btn-sm btn-primary" onclick="openInquiryPreset('pattern', '비즈 액세서리 도안 제작 문의')">비즈 도안 문의하기</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-kicker">요리 레시피북</div>
+          <h3 class="card-title">선샤인다다 레시피북</h3>
+          <p class="card-body">
+            샌드위치 12종과 특제 소스 3종, 38개 식재료 구매처를 정리한 A4 책자형 PDF.
+            인쇄해서 그대로 쓸 수 있는 24쪽 책자입니다.
+          </p>
+          <div class="card-actions">
+            <span class="card-badge">A4 24쪽</span>
+            <button class="btn btn-sm btn-primary" onclick="openInquiryPreset('other', '선샤인다다 레시피북 문의')">레시피북 문의하기</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-kicker">구매·제작 안내</div>
+          <h3 class="card-title">도안 이용 안내</h3>
+          <p class="card-body">
+            모든 도안은 문의 후 맞춤 상담으로 안내합니다. 원하시는 회차·규격·디자인과 용도(개인 제작·상업 이용)를
+            문의 게시판에 남겨 주시면 확인 후 회신드립니다.
+          </p>
+          <div class="card-actions">
+            <button class="btn btn-sm btn-primary" onclick="switchTab('inquiry')">문의 게시판 가기 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 문의 게시판 -->
+    <section class="panel" id="panel-inquiry" data-panel="inquiry" role="tabpanel">
+      <div class="panel-head">
+        <p class="panel-eyebrow">06 — CONTACT & INQUIRY</p>
+        <h2 class="panel-title">문의 게시판</h2>
+        <p class="panel-desc">영상 협업, BJD 도안 구매·제작, 제휴 및 하고 싶은 이야기를 남겨 주세요.</p>
+      </div>
+
+      <!-- 앱 안(미니앱)·오프라인에서 열렸을 때만 보이는 접수 안내 (updateInquiryOfflineNote) -->
+      <div class="inq-offline" id="inq-offline-note" role="status" aria-live="polite">
+        <span class="inq-offline-icon" aria-hidden="true">📵</span>
+        <div class="inq-offline-body">
+          <p class="inq-offline-title">앱 안에서는 문의가 서버로 전송되지 않습니다</p>
+          <p class="inq-offline-desc">
+            앱 안의 미니앱에서는 외부 통신이 제한되어 문의가 서버로 전송되지 않습니다.
+            여기서 쓰신 문의는 <strong>이 기기에만 임시로 보관</strong>되고 비서실에는 접수되지 않습니다.
+            실제 접수는 웹 홈페이지에서 작성해 주세요.
+          </p>
+          <a class="inq-offline-link" href="https://jsbianca-ui.github.io/Homepage/" target="_blank" rel="noopener">웹 홈페이지에서 문의하기 ↗</a>
+          <p class="inq-offline-url">https://jsbianca-ui.github.io/Homepage/</p>
         </div>
       </div>
 
-      <div class="grid grid-3">
+      <div class="grid grid-2">
         <div class="card">
-          <div class="card-kicker">구체관절인형 · 노션 아카이브</div>
-          <h3 class="card-title">BJD 의류 패턴북 누적 300종</h3>
+          <h3 class="card-title">문의 작성</h3>
+          <form id="inquiry-form" onsubmit="handleInquirySubmit(event)" novalidate>
+            <div class="form-field">
+              <label class="form-label" for="inq-category">문의 구분</label>
+              <select class="form-select" id="inq-category" aria-label="문의 구분">
+                <option value="content">콘텐츠 제휴 · 숏폼 협업</option>
+                <option value="pattern">BJD 도안 구매·제작 문의</option>
+                <option value="auction">법원경매 · 재테크 스터디</option>
+                <option value="other">기타 문의</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="inq-name">작성자 성함 <span class="req-star" aria-hidden="true">*</span></label>
+              <input class="form-input" type="text" id="inq-name" placeholder="이름을 입력해 주세요" maxlength="60" autocomplete="name" required aria-label="작성자 성함 (필수)" aria-required="true">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="inq-contact">회신받으실 이메일 / 연락처 <span class="req-star" aria-hidden="true">*</span></label>
+              <input class="form-input" type="text" id="inq-contact" placeholder="연락처 또는 이메일" maxlength="120" autocomplete="email" required aria-label="회신받으실 이메일 또는 연락처 (필수)" aria-required="true">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="inq-subject">제목 <span class="req-star" aria-hidden="true">*</span></label>
+              <input class="form-input" type="text" id="inq-subject" placeholder="문의 제목" maxlength="200" required aria-label="문의 제목 (필수)" aria-required="true">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="inq-body">내용 <span class="req-star" aria-hidden="true">*</span></label>
+              <textarea class="form-textarea" id="inq-body" rows="4" placeholder="문의하실 내용을 남겨 주세요." maxlength="3000" required aria-label="문의 내용 (필수)" aria-required="true"></textarea>
+            </div>
+            <p class="setting-label" style="margin:-2px 0 10px;"><em><span class="req-star">*</span> 표시는 필수 항목입니다. 공백만 입력하면 등록되지 않습니다.</em></p>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">문의 등록하기</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">문의 안내</h3>
           <p class="card-body">
-            오비츠11, USD, MSD, SD 4대 표준 규격을 지원하며, 오차 없는 1:1 실물 크기 PDF로 제공됩니다.
+            영상 협업, BJD 도안 구매·제작, 비즈 도안, 제휴 및 기타 문의는 왼쪽 문의 게시판에 남겨 주세요.
+            접수된 문의는 확인 후 남겨 주신 이메일 또는 연락처로 회신드립니다.
           </p>
-          <details class="rec">
+          <ul class="card-meta-list">
+            <li class="card-meta-item"><strong>BJD 도안</strong><span>원하시는 회차·규격(오비츠11·USD·MSD·SD)·디자인과 용도를 함께 적어 주세요.</span></li>
+            <li class="card-meta-item"><strong>영상 협업</strong><span>채널명과 협업 내용을 적어 주세요.</span></li>
+          </ul>
+          <p class="card-body" style="font-size: 12.5px; color: var(--ink-mute);">
+            보낸 문의는 안전한 저장소에 보관되고, <strong>정숙 님 본인의 관리자 로그인</strong>으로만 확인합니다.
+            다른 방문자는 문의를 읽을 수 없고 홈페이지 설정을 바꿀 수도 없습니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 비서실 (보안 잠금실) -->
+    <section class="panel" id="panel-office" data-panel="office" role="tabpanel">
+      <!-- 잠금 전 화면 -->
+      <div id="office-locked-view">
+        <div class="card lock-card">
+          <div class="lock-icon">🔒</div>
+          <h2 class="lock-title">비서실 잠금 화면</h2>
+          <p class="lock-desc">
+            관리자 전용 공간입니다.<br>
+            설정된 비밀번호 또는 Google 관리자 로그인으로 잠금을 해제해 주세요.
+          </p>
+          <button type="button" class="google-signin" id="office-google-btn" onclick="signInAdminWithGoogle()">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.2 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-2.8-.4-4.1H24v8,4h12.8c-.3 2.1-1.6 5.2-4.7 7.3l7.6 5.9c4.4-4.1 6.8-10.1 6.8-17.5z"/><path fill="#FBBC05" d="M10.4 28.7A14.5 14.5 0 0 1 9.6 24c0-1.6.3-3.2.8-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.8-5.7l-7.6-5.9c-2 1.4-4.7 2.4-8.2 2.4-6.4 0-11.7-3.7-13.6-9.1l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+            Google 계정으로 관리자 로그인
+          </button>
+          <div class="lock-error" id="office-google-msg" role="status"></div>
+
+          <div class="lock-or">또는 이 기기 전용 비밀번호</div>
+          <form onsubmit="handleOfficeUnlock(event)" style="display: flex; flex-direction: column; gap: 10px;">
+            <input class="form-input" type="password" id="office-password-input" placeholder="비서실 비밀번호 입력" autocomplete="current-password" aria-label="비서실 비밀번호" required>
+            <button type="submit" class="btn btn-primary" id="unlock-btn">비서실 잠금 해제</button>
+            <div class="lock-error" id="lock-error-msg" role="alert"></div>
+          </form>
+          <p class="lock-note">
+            비밀번호 잠금은 <strong>이 브라우저 안에서만</strong> 동작하며, 문의 목록·접속 기록·본인 전용 기록·기기 간 설정 동기화는 <strong>Google 관리자 로그인</strong> 후에 열립니다.<br>
+            비밀번호를 잊었다면 이 브라우저의 사이트 데이터(localStorage)를 지워 초기 상태로 되돌려 주세요.
+          </p>
+        </div>
+      </div>
+
+      <!-- 잠금 해제 후 화면 -->
+      <div id="office-unlocked-view" style="display: none;">
+        <div class="panel-head" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <p class="panel-eyebrow">OWNER ONLY · PRIVATE OFFICE</p>
+            <h2 class="panel-title">관리자 비서실</h2>
+            <p class="panel-desc">비밀번호로 보호된 관리자 설정 및 비공개 자료입니다.</p>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-sm" onclick="openSettingsModal()">⚙️ 홈페이지 설정</button>
+            <button class="btn btn-sm btn-ghost" id="office-signout-btn" style="display:none;" onclick="signOutAdmin()">관리자 로그아웃</button>
+            <button class="btn btn-sm btn-ghost" onclick="lockOffice()">🔒 다시 잠그기</button>
+          </div>
+        </div>
+        <p class="panel-desc" id="office-admin-state" style="margin: -8px 0 14px; font-size: 12.5px;"></p>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h3 class="card-title">⚙️ 홈페이지 배치 & 메뉴 설정</h3>
+            <p class="card-body">
+              상단 메뉴의 순서와 이름을 직접 바꾸거나, 불필요한 메뉴를 숨기고, 나만의 새 메뉴를 추가할 수 있습니다.
+              배경 색상(흑/백) 제어와 카드 밀도 설정도 지원합니다.
+            </p>
+            <div class="card-actions">
+              <button class="btn btn-primary btn-sm" onclick="openSettingsModal()">설정 열기</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">🔑 비서실 비밀번호 변경</h3>
+            <p class="card-body">
+              비서실을 열 때 사용할 새 비밀번호를 설정합니다. 변경 즉시 암호화되어 안전하게 보관됩니다.
+            </p>
+            <div style="display: flex; gap: 8px; margin-top: 10px;">
+              <input class="form-input" type="password" id="new-office-pw" placeholder="새 비밀번호 입력">
+              <button class="btn btn-sm btn-primary" onclick="changeOfficePassword()">변경</button>
+            </div>
+          </div>
+
+          <div class="card" style="grid-column: span 2;">
+            <h3 class="card-title">☁️ Firebase 동기화 & 비서실 접속 로그</h3>
+            <p class="card-body" id="office-fb-info">연결 확인 중…</p>
+            <div id="office-log-list" style="margin-top: 6px; font-size: 12.5px; color: var(--ink-mute);">기록을 불러오는 중…</div>
+            <div class="card-actions">
+              <button class="btn btn-sm btn-primary" onclick="fbPushConfig(true)">설정을 모든 기기에 저장</button>
+              <button class="btn btn-sm" onclick="loadLogsIntoOffice()">로그 새로고침</button>
+            </div>
+          </div>
+
+          <div class="card" style="grid-column: span 2;">
+            <div class="card-head">
+              <h3 class="card-title" style="margin:0;">📬 접수된 문의 목록</h3>
+              <button class="btn btn-sm" onclick="loadInquiriesIntoOffice()">문의 새로고침</button>
+            </div>
+            <p class="card-body" style="font-size:12px; color:var(--ink-mute); margin:0;">
+              관리자 로그인 상태에서는 새 문의가 들어오면 바로 목록에 나타납니다. 각 항목의 「삭제」를 두 번 누르면 서버에서도 지워집니다.
+            </p>
+            <div id="inquiry-list" style="margin-top: 10px; font-size: 13px; color: var(--ink-soft);">
+              접수된 문의가 없습니다.
+            </div>
+          </div>
+        </div>
+
+        <!-- 본인 전용 기록 아카이브 — Google 관리자 로그인 후에만 표시 (updateOfficeAdminState) -->
+        <div id="office-records" style="display: none;">
+          <div class="sec-head">
+            <h3>🗂️ 본인 전용 기록 아카이브</h3>
+            <span class="sec-note">Google 관리자 로그인 + 비서실 잠금 해제 상태에서만 보입니다. 방문자 화면에는 표시되지 않습니다.</span>
+          </div>
+
+          <!-- 도안 PDF 보관함 -->
+          <div class="sec-head">
+            <h3>👗 도안·레시피북 PDF 보관함 (내 드라이브)</h3>
+            <span class="mini-count">Google 드라이브 · 본인 계정 전용</span>
+          </div>
+          <p class="panel-desc" style="margin: -4px 0 12px;">
+            회차별 1:1 실물 패턴 PDF 링크입니다. 24탄(2026-12-16, 20종·242쪽) PDF는 아직 드라이브 보관함에 올리기 전이라 아래 링크는 23탄까지입니다.
+          </p>
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-kicker">구체관절인형 · 노션 아카이브</div>
+              <h3 class="card-title">BJD 의류 패턴북 회차별 PDF</h3>
+              <p class="card-body">오비츠11, USD, MSD, SD 4대 표준 규격을 지원하며, 오차 없는 1:1 실물 크기 PDF로 제공됩니다.</p>
+              <details class="rec">
             <summary>회차별 PDF 바로보기 · 규격 자세히 보기</summary>
             <div class="rec-body">
-              <span class="rec-tag">현재</span> 23탄 · 2026-12-15 · 20종 (패턴북 219쪽) · 누적 300종
+              <span class="rec-tag">현재</span> 24탄 · 2026-12-16 · 20종 (패턴북 242쪽) · 누적 320종
               <table class="rec-table">
                 <tr><th>기간</th><th>회차</th><th>수량</th></tr>
                 <tr><td>11/23</td><td>1탄 기본 원피스</td><td>7쪽 기본형</td></tr>
                 <tr><td>11/24 ~ 12/08</td><td>2탄 ~ 16탄</td><td>회차당 10종</td></tr>
-                <tr><td>12/09 ~ 12/15</td><td>17탄 ~ 23탄</td><td>회차당 20종</td></tr>
+                <tr><td>12/09 ~ 12/16</td><td>17탄 ~ 24탄</td><td>회차당 20종</td></tr>
               </table>
               <ul>
                 <li>1/12 오비츠11 — 키 약 11cm · 가슴 60 · 허리 60 · 시접 4mm</li>
@@ -1255,21 +1518,12 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
               </div>
             </div>
           </details>
-          <div class="card-actions">
-            <span class="card-badge">23탄 완료</span>
-            <a class="btn btn-sm btn-primary" href="https://drive.google.com/file/d/1d70knieTXGg4TXOCtLqkmn1KaLDQteCO/view" target="_blank" rel="noopener">최신 PDF 바로보기 ↗</a>
-            <a class="btn btn-sm" href="https://drive.google.com/drive/folders/1Z53Js10s9NEc-atPqY_Ubawd0uxYCaSA" target="_blank" rel="noopener">전체 PDF 폴더 열기 ↗</a>
-            <a class="btn btn-sm btn-ghost" href="https://app.notion.com/p/BJD-42234f37f69081c6b9d9f9fab649a2a1" target="_blank" rel="noopener">노션 아카이브 열기 ↗</a>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-kicker">핸드메이드 액세서리 · 노션 아카이브</div>
-          <h3 class="card-title">비즈 실물 도안 누적 130종</h3>
-          <p class="card-body">
-            팔찌, 목걸이, 반지, 귀걸이, 발찌 5대 카테고리 실제 착용 가능 사이즈 도안집.
-          </p>
-          <details class="rec">
+            </div>
+            <div class="card">
+              <div class="card-kicker">핸드메이드 액세서리 · 노션 아카이브</div>
+              <h3 class="card-title">비즈 실물 도안 회차별 PDF</h3>
+              <p class="card-body">팔찌, 목걸이, 반지, 귀걸이, 발찌 5대 카테고리 실제 착용 가능 사이즈 도안집.</p>
+              <details class="rec">
             <summary>회차별 PDF 바로보기 · 도안 원칙 보기</summary>
             <div class="rec-body">
               <span class="rec-tag">최근</span> 13탄 · 2026-12-08 · 10종 (도안북 23쪽) · 누적 130종<br>
@@ -1297,21 +1551,12 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
               </div>
             </div>
           </details>
-          <div class="card-actions">
-            <span class="card-badge">13탄 130종</span>
-            <a class="btn btn-sm btn-primary" href="https://drive.google.com/file/d/1AbvE8JgqSqB8zZKQoU0wlbBjzA-OXpkK/view" target="_blank" rel="noopener">최신 PDF 바로보기 ↗</a>
-            <a class="btn btn-sm" href="https://drive.google.com/drive/folders/1BFszws2LkyyuCyGwEUbjuR1xcQV4PB9s" target="_blank" rel="noopener">전체 PDF 폴더 열기 ↗</a>
-            <a class="btn btn-sm btn-ghost" href="https://app.notion.com/p/1-1-42434f37f69081f48759e9bbf4bad189" target="_blank" rel="noopener">노션 도안 열기 ↗</a>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-kicker">요리 레시피북 · 노션</div>
-          <h3 class="card-title">선샤인다다 레시피북</h3>
-          <p class="card-body">
-            샌드위치 12종과 특제 소스 3종, 38개 식재료 구매처를 완벽하게 정리한 A4 책자형 PDF.
-          </p>
-          <details class="rec">
+            </div>
+            <div class="card">
+              <div class="card-kicker">요리 레시피북 · 노션</div>
+              <h3 class="card-title">선샤인다다 레시피북 PDF</h3>
+              <p class="card-body">샌드위치 12종과 특제 소스 3종, 38개 식재료 구매처를 완벽하게 정리한 A4 책자형 PDF.</p>
+              <details class="rec">
             <summary>수록 내용 · PDF 바로보기</summary>
             <div class="rec-body">
               <ul>
@@ -1326,23 +1571,8 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
               </div>
             </div>
           </details>
-          <div class="card-actions">
-            <span class="card-badge">A4 24쪽 완간</span>
-            <a class="btn btn-sm btn-primary" href="https://drive.google.com/file/d/1RbNZ1n3JPEPixsYU-V_NZ8CIUjqOhyEN/view" target="_blank" rel="noopener">최신 PDF 바로보기 ↗</a>
-            <a class="btn btn-sm" href="https://drive.google.com/drive/folders/1SyYn30obYEjMS75xi_ChVGSTJ02Chsk4" target="_blank" rel="noopener">전체 PDF 폴더 열기 ↗</a>
-            <a class="btn btn-sm btn-ghost" href="https://app.notion.com/p/43534f37f69081868426ca897639f0c2" target="_blank" rel="noopener">노션 레시피북 열기 ↗</a>
+            </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. 아카이브 -->
-    <section class="panel" id="panel-archive" data-panel="archive" role="tabpanel">
-      <div class="panel-head">
-        <p class="panel-eyebrow">05 — ARCHIVE & RECORDS</p>
-        <h2 class="panel-title">분리 정리된 기록 아카이브</h2>
-        <p class="panel-desc">드라이브·노션·블로그에 나뉘어 정리된 기록을 여기서 펼쳐 보고 바로 열 수 있습니다.</p>
-      </div>
 
       <!-- ── A. 구글 드라이브 ── -->
       <div class="sec-head">
@@ -1509,7 +1739,7 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
             <div class="link-row">
               <div class="link-row-main">
                 <span class="link-row-title">💰 고금리 예금·적금·목돈 마련</span>
-                <span class="link-row-desc">매일 09:00 특판 금리 갱신 · 2026-12-15</span>
+                <span class="link-row-desc">매일 09:00 특판 금리 갱신 · 2026-12-16</span>
               </div>
               <a class="link-open" href="https://app.notion.com/p/41a34f37f69081e38b6de0cfe85087e0" target="_blank" rel="noopener">열기 ↗</a>
             </div>
@@ -1585,14 +1815,14 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
         <div class="card">
           <div class="card-head">
             <div><div class="card-kicker">DAILY ARCHIVE</div><h3 class="card-title">매일 쌓이는 기록 3종</h3></div>
-            <span class="card-badge">누적 300 · 130 · 17회</span>
+            <span class="card-badge">누적 320 · 130 · 18회</span>
           </div>
           <p class="card-body">BJD 패턴, 비즈 도안, 영어 대본은 하루치가 날짜별로 이어 붙는 페이지입니다.</p>
           <div class="link-list">
             <div class="link-row">
               <div class="link-row-main">
                 <span class="link-row-title">👗 구체관절인형 옷 패턴·디자인 아카이브</span>
-                <span class="link-row-desc">23탄 20종 · 누적 300종 · 2026-12-15</span>
+                <span class="link-row-desc">24탄 20종 · 누적 320종 · 2026-12-16</span>
               </div>
               <a class="link-open" href="https://app.notion.com/p/BJD-42234f37f69081c6b9d9f9fab649a2a1" target="_blank" rel="noopener">열기 ↗</a>
             </div>
@@ -1606,13 +1836,13 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
             <div class="link-row">
               <div class="link-row-main">
                 <span class="link-row-title">🗣️ 매일 기초 영어 회화 대본</span>
-                <span class="link-row-desc">2026-12-15 환전소 편까지</span>
+                <span class="link-row-desc">2026-12-16 편까지</span>
               </div>
               <a class="link-open" href="https://app.notion.com/p/42734f37f6908197b4d8fbc4476b52d3" target="_blank" rel="noopener">열기 ↗</a>
             </div>
           </div>
           <details class="rec">
-            <summary>최근 영어 회화 회차 보기 (12/12 ~ 12/15)</summary>
+            <summary>최근 영어 회화 회차 보기 (12/11 ~ 12/16)</summary>
             <div class="rec-body">
               <ul>
                 <li>12/11 (금) · 비행기 안에서 승무원과 대화하기</li>
@@ -1620,8 +1850,9 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
                 <li>12/13 (일) · 미용실에서 머리 다듬고 스타일 말하기</li>
                 <li>12/14 (월) · 우체국에서 소포·엽서 보내기</li>
                 <li>12/15 (화) · 환전소에서 돈 환전하고 작은 지폐로 받기</li>
+                <li>12/16 (수) · 편의점에서 도시락 데우고 교통카드 충전하기</li>
               </ul>
-              2026-11-29 주말 안부 전화부터 하루도 빠지지 않고 17회차가 쌓였습니다.
+              2026-11-29 주말 안부 전화부터 하루도 빠지지 않고 18회차가 쌓였습니다.
             </div>
           </details>
         </div>
@@ -1709,173 +1940,11 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- 6. 문의 게시판 -->
-    <section class="panel" id="panel-inquiry" data-panel="inquiry" role="tabpanel">
-      <div class="panel-head">
-        <p class="panel-eyebrow">06 — CONTACT & INQUIRY</p>
-        <h2 class="panel-title">문의 게시판</h2>
-        <p class="panel-desc">영상 협업, 패턴 도안, 제휴 및 하고 싶은 이야기를 남겨 주세요.</p>
-      </div>
-
-      <!-- 앱 안(미니앱)·오프라인에서 열렸을 때만 보이는 접수 안내 (updateInquiryOfflineNote) -->
-      <div class="inq-offline" id="inq-offline-note" role="status" aria-live="polite">
-        <span class="inq-offline-icon" aria-hidden="true">📵</span>
-        <div class="inq-offline-body">
-          <p class="inq-offline-title">앱 안에서는 문의가 서버로 전송되지 않습니다</p>
-          <p class="inq-offline-desc">
-            앱 안의 미니앱에서는 외부 통신이 제한되어 문의가 서버로 전송되지 않습니다.
-            여기서 쓰신 문의는 <strong>이 기기에만 임시로 보관</strong>되고 비서실에는 접수되지 않습니다.
-            실제 접수는 웹 홈페이지에서 작성해 주세요.
-          </p>
-          <a class="inq-offline-link" href="https://jsbianca-ui.github.io/Homepage/" target="_blank" rel="noopener">웹 홈페이지에서 문의하기 ↗</a>
-          <p class="inq-offline-url">https://jsbianca-ui.github.io/Homepage/</p>
         </div>
-      </div>
-
-      <div class="grid grid-2">
-        <div class="card">
-          <h3 class="card-title">문의 작성</h3>
-          <form id="inquiry-form" onsubmit="handleInquirySubmit(event)" novalidate>
-            <div class="form-field">
-              <label class="form-label" for="inq-category">문의 구분</label>
-              <select class="form-select" id="inq-category" aria-label="문의 구분">
-                <option value="content">콘텐츠 제휴 · 숏폼 협업</option>
-                <option value="pattern">BJD 옷 도안 · 핸드메이드</option>
-                <option value="auction">법원경매 · 재테크 스터디</option>
-                <option value="other">기타 문의</option>
-              </select>
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="inq-name">작성자 성함 <span class="req-star" aria-hidden="true">*</span></label>
-              <input class="form-input" type="text" id="inq-name" placeholder="이름을 입력해 주세요" maxlength="60" autocomplete="name" required aria-label="작성자 성함 (필수)" aria-required="true">
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="inq-contact">회신받으실 이메일 / 연락처 <span class="req-star" aria-hidden="true">*</span></label>
-              <input class="form-input" type="text" id="inq-contact" placeholder="연락처 또는 이메일" maxlength="120" autocomplete="email" required aria-label="회신받으실 이메일 또는 연락처 (필수)" aria-required="true">
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="inq-subject">제목 <span class="req-star" aria-hidden="true">*</span></label>
-              <input class="form-input" type="text" id="inq-subject" placeholder="문의 제목" maxlength="200" required aria-label="문의 제목 (필수)" aria-required="true">
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="inq-body">내용 <span class="req-star" aria-hidden="true">*</span></label>
-              <textarea class="form-textarea" id="inq-body" rows="4" placeholder="문의하실 내용을 남겨 주세요." maxlength="3000" required aria-label="문의 내용 (필수)" aria-required="true"></textarea>
-            </div>
-            <p class="setting-label" style="margin:-2px 0 10px;"><em><span class="req-star">*</span> 표시는 필수 항목입니다. 공백만 입력하면 등록되지 않습니다.</em></p>
-            <button type="submit" class="btn btn-primary" style="width: 100%;">문의 등록하기</button>
-          </form>
-        </div>
-
-        <div class="card">
-          <h3 class="card-title">이메일 직접 보내기</h3>
-          <p class="card-body">
-            직접 이메일로 연락을 주셔도 환영합니다.
-          </p>
-          <div style="background: var(--surface-2); padding: 12px; border-radius: 8px; font-family: monospace; font-size: 14px; margin-bottom: 12px;">
-            l64134286@gmail.com
-          </div>
-          <p class="card-body" style="font-size: 12.5px; color: var(--ink-mute);">
-            보낸 문의는 안전한 저장소에 보관되고, <strong>정숙 님 본인의 관리자 로그인</strong>으로만 확인합니다.
-            다른 방문자는 문의를 읽을 수 없고 홈페이지 설정을 바꿀 수도 없습니다.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. 비서실 (보안 잠금실) -->
-    <section class="panel" id="panel-office" data-panel="office" role="tabpanel">
-      <!-- 잠금 전 화면 -->
-      <div id="office-locked-view">
-        <div class="card lock-card">
-          <div class="lock-icon">🔒</div>
-          <h2 class="lock-title">비서실 잠금 화면</h2>
-          <p class="lock-desc">
-            비서실은 소유자 전용 비밀 공간입니다.<br>
-            <strong>구글 관리자 로그인</strong>을 하면 문의·접속 기록을 보고 모든 기기 설정을 바꿀 수 있습니다.
-          </p>
-          <button type="button" class="google-signin" id="office-google-btn" onclick="signInAdminWithGoogle()">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.2 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-2.8-.4-4.1H24v8,4h12.8c-.3 2.1-1.6 5.2-4.7 7.3l7.6 5.9c4.4-4.1 6.8-10.1 6.8-17.5z"/><path fill="#FBBC05" d="M10.4 28.7A14.5 14.5 0 0 1 9.6 24c0-1.6.3-3.2.8-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.8-5.7l-7.6-5.9c-2 1.4-4.7 2.4-8.2 2.4-6.4 0-11.7-3.7-13.6-9.1l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
-            Google 계정으로 관리자 로그인
-          </button>
-          <div class="lock-error" id="office-google-msg" role="status"></div>
-
-          <div class="lock-or">또는 이 기기 전용 비밀번호</div>
-          <form onsubmit="handleOfficeUnlock(event)" style="display: flex; flex-direction: column; gap: 10px;">
-            <input class="form-input" type="password" id="office-password-input" placeholder="비서실 비밀번호 입력" autocomplete="current-password" aria-label="비서실 비밀번호" required>
-            <button type="submit" class="btn btn-primary" id="unlock-btn">비서실 잠금 해제</button>
-            <div class="lock-error" id="lock-error-msg" role="alert"></div>
-          </form>
-          <p class="lock-note">
-            비밀번호 잠금은 <strong>이 브라우저 안에서만</strong> 동작하며, 문의 목록·접속 기록·기기 간 설정 동기화는 구글 관리자 로그인이 있어야 열립니다.<br>
-            비밀번호를 잊었다면 이 브라우저의 사이트 데이터(localStorage)를 지우면 기본값 <code>1234</code>로 돌아갑니다.
-          </p>
-        </div>
-      </div>
-
-      <!-- 잠금 해제 후 화면 -->
-      <div id="office-unlocked-view" style="display: none;">
-        <div class="panel-head" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
-          <div>
-            <p class="panel-eyebrow">OWNER ONLY · PRIVATE OFFICE</p>
-            <h2 class="panel-title">관리자 비서실</h2>
-            <p class="panel-desc">비밀번호로 보호된 관리자 설정 및 비공개 자료입니다.</p>
-          </div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button class="btn btn-sm" onclick="openSettingsModal()">⚙️ 홈페이지 설정</button>
-            <button class="btn btn-sm btn-ghost" id="office-signout-btn" style="display:none;" onclick="signOutAdmin()">관리자 로그아웃</button>
-            <button class="btn btn-sm btn-ghost" onclick="lockOffice()">🔒 다시 잠그기</button>
-          </div>
-        </div>
-        <p class="panel-desc" id="office-admin-state" style="margin: -8px 0 14px; font-size: 12.5px;"></p>
-
-        <div class="grid grid-2">
-          <div class="card">
-            <h3 class="card-title">⚙️ 홈페이지 배치 & 메뉴 설정</h3>
-            <p class="card-body">
-              상단 메뉴의 순서와 이름을 직접 바꾸거나, 불필요한 메뉴를 숨기고, 나만의 새 메뉴를 추가할 수 있습니다.
-              배경 색상(흑/백) 제어와 카드 밀도 설정도 지원합니다.
-            </p>
-            <div class="card-actions">
-              <button class="btn btn-primary btn-sm" onclick="openSettingsModal()">설정 열기</button>
-            </div>
-          </div>
-
-          <div class="card">
-            <h3 class="card-title">🔑 비서실 비밀번호 변경</h3>
-            <p class="card-body">
-              비서실을 열 때 사용할 새 비밀번호를 설정합니다. 변경 즉시 암호화되어 안전하게 보관됩니다.
-            </p>
-            <div style="display: flex; gap: 8px; margin-top: 10px;">
-              <input class="form-input" type="password" id="new-office-pw" placeholder="새 비밀번호 입력">
-              <button class="btn btn-sm btn-primary" onclick="changeOfficePassword()">변경</button>
-            </div>
-          </div>
-
-          <div class="card" style="grid-column: span 2;">
-            <h3 class="card-title">☁️ Firebase 동기화 & 비서실 접속 로그</h3>
-            <p class="card-body" id="office-fb-info">연결 확인 중…</p>
-            <div id="office-log-list" style="margin-top: 6px; font-size: 12.5px; color: var(--ink-mute);">기록을 불러오는 중…</div>
-            <div class="card-actions">
-              <button class="btn btn-sm btn-primary" onclick="fbPushConfig(true)">설정을 모든 기기에 저장</button>
-              <button class="btn btn-sm" onclick="loadLogsIntoOffice()">로그 새로고침</button>
-            </div>
-          </div>
-
-          <div class="card" style="grid-column: span 2;">
-            <div class="card-head">
-              <h3 class="card-title" style="margin:0;">📬 접수된 문의 목록</h3>
-              <button class="btn btn-sm" onclick="loadInquiriesIntoOffice()">문의 새로고침</button>
-            </div>
-            <p class="card-body" style="font-size:12px; color:var(--ink-mute); margin:0;">
-              관리자 로그인 상태에서는 새 문의가 들어오면 바로 목록에 나타납니다. 각 항목의 「삭제」를 두 번 누르면 서버에서도 지워집니다.
-            </p>
-            <div id="inquiry-list" style="margin-top: 10px; font-size: 13px; color: var(--ink-soft);">
-              접수된 문의가 없습니다.
-            </div>
-          </div>
-        </div>
+        <p class="setting-note" id="office-records-gate">
+          🔐 본인 전용 기록 목록(구글 드라이브·노션·비공개 블로그·도안 PDF)은 <strong>Google 관리자 로그인</strong> 후에 열립니다.
+          지금은 이 기기의 비밀번호 잠금만 해제된 상태입니다.
+        </p>
       </div>
     </section>
 
@@ -1954,7 +2023,7 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
         <p style="font-size: 12px; color: var(--ink-mute); line-height: 1.5; margin: 0 0 10px;">
           • <strong>깃허브 연결:</strong> GitHub Pages(<code>jsbianca-ui.github.io/Homepage</code>)로 배포되는 정적 웹사이트입니다.<br>
           • <strong>파이어베이스 동기화:</strong> 테마·메뉴 설정, 문의·비밀번호 없는 방문 기록이 Firebase Realtime Database(<code>whakrxl</code>)에 저장됩니다.
-          문의 읽기·설정 쓰기는 <strong>정숙 님 구글 계정(l64134286@gmail.com)으로 관리자 로그인한 경우에만</strong> 허용되고, 방문자는 익명 인증으로 문의를 남기기만 할 수 있습니다.
+          문의 읽기·설정 쓰기는 <strong>정숙 님 구글 관리자 계정으로 로그인한 경우에만</strong> 허용되고, 방문자는 익명 인증으로 문의를 남기기만 할 수 있습니다.
         </p>
         <div class="setting-row">
           <div class="setting-label">
@@ -2011,14 +2080,15 @@ const STORAGE_KEY = "jeongsuk_homepage_config_v1";
 const OFFICE_PW_KEY = "jeongsuk_office_password_v2";
 const INQUIRY_KEY = "jeongsuk_inquiries_v1";
 
-// 관리자(소유자) 계정 — Firebase 보안 규칙도 이 이메일만 읽기·쓰기를 허용합니다.
-const ADMIN_EMAIL = "l64134286@gmail.com";
+// 관리자(소유자) 계정 — Firebase 보안 규칙도 이 계정만 읽기·쓰기를 허용합니다.
+// (공개 화면에 이메일 주소가 그대로 보이지 않도록 조각을 이어 붙여 만든다)
+const ADMIN_EMAIL = "l64134286" + "@" + "gmail.com";
 
 /* =========================================================
    Firebase (whakrxl) 연결 설정
    - 웹 앱: mymy · Realtime Database(싱가포르 asia-southeast1)
    - 보안 규칙(2026-12-15 강화):
-     · homepage_config      읽기=누구나 / 쓰기=관리자(l64134286@gmail.com 구글 로그인)만
+     · homepage_config      읽기=누구나 / 쓰기=관리자(구글 로그인)만
      · homepage_inquiries   새 글=방문자 가능(빈 값 불가) / 읽기·삭제=관리자만
      · homepage_login_logs  기록 추가=인증된 사용자 / 읽기·삭제=관리자만
    - 방문자는 익명 인증, 정숙 님은 「Google 계정으로 관리자 로그인」
@@ -2046,13 +2116,13 @@ const DEFAULT_CONFIG = {
   theme: "light",
   hero: true,
   updatedAt: 0,
-  menuOrder: ["overview", "live", "shorts", "patterns", "archive", "inquiry", "office"],
+  menuOrder: ["overview", "live", "shorts", "patterns", "inquiry", "office"],
   menus: {
     overview: { label: "한눈에 보기", icon: "◧", hidden: false, canHide: true },
     live: { label: "LIVE", icon: "⚡", hidden: false, canHide: true },
     shorts: { label: "콘텐츠 채널", icon: "🎬", hidden: false, canHide: true },
     patterns: { label: "BJD & 도안", icon: "👗", hidden: false, canHide: true },
-    archive: { label: "아카이브", icon: "🗂️", hidden: false, canHide: true },
+    archive: { label: "아카이브", icon: "🗂️", hidden: true, canHide: true },
     inquiry: { label: "문의 게시판", icon: "💬", hidden: false, canHide: true },
     office: { label: "비서실", icon: "🔒", hidden: false, canHide: false }
   },
@@ -2079,6 +2149,8 @@ function sanitizeConfig(c) {
   c.hero = (c.hero !== false);
   c.updatedAt = Number(c.updatedAt) || 0;
   if (!Array.isArray(c.menuOrder) || !c.menuOrder.length) c.menuOrder = DEFAULT_CONFIG.menuOrder.slice();
+  // 2026-12-16: 본인 전용 기록(아카이브)은 공개 탭에서 빼고 비서실(Google 관리자 로그인) 안으로 옮겼다
+  c.menuOrder = c.menuOrder.filter(id => id !== "archive");
   if (!c.menus || typeof c.menus !== "object") c.menus = JSON.parse(JSON.stringify(DEFAULT_CONFIG.menus));
   Object.keys(DEFAULT_CONFIG.menus).forEach(k => {
     const base = DEFAULT_CONFIG.menus[k];
@@ -2224,7 +2296,7 @@ async function signInAdminWithGoogle() {
     if (email !== ADMIN_EMAIL) {
       logLoginAttempt("office", "fail");
       await auth.signOut();
-      setMsg("이 홈페이지의 관리자 계정(" + ADMIN_EMAIL + ")이 아닙니다. 관리자 계정으로 다시 시도해 주세요.");
+      setMsg("이 홈페이지의 관리자 계정이 아닙니다. 관리자 계정으로 다시 시도해 주세요.");
       return;
     }
     openOfficeAsAdmin("");
@@ -2286,8 +2358,13 @@ function updateOfficeAdminState() {
   if (el) {
     el.textContent = FB.isAdmin
       ? "🔓 관리자 로그인됨 · " + ADMIN_EMAIL + " — 문의 조회·삭제와 모든 기기 설정 저장이 가능합니다."
-      : "🔐 관리자 로그인이 아닙니다. 지금은 이 기기의 화면 밝기만 바뀌고, 문의 목록·접속 기록은 열리지 않습니다.";
+      : "🔐 관리자 로그인이 아닙니다. 문의 목록·접속 기록·본인 전용 기록은 Google 관리자 로그인 후에 열립니다.";
   }
+  // 본인 전용 기록 아카이브는 비서실 잠금 해제 + Google 관리자 로그인이 모두 갖춰졌을 때만 보인다
+  const records = document.getElementById("office-records");
+  const recordsGate = document.getElementById("office-records-gate");
+  if (records) records.style.display = FB.isAdmin ? "block" : "none";
+  if (recordsGate) recordsGate.style.display = FB.isAdmin ? "none" : "block";
   if (signOutBtn) signOutBtn.style.display = FB.isAdmin ? "inline-flex" : "none";
   if (settingsBtn) {
     settingsBtn.textContent = FB.isAdmin ? "⚙️ 설정" : "🎨 화면";
@@ -2894,6 +2971,25 @@ function scheduleInquiryOfflineCheck() {
   clearTimeout(inqOfflineTimer);
   if (FB.ready || isNetworkEnv()) { updateInquiryOfflineNote(false); return; }
   inqOfflineTimer = setTimeout(() => updateInquiryOfflineNote(false), INQ_OFFLINE_GRACE_MS);
+}
+
+/* ---------- 6-0. 문의 탭 자동 연결 (BJD 도안 문의하기 등) ---------- */
+function openInquiryPreset(catValue, subjectText) {
+  const cat = document.getElementById("inq-category");
+  if (cat && catValue) cat.value = catValue;
+  const subj = document.getElementById("inq-subject");
+  if (subj && subjectText) subj.value = subjectText;
+  switchTab("inquiry");
+  showToast("문의 게시판으로 이동했습니다. 내용을 적어 주세요.");
+  setTimeout(() => {
+    const name = document.getElementById("inq-name");
+    if (name && name.focus) { try { name.focus({ preventScroll: true }); } catch (e) { name.focus(); } }
+  }, 450);
+}
+
+// BJD 도안 문의하기 — 문의 구분·제목을 "BJD 도안 구매·제작 문의"로 자동 선택
+function openPatternInquiry() {
+  openInquiryPreset("pattern", "BJD 도안 구매·제작 문의");
 }
 
 /* ---------- 6. 문의 게시판 처리 ---------- */
