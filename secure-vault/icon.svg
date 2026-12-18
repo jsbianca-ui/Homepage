@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Secure Vault">
+  <rect width="512" height="512" fill="#9E2A4B"/>
+  <path d="M196 252V206a60 60 0 0 1 120 0v46" fill="none" stroke="#FCFBF8" stroke-width="26" stroke-linecap="round"/>
+  <rect x="164" y="240" width="184" height="156" rx="20" fill="#FCFBF8"/>
+  <path d="M218 282 256 330 294 282" fill="none" stroke="#9E2A4B" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M256 330v30" fill="none" stroke="#9E2A4B" stroke-width="19" stroke-linecap="round"/>
+</svg>
