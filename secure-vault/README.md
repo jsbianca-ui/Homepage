@@ -4,7 +4,7 @@
 인터넷 없이도 열리는 PWA(설치형 웹앱)이며, 모든 암호화와 저장은 브라우저 안에서만 이루어집니다.
 서버도, 계정도, 전송도 없습니다.
 
-- 앱: <https://jsbianca-ui.github.io/secure-vault-mobile/>
+- 앱: <https://jsbianca-ui.github.io/Homepage/secure-vault/>
 
 ## 무엇을 하는 앱인가
 

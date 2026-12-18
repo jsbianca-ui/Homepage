@@ -32,11 +32,12 @@
   --tint-2:    #fce7f3;
   --ink:       #0f172a;
   --ink-soft:  #334155;
-  --ink-mute:  #64748b;
+  --ink-mute:  #475569;
   --line:      #e2e8f0;
   --line-2:    #f1f5f9;
   --accent:    #ec4899;
   --accent-d:  #db2777;
+  --accent-ink:#be185d;
   --accent-soft:#fdf2f8;
   --gold:      #d97706;
   --gold-soft: #fef3c7;
@@ -67,6 +68,7 @@ html[data-theme="dark"] {
   --line-2:    #1a2538;
   --accent:    #f472b6;
   --accent-d:  #fbcfe8;
+  --accent-ink:#f472b6;
   --accent-soft:#331429;
   --gold:      #fbbf24;
   --gold-soft: #312108;
@@ -164,7 +166,8 @@ body {
 .install-strip-txt strong { color: var(--ink); }
 .install-strip-close {
   border: 0; background: transparent; color: var(--ink-mute); font-size: 14px;
-  line-height: 1; padding: 6px 4px; cursor: pointer; border-radius: 8px;
+  line-height: 1; padding: 0; width: 44px; height: 44px; cursor: pointer; border-radius: 8px;
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
 }
 .install-strip-close:hover { background: var(--surface-2); color: var(--ink); }
 @media (max-width: 460px) {
@@ -191,7 +194,7 @@ body {
 }
 .hero-eyebrow {
   display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700;
-  letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 8px;
 }
 .hero-title {
   font-size: clamp(22px, 3.5vw, 30px); font-weight: 800; line-height: 1.25; margin: 0 0 10px; color: var(--ink);
@@ -207,7 +210,7 @@ body {
   border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
   font-size: 12.5px; font-weight: 600; color: var(--ink-soft); box-shadow: 0 1px 2px rgba(0,0,0,.03);
 }
-.stat-pill strong { color: var(--accent); font-weight: 700; }
+.stat-pill strong { color: var(--accent-ink); font-weight: 700; }
 
 /* ---------- Tab Navigation ---------- */
 .tabs-wrap {
@@ -242,7 +245,7 @@ body {
 @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
 .panel-head { margin-bottom: 18px; }
-.panel-eyebrow { font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .05em; margin: 0 0 4px; }
+.panel-eyebrow { font-size: 11px; font-weight: 700; color: var(--accent-ink); text-transform: uppercase; letter-spacing: .05em; margin: 0 0 4px; }
 .panel-title { font-size: 20px; font-weight: 750; margin: 0 0 6px; color: var(--ink); }
 .panel-desc { font-size: 13.5px; color: var(--ink-mute); margin: 0; }
 
@@ -260,7 +263,7 @@ body {
 .card:hover { border-color: color-mix(in srgb, var(--accent) 30%, var(--line)); transform: translateY(-1px); box-shadow: var(--shadow-lg); }
 
 .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-.card-kicker { font-size: 11px; font-weight: 600; color: var(--accent); margin-bottom: 2px; }
+.card-kicker { font-size: 11px; font-weight: 600; color: var(--accent-ink); margin-bottom: 2px; }
 .card-title { font-size: 16px; font-weight: 700; color: var(--ink); margin: 0; }
 .card-badge {
   font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 6px;
@@ -283,7 +286,7 @@ html[data-theme="dark"] .card-badge.live { background: #14532d; color: #86efac; 
   display: flex; align-items: flex-start; gap: 14px; padding: 12px 14px;
   background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 12px;
 }
-.live-time { font-family: ui-monospace, monospace; font-weight: 700; font-size: 13px; color: var(--accent); min-width: 48px; }
+.live-time { font-family: ui-monospace, monospace; font-weight: 700; font-size: 13px; color: var(--accent-ink); min-width: 48px; }
 .live-content { display: flex; flex-direction: column; gap: 2px; flex: 1; }
 .live-title { font-weight: 600; font-size: 13.5px; color: var(--ink); }
 .live-sub { font-size: 12px; color: var(--ink-mute); }
@@ -409,7 +412,7 @@ html[data-theme="dark"] .card-badge.live { background: #14532d; color: #86efac; 
   overflow: hidden; margin-top: 2px;
 }
 .rec > summary {
-  list-style: none; cursor: pointer; padding: 9px 12px; font-size: 12.5px; font-weight: 600;
+  list-style: none; cursor: pointer; padding: 9px 12px; min-height: 44px; font-size: 12.5px; font-weight: 600;
   color: var(--ink); display: flex; align-items: center; gap: 8px;
 }
 .rec > summary::-webkit-details-marker { display: none; }
@@ -443,7 +446,8 @@ html[data-theme="dark"] .card-badge.live { background: #14532d; color: #86efac; 
 .link-row-title { font-size: 12.8px; font-weight: 600; color: var(--ink); }
 .link-row-desc { font-size: 11.5px; color: var(--ink-mute); }
 .link-open {
-  flex: none; font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 8px;
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 8px;
   border: 1px solid var(--line); background: var(--surface); color: var(--accent-d);
   text-decoration: none; white-space: nowrap; transition: all .18s var(--ease);
 }
@@ -455,7 +459,7 @@ html[data-theme="dark"] .card-badge.live { background: #14532d; color: #86efac; 
   background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 11px;
 }
 .pub-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.pub-date { font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 700; color: var(--accent); }
+.pub-date { font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 700; color: var(--accent-ink); }
 .pub-title { font-size: 13px; font-weight: 650; color: var(--ink); }
 .pub-links { display: flex; gap: 6px; flex-wrap: wrap; }
 .chip {
@@ -481,11 +485,11 @@ html[data-theme="dark"] .chip.yt { color: #fca5a5; }
 /* =========================================================
    2026-12-15 보완: 접근성(터치 영역·색 대비) · 탭 스크롤 힌트 · 모바일 머리글
    ========================================================= */
-.btn { min-height: 40px; }
-.btn-sm { min-height: 38px; padding: 8px 12px; }
-.theme-toggle { min-height: 40px; }
-.tab-btn { min-height: 42px; }
-.modal-close { width: 40px; height: 40px; }
+.btn { min-height: 44px; }
+.btn-sm { min-height: 44px; padding: 8px 12px; }
+.theme-toggle { min-height: 44px; }
+.tab-btn { min-height: 44px; }
+.modal-close { width: 44px; height: 44px; }
 
 /* 색 대비 4.5:1 이상으로 보정 */
 .btn-primary { background: #db2777; border-color: #db2777; }
@@ -514,7 +518,7 @@ html[data-theme="dark"] .link-open { color: #fbcfe8 !important; }
 .inq-item { display: flex; gap: 10px; align-items: flex-start; }
 .inq-item-main { flex: 1; min-width: 0; }
 .inq-del {
-  flex: none; font-size: 11.5px; font-weight: 700; padding: 7px 10px; min-height: 38px;
+  flex: none; font-size: 11.5px; font-weight: 700; padding: 7px 10px; min-height: 44px;
   border-radius: 8px; border: 1px solid var(--line); background: var(--surface);
   color: #b91c1c; cursor: pointer; font-family: inherit;
 }
@@ -537,6 +541,7 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
 .lock-or::before, .lock-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .lock-note { font-size: 11.5px; color: var(--ink-mute); margin-top: 12px; line-height: 1.5; }
 .req-star { color: #db2777; font-weight: 700; }
+html[data-theme="dark"] .req-star { color: #f472b6; }
 .setting-note {
   font-size: 12.5px; color: var(--ink-soft); line-height: 1.55; margin: 0;
   padding: 10px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line-2);
@@ -552,9 +557,9 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
   .brand-title { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .brand-sub { display: none; }
   .header-actions { flex: none; gap: 6px; }
-  .theme-toggle { padding: 8px 9px; min-width: 40px; justify-content: center; }
+  .theme-toggle { padding: 8px 9px; min-width: 44px; justify-content: center; }
   #theme-label { display: none; }
-  .header-actions .btn { min-height: 40px; padding: 8px 9px; font-size: 12px; }
+  .header-actions .btn { min-height: 44px; padding: 8px 9px; font-size: 12px; }
   .main-shell { padding: 14px max(12px, env(safe-area-inset-left)); }
   .tabs-wrap { margin: -4px -12px 14px; padding: 10px 12px; }
   .tabs-fade { width: 34px; }
@@ -601,6 +606,14 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
   .tabs-fade { display: none; }
   .tabs-more-hint { display: none !important; }
   .tab-btn { flex: 1 1 auto; justify-content: center; padding: 8px 10px; font-size: 13px; gap: 5px; }
+}
+@media (max-width: 520px) {
+  /* 2026-12-18 보완: 모바일 소형 라벨 12px 이상 · 남은 작은 컨트롤도 터치 44px 확보 */
+  .hero-eyebrow, .panel-eyebrow, .card-kicker, .pub-date, .mini-count, .sec-note, .link-row-desc { font-size: 12px; }
+  .chip { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 12px; }
+  .pdf-links a { padding: 12px 8px; min-height: 44px; }
+  .link-open { font-size: 12px; }
+  .rec > summary { min-height: 44px; }
 }
 </style>
 </head>
@@ -1725,11 +1738,11 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
       <!-- ── A. 구글 드라이브 ── -->
       <div class="sec-head">
         <h3>📂 구글 드라이브 5개 카테고리</h3>
-        <span class="mini-count">43건 정리 · 2026-12-15 기준</span>
+        <span class="mini-count">47건 정리 · 2026-12-18 기준</span>
       </div>
       <p class="panel-desc" style="margin: -4px 0 12px;">
-        내 드라이브 최상위에 흩어져 있던 43건을 성격별 5개 폴더로 옮겼습니다(삭제·이름변경 없이 위치만 변경).
-        폴더별 실제 건수는 14 · 8 · 7 · 9 · 5입니다. 폴더 안 목록은 요약이며, 파란 버튼을 누르면 드라이브에서 바로 열립니다.
+        내 드라이브 최상위에 흩어져 있던 47건을 성격별 5개 폴더로 옮겼습니다(삭제·이름변경 없이 위치만 변경).
+        폴더별 실제 건수는 14 · 8 · 7 · 9 · 9입니다. 폴더 안 목록은 요약이며, 파란 버튼을 누르면 드라이브에서 바로 열립니다.
       </p>
 
       <div class="grid grid-2">
@@ -1816,7 +1829,7 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
             <summary>안의 항목 9건 보기</summary>
             <div class="rec-body">
               <ul>
-                <li><span class="rec-tag">폴더</span> 도안북·레시피북 PDF 보관함 — BJD 패턴북 24건 · 비즈 도안북 13건 · 레시피북 1건</li>
+                <li><span class="rec-tag">폴더</span> 도안북·레시피북 PDF 보관함 — BJD 패턴북 26건 · 비즈 도안북 13건 · 레시피북 1건</li>
                 <li><span class="rec-tag">폴더</span> 영어 · 신년 달력, 가계부, 다이어리</li>
                 <li><span class="rec-tag">폴더</span> 일상 생활점검 · POPdiary · KinmuData-Android</li>
                 <li><span class="rec-tag">파일</span> 일상 점검리스트(시트)</li>
@@ -1834,14 +1847,18 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
         <div class="card">
           <div class="card-head">
             <div><div class="card-kicker">05</div><h3 class="card-title">기타·백업·미완성</h3></div>
-            <span class="mini-count">5건</span>
+            <span class="mini-count">9건</span>
           </div>
-          <p class="card-body">분류가 어려운 자료·스케치·미완성 작업·지난 복구 자료·조막티 활용 가이드.</p>
+          <p class="card-body">분류가 어려운 자료·스케치·미완성 작업·지난 복구 자료·조막티 활용 가이드와 12/16~17에 더한 비밀 금고 양식·홈페이지 백업·영어 폴더·깃허브·파이어베이스 사용설명서.</p>
           <details class="rec">
-            <summary>안의 항목 5건 보기</summary>
+            <summary>안의 항목 9건 보기</summary>
             <div class="rec-body">
               <ul>
                 <li><span class="rec-tag">파일</span> 조막티_할수있는일_상세가이드.pdf</li>
+                <li><span class="rec-tag">파일</span> 깃허브_파이어베이스_사용설명서.pdf</li>
+                <li><span class="rec-tag">파일</span> secure-vault-template.csv</li>
+                <li><span class="rec-tag">파일</span> index.html</li>
+                <li><span class="rec-tag">폴더</span> 영어</li>
                 <li><span class="rec-tag">폴더</span> 스케치</li>
                 <li><span class="rec-tag">폴더</span> 기타</li>
                 <li><span class="rec-tag">폴더</span> 기타 미완성자료</li>
@@ -1858,7 +1875,7 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
         <div class="card">
           <div class="card-head">
             <div><div class="card-kicker">DRIVE</div><h3 class="card-title">📦 내 드라이브 전체</h3></div>
-            <span class="card-badge">43건 → 5폴더</span>
+            <span class="card-badge">47건 → 5폴더</span>
           </div>
           <p class="card-body">
             지금 드라이브 최상위에는 이 5개 카테고리 폴더만 남아 있습니다.
@@ -1901,14 +1918,14 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
             <div class="link-row">
               <div class="link-row-main">
                 <span class="link-row-title">🤖 AI 무료 활용·최신 소식·팁</span>
-                <span class="link-row-desc">2026-12-09 갱신</span>
+                <span class="link-row-desc">2026-12-16 갱신</span>
               </div>
               <a class="link-open" href="https://app.notion.com/p/AI-41a34f37f6908177b84fcd85def1cb0c" target="_blank" rel="noopener">열기 ↗</a>
             </div>
             <div class="link-row">
               <div class="link-row-main">
                 <span class="link-row-title">🎬 AI 이미지·영상 수익화 & 저작권 가이드</span>
-                <span class="link-row-desc">2026-12-09 갱신</span>
+                <span class="link-row-desc">2026-12-16 갱신</span>
               </div>
               <a class="link-open" href="https://app.notion.com/p/AI-41a34f37f69081aeb659e5a888558c7b" target="_blank" rel="noopener">열기 ↗</a>
             </div>
@@ -1936,7 +1953,7 @@ html[data-theme="dark"] .inq-del:hover { background: #3f1218; }
             <div class="link-row">
               <div class="link-row-main">
                 <span class="link-row-title">🎓 무료 온라인 강의 모음</span>
-                <span class="link-row-desc">2026-11-25 갱신</span>
+                <span class="link-row-desc">2026-12-16 갱신</span>
               </div>
               <a class="link-open" href="https://app.notion.com/p/41a34f37f690812ab92ace42115d234c" target="_blank" rel="noopener">열기 ↗</a>
             </div>
@@ -2819,8 +2836,18 @@ function openSettingsModal() {
   settingsLastFocus = document.activeElement;
   modal.classList.add("is-open");
   document.body.style.overflow = "hidden";
-  const closeBtn = modal.querySelector(".modal-close");
-  if (closeBtn && closeBtn.focus) closeBtn.focus();
+  // 2026-12-18 보완: is-open 직후에는 visibility 전환 중이라 즉시 focus()가 무시된다.
+  // 한 프레임 뒤(그리고 60ms 안전 지연) 모달의 첫 포커스 요소(.modal-close)로 실제로 옮긴다.
+  const closeBtn = modal.querySelector(".modal-close") || modal.querySelector('button, [href], input, select, textarea');
+  const focusFirstInModal = () => {
+    if (!modal.classList.contains("is-open")) return;
+    if (modal.contains(document.activeElement)) return;
+    if (closeBtn && closeBtn.focus) closeBtn.focus();
+  };
+  void modal.offsetWidth;
+  requestAnimationFrame(focusFirstInModal);
+  requestAnimationFrame(() => requestAnimationFrame(focusFirstInModal));
+  setTimeout(focusFirstInModal, 60);
 }
 
 function closeSettingsModal() {
@@ -2842,8 +2869,19 @@ function trapModalFocus(e) {
   if (!list.length) return;
   const first = list[0];
   const last = list[list.length - 1];
+  // 안전장치: 초점이 모달 밖에 있으면 Tab으로 모달 안 첫/마지막 요소로 들인다
+  if (!modal.contains(document.activeElement)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); return; }
   if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+}
+
+// 2026-12-18 보완: 모달이 열려 있는 동안 초점이 배경 페이지로 빠지면 모달 안으로 되돌린다
+function keepFocusInModal(e) {
+  const modal = document.getElementById("settings-modal");
+  if (!modal || !modal.classList.contains("is-open")) return;
+  if (modal.contains(e.target)) return;
+  const closeBtn = modal.querySelector(".modal-close");
+  if (closeBtn && closeBtn.focus) closeBtn.focus();
 }
 
 function renderSettingsMenuManage() {
@@ -3550,6 +3588,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 설정 모달: ESC 키·바깥(배경) 누르기로 닫기, Tab 포커스 가두기
   document.addEventListener("keydown", trapModalFocus);
+  document.addEventListener("focusin", keepFocusInModal);
   const modalScrim = document.getElementById("settings-modal");
   if (modalScrim) {
     modalScrim.addEventListener("click", e => { if (e.target === modalScrim) closeSettingsModal(); });
