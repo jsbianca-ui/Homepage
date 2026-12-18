@@ -1230,7 +1230,7 @@
     } else {
       show('setup');
     }
-    if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    if ('serviceWorker' in navigator && /(^|\.)github\.io$/.test(location.hostname)) {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('sw.js').catch(function () { /* 미니앱/오프라인 환경에서는 무시 */ });
       });
