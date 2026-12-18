@@ -910,14 +910,30 @@
   function copyText(text, id) {
     var done = function () { toast('비밀번호를 복사했습니다. 필요할 때 붙여 넣으세요.'); };
     var fell = function () {
-      if (id) { state.shown[id] = true; renderVault(); }
-      toast('복사가 막혀 비밀번호를 표시했습니다. 길게 눌러 복사해 주세요.');
+      if (id) {
+        state.shown[id] = true;
+        renderVault();
+        selectPassword(id);
+      }
+      toast('이 화면에서는 자동 복사가 안 됩니다. 표시된 비밀번호를 길게 눌러 복사하세요.');
     };
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text) ? done() : fell(); });
       return;
     }
     legacyCopy(text) ? done() : fell();
+  }
+  function selectPassword(id) {
+    try {
+      var sel = id.replace(/(["\\])/g, '\\$1');
+      var el = document.querySelector('#entries-list [data-id="' + sel + '"] .pw-value');
+      if (!el) return;
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(range);
+    } catch (e) { /* 선택이 막히면 표시만 */ }
   }
   function legacyCopy(text) {
     try {
