@@ -10,7 +10,7 @@
    3) 같은 출처의 아이콘·매니페스트 같은 정적 파일만 캐시를 씁니다.
    ========================================================= */
 
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = "byeolha-homepage-" + VERSION;
 
 /* 미리 담아 둘 최소 파일 (설치 직후 오프라인에서도 첫 화면이 뜨도록) */
@@ -92,7 +92,12 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   // 범위(scope) 밖 요청은 통과
-  if (!url.pathname.startsWith(new URL(self.registration.scope).pathname)) return;
+  const scopePath = new URL(self.registration.scope).pathname;
+  if (!url.pathname.startsWith(scopePath)) return;
+
+  // 하위 앱(자체 서비스 워커를 쓰는 폴더)은 가로채지 않음 — 홈페이지 오프라인 캐시와 충돌 방지
+  const relPath = url.pathname.slice(scopePath.length);
+  if (relPath.startsWith("secure-vault/") || relPath.startsWith("sinnyeon-diary/") || relPath.startsWith("gratitude-diary/")) return;
 
   // 화면 이동(HTML) → 네트워크 우선
   if (req.mode === "navigate") {

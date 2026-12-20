@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="감사일기장">
+  <rect width="512" height="512" fill="#f3e6cf"/>
+  <circle cx="104" cy="92" r="176" fill="#ffe0a8" opacity=".7"/>
+  <circle cx="436" cy="466" r="150" fill="#e8cfaa" opacity=".65"/>
+  <path d="M256 172V128" stroke="#6b4a2e" stroke-width="14" stroke-linecap="round"/>
+  <path d="M256 186 C222 186 188 170 172 144 C208 138 242 152 256 186Z" fill="#47623f"/>
+  <path d="M256 186 C290 186 324 170 340 144 C304 138 270 152 256 186Z" fill="#47623f"/>
+  <path d="M256 186 C238 166 232 140 242 112 C264 132 272 158 256 186Z" fill="#47623f"/>
+  <path d="M256 186 C274 166 280 140 270 112 C248 132 240 158 256 186Z" fill="#47623f"/>
+  <circle cx="256" cy="272" r="104" fill="#d9613a"/>
+  <ellipse cx="216" cy="236" rx="27" ry="20" fill="#fff" opacity=".28" transform="rotate(-25 216 236)"/>
+  <g transform="translate(322 326)">
+    <rect width="72" height="72" rx="16" fill="#a8452b"/>
+    <path d="M36 55 C20 44 13 35 13 25 C13 17 19 11 27 11 C31 11 34 14 36 18 C38 14 41 11 45 11 C53 11 59 17 59 25 C59 35 52 44 36 55Z" fill="#fff9f1"/>
+  </g>
+</svg>

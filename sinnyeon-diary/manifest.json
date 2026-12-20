@@ -1,0 +1,22 @@
+{
+  "id": "/Homepage/sinnyeon-diary/",
+  "name": "신년 다이어리 가계부 달력 명언집",
+  "short_name": "신년 다이어리",
+  "description": "다이어리·가계부·2027년 공휴일 달력·명언 500문장·신년 목표·꾸미기 50종을 한 앱에서 쓰는 휴대폰 다이어리.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/Homepage/sinnyeon-diary/",
+  "scope": "/Homepage/sinnyeon-diary/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait",
+  "theme_color": "#b23a5e",
+  "background_color": "#fff8f3",
+  "categories": ["lifestyle", "productivity", "books"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

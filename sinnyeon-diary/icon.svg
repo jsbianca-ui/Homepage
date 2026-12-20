@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="신년 다이어리 가계부 달력 명언집">
+  <rect width="512" height="512" fill="#b23a5e"/>
+  <circle cx="418" cy="86" r="120" fill="#c9557a" opacity=".55"/>
+  <circle cx="86" cy="446" r="150" fill="#8f2847" opacity=".5"/>
+  <rect x="128" y="104" width="256" height="304" rx="40" fill="#fff8f3"/>
+  <path d="M128 144a40 40 0 0 1 40-40h18v304h-18a40 40 0 0 1-40-40z" fill="#8f2847"/>
+  <rect x="214" y="176" width="128" height="18" rx="9" fill="#b23a5e"/>
+  <rect x="214" y="224" width="104" height="14" rx="7" fill="#e2a7b9"/>
+  <rect x="214" y="262" width="128" height="14" rx="7" fill="#e2a7b9"/>
+  <rect x="214" y="300" width="86" height="14" rx="7" fill="#e2a7b9"/>
+  <path d="M312 104h44v98l-22-18-22 18z" fill="#f0c36a"/>
+  <path d="M332 346l9.4 19 21 3.1-15.2 14.8 3.6 20.9-18.8-9.9-18.8 9.9 3.6-20.9-15.2-14.8 21-3.1z" fill="#f0c36a"/>
+</svg>
